@@ -20,14 +20,16 @@ with a comment above every option. Edit it, then run `/pm reload`.
 ## How settings are read
 
 - **Missing keys use their default.** Every option on these pages has a default, and a file that
-  lacks an option behaves as if the default were written there. Upgrades never need the file to be
-  rewritten. The one time PackMerger rewrites it on its own is a file that still has the old
-  `update-check` section: on start-up that section is replaced by `service` (an
-  `update-check.enabled: false` becomes `service.enabled: false`), every other line stays as you
-  wrote it, and the file as it was is kept as `config.v<version>-backup.yml`.
-- **`config-version`** records which release the file was written for. When it is older than the
-  plugin expects, the console says so once on startup, as a reminder to look at the newest
-  `config.yml` for options you do not have yet. Do not edit it by hand.
+  lacks an option behaves as if the default were written there.
+- **Older files are updated.** A `config.yml` with an older `config-version` is updated on
+  start-up. Keys that moved are rewritten (the old `update-check` section becomes `service`, and
+  `update-check.enabled: false` becomes `service.enabled: false`), and `config-version` is set to
+  the current version, or added when the file has none. Every other line and comment stays as you
+  wrote it, and the file as it was is kept as `config.v<version>-backup.yml`. Options the file does
+  not list are not added; they use their defaults, and the console says so.
+- **`config-version`** is the config format version. Do not edit it by hand. The
+  `config.yml reports version ...` notice only appears when the update above failed and the file
+  is read as it is; the console line before it says why.
 - **Environment variables.** Secrets can be read from the server process's environment instead of
   being written in the file: write `"${NAME}"`. This works in `upload.polymath.secret`, every
   `upload.s3` value that is a credential (`access-key`, `secret-key`), `distribution.proxy-secret`,
@@ -52,7 +54,7 @@ with a comment above every option. Edit it, then run `/pm reload`.
 
 | Key | Type | Default | What it does |
 |---|---|---|---|
-| `config-version` | number | `12` | The release the file was written for. Informational; do not edit. |
+| `config-version` | number | `12` | The config format version. PackMerger updates an older file to the current one on start-up; do not edit. |
 | `server-name` | text | `""` | This server's name, used to find its entry in `server-packs`, to name its output file and its Polymath id, and to make its pack id. Empty reads `server-name` from `server.properties`, and uses `default` if that is missing or empty. |
 | `priority` | list of text | `["main-pack.zip", "ui-overhaul.zip", "custom-models.zip"]` in the bundled file, empty if the key is absent | The merge order, highest priority first. A zip pack is named with its `.zip`, an unzipped folder by its folder name, and a remote, plugin or API pack by its alias. Names that match no pack are ignored. |
 
@@ -150,7 +152,9 @@ this PackMerger version has a known problem. Nothing about your server is sent w
 the request only carries the PackMerger version. The answer is logged and told on join to players
 with `packmerger.service`; it never changes anything on its own, and when the service cannot be
 reached PackMerger works exactly the same. The same section switches the three commands that use
-the service. See [Updates and reports](/packmerger/features/updates-and-reports).
+the service. `/pm reload` applies a change to these switches at once: switching `updates`,
+`announcements` or `compatibility` on asks the service right away, and with all three off the
+six-hourly check stops. See [Updates and reports](/packmerger/features/updates-and-reports).
 
 | Key | Type | Default | What it does |
 |---|---|---|---|

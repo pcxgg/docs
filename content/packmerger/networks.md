@@ -15,7 +15,7 @@ nothing to set up for MySQL, MariaDB or SQLite, and nothing to share between ser
 | `messages_<code>.yml` | A translation downloaded with `/pm language download` (and `.backup-<time>` copies of one you edited) |
 | `announcements-shown.txt` | The ids of PCX service announcements already shown, so each is shown once; see [Updates and reports](/packmerger/features/updates-and-reports#announcements) |
 | `report-preview.txt` | The last error report `/pm report` prepared, exactly as it would be sent |
-| `config.v<version>-backup.yml` | Your `config.yml` as it was before PackMerger moved an old setting, see [Upgrading](/packmerger/getting-started#upgrading) |
+| `config.v<version>-backup.yml` | Your `config.yml` as it was before PackMerger updated it from an older `config-version`, see [Upgrading](/packmerger/getting-started#upgrading) |
 | `dismissed-warnings.yml` | Warnings hidden with `/pm fixup dismiss` |
 | `packs/` | Your packs, plus `pack.mcmeta` and `pack.png` overrides |
 | `packs/.plugin-packs/` | Other plugins' packs, staged before each merge |

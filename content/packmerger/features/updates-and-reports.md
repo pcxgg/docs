@@ -21,7 +21,9 @@ is the PackMerger version, in its User-Agent. The service keeps nothing about ca
 addresses. Nothing is downloaded or installed on its own.
 
 The check is skipped entirely when `service.updates`, `service.announcements` and
-`service.compatibility` are all off. `/pm status` shows `PCX service: on` while the check runs, and
+`service.compatibility` are all off. `/pm reload` applies these switches at once: switching one of
+them on asks the service right away instead of at the next six-hourly check, and switching all
+three off stops the check. `/pm status` shows `PCX service: on` while the check runs, and
 `off` otherwise.
 
 ## What admins see
@@ -117,8 +119,9 @@ ever sent on its own: an admin runs the command, reads what it holds and confirm
 
    Every line that would be sent is written to `plugins/PackMerger/report-preview.txt`, so you can
    read all of it first.
-2. `/pm report confirm` within five minutes sends it. After five minutes, or if you never confirm,
-   nothing is sent.
+2. `/pm report confirm` from the same sender within five minutes sends it (each player, the console
+   and RCON have their own pending report). After five minutes, or if you never confirm, nothing is
+   sent.
 3. You get a link at `paste.pcx.sh`. Pass it on with your bug report: it is the only way back to the
    report.
 
