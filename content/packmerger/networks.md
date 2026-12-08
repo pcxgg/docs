@@ -91,7 +91,7 @@ the proxy offers each backend's pack when a player connects to it.
 1. Do steps 1 and 2 above.
 2. In the proxy's `config.properties`, set `mode=per-server` and the secret. Leave `accept-from`
    empty.
-3. On every backend, set `server-name` (or `server-name` in `server.properties`) to a different name,
+3. On every backend, give each a different name: `server-name` in `config.yml`, or `server-name` in `server.properties`,
    and set:
 
    ```yaml title="config.yml (each backend)"

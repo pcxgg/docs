@@ -9,7 +9,7 @@ xLifesteal is not released yet. This page will become its guide when it is.
 
 ## What it will be
 
-xLifesteal is a lifesteal plugin: every kill costs a heart.
+xLifesteal will be a lifesteal plugin for Minecraft servers.
 
 ## Until then
 
