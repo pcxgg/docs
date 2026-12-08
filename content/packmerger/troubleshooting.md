@@ -9,6 +9,24 @@ last upload, the delivery path and the proxy link. For more detail, `/pm verbose
 pack send, every resource pack status and every file watcher event; `/pm verbose off` turns it off
 again.
 
+## config.yml is not valid YAML
+
+A typo in `config.yml` (a missing quote, a tab, a list item at the wrong indent) makes the whole
+file unreadable. PackMerger does not switch to the defaults then:
+
+- **At start-up** it runs with `config.last-good.yml`, the copy of the last `config.yml` that
+  loaded, and the console shows a highlighted line with the line and column of the problem. Your
+  merge order, upload and distribution settings keep working.
+- **On the first start**, when there is no copy yet, it runs on the defaults but merges, uploads and
+  watches nothing on its own and does not contact the PCX service. The console says so.
+- **On `/pm reload`** nothing changes; the reply is `Reload failed: config.yml is not valid YAML
+  (... at line 12, column 3). The settings in use are unchanged; fix the file and run /pm reload.`
+
+Fix the line the message names (a YAML checker helps) and run `/pm reload`; after a start on the
+copy, the console then says `config.yml loads again and is in use`. Until then, `/pm verbose`, `/pm priority` and
+`/pm profile switch` refuse to save, so your broken file is never overwritten. To start over, copy
+`config.last-good.yml` over `config.yml`.
+
 ## Players do not get the pack
 
 - `/pm status` shows `Pack URL: N/A`: nothing has been published yet. Look in the console for an

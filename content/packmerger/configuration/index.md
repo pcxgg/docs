@@ -14,6 +14,7 @@ with a comment above every option. Edit it, then run `/pm reload`.
 | `plugins/PackMerger/config.yml` | Every setting, described on these pages |
 | `plugins/PackMerger/messages_en.yml` | The text of the command replies; see [Messages](/packmerger/messages) |
 | `plugins/PackMerger/messages_<code>.yml` | A translation of the messages, used when `language` is `<code>` |
+| `plugins/PackMerger/config.last-good.yml` | A copy of the last `config.yml` that loaded, used when `config.yml` is not valid YAML; written by PackMerger |
 | `plugins/PackMerger/dismissed-warnings.yml` | Warnings hidden with `/pm fixup dismiss`; written by PackMerger |
 | `config.properties` in the proxy plugin's folder | The Velocity and BungeeCord plugin's settings; see [Proxies](/packmerger/features/proxies#proxy-configuration) |
 
@@ -29,17 +30,31 @@ with a comment above every option. Edit it, then run `/pm reload`.
   not list are not added; they use their defaults, and the console says so.
 - **`config-version`** is the config format version. Do not edit it by hand. The
   `config.yml reports version ...` notice only appears when the update above failed and the file
-  is read as it is; the console line before it says why. A file that is not valid YAML is not
-  updated, and that line names the problem with its line and column:
-  `config.yml is not valid YAML (... at line 12, column 3), so it was not checked for an older
-  config-version and its settings cannot be read; fix the file and run /pm reload.`
+  is read as it is; the console line before it says why. While PackMerger runs on
+  `config.last-good.yml` (below) and that copy is older, the notice names `config.last-good.yml`.
+- **A broken file never turns into the defaults.** Every `config.yml` that loads, at start-up and on
+  `/pm reload`, is saved as `config.last-good.yml`. When `config.yml` is not valid YAML at start-up,
+  PackMerger runs with that copy, so the merge order, upload and distribution settings stay what
+  they were, and the console says so, naming the line and column of the problem:
+  `config.yml cannot be used (config.yml is not valid YAML (... at line 12, column 3)). PackMerger
+  runs with the last configuration that loaded (config.last-good.yml) until config.yml is fixed;
+  then run /pm reload.` Without a copy (the first start), PackMerger runs on the defaults but does
+  nothing on its own: no automatic merge, upload or file watching, and no PCX service request,
+  until the file is fixed and `/pm reload` is run. A broken `config.yml` is never updated or
+  overwritten, and the copy is only ever written from a file that loaded.
+- **A single bad value** (the file is valid YAML) falls back to that option's default, with a
+  console line naming the key.
 - **Environment variables.** Secrets can be read from the server process's environment instead of
   being written in the file: write `"${NAME}"`. This works in `upload.polymath.secret`, every
   `upload.s3` value that is a credential (`access-key`, `secret-key`), `distribution.proxy-secret`,
   `notifications.discord.webhook-url`, and a remote pack's `url` and `auth` values. An unset
   variable is reported in the console.
-- **Reloading.** `/pm reload` applies every change. A few commands also save `config.yml` for you:
-  `/pm priority`, `/pm profile switch` and `/pm verbose on|off`.
+- **Reloading.** `/pm reload` applies every change. When `config.yml` is not valid YAML, the reload
+  changes nothing: the settings in use stay, and you are told why
+  (`Reload failed: config.yml is not valid YAML (... at line 12, column 3). The settings in use are
+  unchanged; fix the file and run /pm reload.`). A few commands also save `config.yml` for you:
+  `/pm priority`, `/pm profile switch` and `/pm verbose on|off`; they refuse while the file is not
+  valid YAML, so it is never overwritten.
 
 ## Sections
 
