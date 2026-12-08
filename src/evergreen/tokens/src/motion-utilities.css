@@ -1,0 +1,695 @@
+/* Synced from Evergreen (packages/tokens/src/motion-utilities.css) by pnpm evergreen:sync at the ref in evergreen.lock.json. Proprietary, see src/evergreen/LICENSE. Do not edit: change Evergreen and re-sync. */
+/* ---------- Motion utilities ----------
+   Expressive but purposeful (0.3.3): motion shows that something arrived, changed because you
+   acted, or is still on its way. Transform and opacity only, with three documented exceptions
+   (row-new tints a background once; motion-count-up animates a number; motion-draw-check draws
+   a stroke). Nothing animates size, layout, border width or font weight. Nothing loops once real
+   content shows. Every class collapses under prefers-reduced-motion and under data-reduce-motion
+   on the root (the in-app "reduce motion" switch). */
+
+@keyframes eg-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes eg-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes eg-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes eg-shake {
+  20%,
+  60% {
+    transform: translateX(-3px);
+  }
+  40%,
+  80% {
+    transform: translateX(3px);
+  }
+}
+@keyframes eg-row-arrive {
+  from {
+    background-color: color-mix(in oklab, var(--eg-action-accent) 22%, transparent);
+  }
+}
+@keyframes eg-draw-in {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes eg-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes eg-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* Page entrance: the page's direct children rise and fade in, 60ms apart. Once per page. */
+.page-enter > * {
+  animation: eg-rise var(--eg-duration-slow) var(--eg-ease-enter) both;
+}
+.page-enter > :nth-child(2) {
+  animation-delay: 60ms;
+}
+.page-enter > :nth-child(3) {
+  animation-delay: 120ms;
+}
+.page-enter > :nth-child(4) {
+  animation-delay: 180ms;
+}
+.page-enter > :nth-child(n + 5) {
+  animation-delay: 240ms;
+}
+
+/* A list's items arrive 40ms apart when it first mounts. Set --i on each child; capped at 12. */
+.stagger > * {
+  animation: eg-rise var(--eg-duration-base) var(--eg-ease-enter) both;
+  animation-delay: calc(min(var(--i, 0), 12) * 40ms);
+}
+
+/* Toasts and confirmations pop in. Leaving uses anim-fade-out (opacity only). */
+.anim-pop {
+  animation: eg-pop var(--eg-duration-base) var(--eg-ease-spring) both;
+}
+.anim-fade {
+  animation: eg-fade var(--eg-duration-base) var(--eg-ease-enter) both;
+}
+.anim-fade-out {
+  animation: eg-fade var(--eg-duration-fast) var(--eg-ease-exit) reverse both;
+}
+
+/* Deprecated: do not use; errors appear at once (see /motion/where-not). Kept for Kovari Licensing
+   compatibility only. */
+.anim-shake {
+  animation: eg-shake var(--eg-duration-slow) var(--eg-ease-standard);
+}
+
+/* A row that just arrived (live log, new order) tints once and settles. */
+.row-new {
+  animation: eg-row-arrive 1.6s var(--eg-ease-standard) both;
+}
+
+/* Chart bars grow from their baseline once, on first render. */
+.bar-grow {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: eg-draw-in var(--eg-duration-slower) var(--eg-ease-enter) both;
+}
+/* The same draw-in on the inline axis: horizontal bars (poll results, meters drawn as bars). It
+   grows from the inline start, so it follows dir="rtl". */
+@keyframes eg-draw-in-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+.bar-grow-x {
+  transform-origin: left;
+  animation: eg-draw-in-x var(--eg-duration-slower) var(--eg-ease-enter) both;
+}
+:is([dir='rtl']) .bar-grow-x {
+  transform-origin: right;
+}
+
+/* Skeleton shimmer while content loads. Static under reduced motion. */
+.shimmer {
+  background-color: var(--eg-surface-track);
+  background-image: linear-gradient(90deg, var(--eg-surface-track) 0%, var(--eg-surface-shimmer) 50%, var(--eg-surface-track) 100%);
+  background-size: 200% 100%;
+  animation: eg-shimmer 1.6s linear infinite;
+}
+
+/* A live status dot (operational, streaming). Never on anything that is not live. */
+.pulse-dot {
+  animation: eg-pulse 1.8s ease-in-out infinite;
+}
+
+/* Tiles that lead somewhere lift 2px under the pointer. Kovari storefront tiles only. */
+.lift {
+  transition: transform var(--eg-duration-base) var(--eg-ease-standard);
+}
+.lift:hover {
+  transform: none;
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Pressed controls move down 1px. They never change size, border width or weight. */
+.press {
+  transition:
+    transform var(--eg-duration-instant) var(--eg-ease-standard),
+    background-color var(--eg-duration-fast) var(--eg-ease-standard),
+    border-color var(--eg-duration-fast) var(--eg-ease-standard),
+    color var(--eg-duration-fast) var(--eg-ease-standard);
+}
+.press:is(:active, [data-force-state~='active']:not([data-force-scope]), :where([data-force-scope][data-force-state~='active']) > *):not(:disabled, [aria-disabled='true']) {
+  transform: translateY(1px);
+}
+
+/* Indeterminate progress: a bar slides across its track. */
+@keyframes eg-progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(340%);
+  }
+}
+.progress-slide {
+  animation: eg-progress-slide 1.4s var(--eg-ease-standard) infinite;
+}
+
+/* ---------- Motion patterns ----------
+   The classes components use for overlays, toggles and changes. Anything that can reverse
+   mid-flight (hover, switch, chevron, tab indicator) is a transition, so it turns around from where
+   it is; one-shot arrivals are keyframe animations. Overlays that are leaving stop taking the
+   pointer at once. This file is unlayered, so these classes win over utilities that set animation. */
+
+@keyframes eg-menu-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--eg-motion-dx, 0), var(--eg-motion-dy, -4px)) scale(0.97);
+  }
+}
+@keyframes eg-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes eg-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes eg-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+@keyframes eg-dialog-out {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+@keyframes eg-sheet-in {
+  from {
+    transform: var(--eg-sheet-from, translateX(100%));
+  }
+}
+@keyframes eg-sheet-out {
+  to {
+    transform: var(--eg-sheet-from, translateX(100%));
+  }
+}
+@keyframes eg-tip-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--eg-motion-dx, 0), var(--eg-motion-dy, 2px));
+  }
+}
+@keyframes eg-collapse-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes eg-check-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes eg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes eg-num-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--eg-num-from, 4px));
+  }
+}
+
+/* ---------- Hover feedback ----------
+   Color only: background, text, border. No movement, no shadow growth. */
+.hover-fade {
+  transition-property: color, background-color, border-color, opacity;
+  transition-duration: var(--eg-duration-fast);
+  transition-timing-function: var(--eg-ease-standard);
+}
+
+/* ---------- Menu, select, popover, hover card, combobox ----------
+   Enters 4px from the trigger's side and from 97% scale, out of the trigger's corner.
+   Leaves with opacity only, faster. Works with Radix data-state and data-side. */
+.menu-motion {
+  transform-origin: var(--radix-popper-transform-origin, top center);
+}
+.menu-motion[data-side='top'] {
+  --eg-motion-dy: 4px;
+}
+.menu-motion[data-side='left'] {
+  --eg-motion-dx: 4px;
+  --eg-motion-dy: 0px;
+}
+.menu-motion[data-side='right'] {
+  --eg-motion-dx: -4px;
+  --eg-motion-dy: 0px;
+}
+.menu-motion[data-state='open'] {
+  animation: eg-menu-in var(--eg-duration-base) var(--eg-ease-enter) both;
+}
+.menu-motion[data-state='closed'] {
+  animation: eg-fade-out var(--eg-duration-fast) var(--eg-ease-exit) both;
+  pointer-events: none;
+}
+/* Menubar menus enter but never animate out: a closing menu that stays mounted for its exit sees
+   focus move into the next menu and closes the whole bar. */
+.menu-motion.menu-motion-no-exit[data-state='closed'] {
+  animation: none;
+}
+
+/* ---------- Tooltip ----------
+   Opens after the 500ms hover delay with a 2px drift and fade; moving from one tooltip to the
+   next (Radix "instant-open") shows at once. Leaves in 80ms. */
+.tooltip-motion[data-side='bottom'] {
+  --eg-motion-dy: -2px;
+}
+.tooltip-motion[data-side='left'] {
+  --eg-motion-dx: 2px;
+  --eg-motion-dy: 0px;
+}
+.tooltip-motion[data-side='right'] {
+  --eg-motion-dx: -2px;
+  --eg-motion-dy: 0px;
+}
+.tooltip-motion[data-state='delayed-open'] {
+  animation: eg-tip-in var(--eg-duration-fast) var(--eg-ease-enter) both;
+}
+.tooltip-motion[data-state='closed'] {
+  animation: eg-fade-out var(--eg-duration-instant) var(--eg-ease-exit) both;
+  pointer-events: none;
+}
+
+/* ---------- Dialog and scrim ----------
+   The scrim fades; the dialog rises 8px from 96% scale. Both leave faster than they came. */
+.scrim-motion[data-state='open'] {
+  animation: eg-fade-in var(--eg-duration-base) var(--eg-ease-enter) both;
+}
+.scrim-motion[data-state='closed'] {
+  animation: eg-fade-out var(--eg-duration-fast) var(--eg-ease-exit) both;
+  pointer-events: none;
+}
+.dialog-motion[data-state='open'] {
+  animation: eg-dialog-in var(--eg-duration-base) var(--eg-ease-enter) both;
+}
+.dialog-motion[data-state='closed'] {
+  animation: eg-dialog-out var(--eg-duration-fast) var(--eg-ease-exit) both;
+  pointer-events: none;
+}
+
+/* ---------- Sheet and drawer ----------
+   Slides its full size in from its edge. data-side: right (default), left, bottom, top. */
+.sheet-motion[data-side='left'] {
+  --eg-sheet-from: translateX(-100%);
+}
+.sheet-motion[data-side='bottom'] {
+  --eg-sheet-from: translateY(100%);
+}
+.sheet-motion[data-side='top'] {
+  --eg-sheet-from: translateY(-100%);
+}
+.sheet-motion[data-state='open'] {
+  animation: eg-sheet-in var(--eg-duration-slow) var(--eg-ease-enter) both;
+}
+.sheet-motion[data-state='closed'] {
+  animation: eg-sheet-out var(--eg-duration-base) var(--eg-ease-exit) both;
+  pointer-events: none;
+}
+
+/* ---------- Toast ----------
+   Pops in (the reference's anim-pop: 96% scale, spring), fades out. In a stack, the toasts it
+   pushes move by transform (FLIP), never by animating their position. */
+.toast-motion[data-state='open'] {
+  /* backwards, not both: once in, the toast's transform is free for the stack's FLIP shift. */
+  animation: eg-pop var(--eg-duration-base) var(--eg-ease-spring) backwards;
+}
+.toast-motion[data-state='closed'] {
+  animation: eg-fade-out var(--eg-duration-fast) var(--eg-ease-exit) both;
+  pointer-events: none;
+}
+
+/* ---------- Tab indicator ----------
+   One 2px bar per tab list, 1px wide, placed with translateX and stretched with scaleX to the
+   current tab. It slides; it never animates left or width. */
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 2px;
+  transform-origin: left center;
+  transform: translateX(var(--eg-tab-x, 0px)) scaleX(var(--eg-tab-w, 0));
+  transition: transform var(--eg-duration-base) var(--eg-ease-standard);
+}
+
+/* ---------- Accordion and collapse ----------
+   Opening: the content fades in from 4px above. The height is not animated: the space opens at
+   once and the content arrives in it. Closing is instant. The chevron turns, both ways. */
+.collapse-motion[data-state='open'] {
+  animation: eg-collapse-in var(--eg-duration-base) var(--eg-ease-enter) both;
+}
+.chevron-motion {
+  transition: transform var(--eg-duration-base) var(--eg-ease-standard);
+}
+[data-state='open'] > .chevron-motion,
+.chevron-motion[data-state='open'] {
+  transform: rotate(180deg);
+}
+
+/* ---------- Switch ----------
+   The thumb slides on the spring (the one control allowed to overshoot); the track changes color
+   on the standard curve. Put switch-track on the root and switch-thumb on the thumb. */
+.switch-track {
+  transition: background-color var(--eg-duration-fast) var(--eg-ease-standard), border-color var(--eg-duration-fast) var(--eg-ease-standard);
+}
+.switch-thumb {
+  transition: transform var(--eg-duration-fast) var(--eg-ease-spring);
+}
+
+/* ---------- Checkbox ----------
+   The box fills on the standard curve; the check mark grows from 60% when it appears. Unchecking
+   removes the mark at once. */
+.check-box {
+  transition: background-color var(--eg-duration-fast) var(--eg-ease-standard), border-color var(--eg-duration-fast) var(--eg-ease-standard);
+}
+.check-motion {
+  animation: eg-check-in var(--eg-duration-fast) var(--eg-ease-enter) both;
+}
+
+/* ---------- Spinner ----------
+   One turn every 800ms, linear. Only while something is in progress. */
+.spin {
+  animation: eg-spin 800ms linear infinite;
+}
+
+/* ---------- Number change ----------
+   Key the element on its value: the new value rises 4px into place (data-dir="down" drops in
+   from above). Tabular figures so the width does not jump. For a number counting up as it
+   arrives, use motion-count-up. */
+.num-change {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  animation: eg-num-in var(--eg-duration-base) var(--eg-ease-enter) both;
+}
+.num-change[data-dir='down'] {
+  --eg-num-from: -4px;
+}
+
+/* ---------- Drag reorder ----------
+   The held item takes the drag shadow at once and is drawn at 102% (its inline transform:
+   translateY(<pointer offset>) scale(1.02)); it follows the pointer with no transition. Siblings
+   make room by transform on the standard curve. */
+.drag-item {
+  transition: transform var(--eg-duration-base) var(--eg-ease-standard);
+}
+.drag-item[data-dragging='true'] {
+  transition: none;
+  z-index: 1;
+  box-shadow: var(--eg-elevation-3);
+}
+
+
+
+/* ---------- Recipes (0.3.3) ----------
+   Named, token-driven, one class each. Where to use each and where not: /motion and the
+   motionRecipes export of @evergreen/tokens. One-shot recipes keep their end state (fill both),
+   so a recipe class can stay on the element. */
+
+@keyframes eg-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--eg-motion-rise-distance));
+  }
+}
+@keyframes eg-settle {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(var(--eg-motion-settle-scale));
+  }
+}
+@keyframes eg-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(var(--eg-motion-pop-scale));
+  }
+}
+@keyframes eg-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(var(--eg-motion-float-distance) * -1));
+  }
+}
+@keyframes eg-soft-pulse {
+  50% {
+    opacity: var(--eg-motion-pulse-opacity);
+    transform: scale(0.985);
+  }
+}
+@keyframes eg-shimmer-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@property --eg-count {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes eg-count-up {
+  from {
+    --eg-count: var(--eg-count-from, 0);
+  }
+  to {
+    --eg-count: var(--eg-count-to, 0);
+  }
+}
+@keyframes eg-draw-check {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Rise in: content arriving after a load. motion-stagger on a parent staggers its children by
+   --i (set it on each child; the parent never counts for you). Capped at stagger-cap steps. */
+.motion-rise-in,
+.motion-stagger > * {
+  animation: eg-rise-in var(--eg-duration-spring) var(--eg-ease-spring-soft) both;
+  animation-delay: calc(min(var(--i, 0), var(--eg-stagger-cap)) * var(--eg-stagger-step));
+}
+
+/* Settle: cards and panels arriving; a small scale up that settles without a bounce. */
+.motion-settle {
+  animation: eg-settle var(--eg-duration-spring) var(--eg-ease-settle) both;
+  animation-delay: calc(min(var(--i, 0), var(--eg-stagger-cap)) * var(--eg-stagger-step));
+}
+
+/* Pop: small confirmations (a reaction, a saved mark, a count badge). Key it on the value so it
+   plays again when the value changes. */
+.motion-pop {
+  animation: eg-pop-in var(--eg-duration-spring) var(--eg-ease-spring-bouncy) both;
+}
+
+/* Float and soft pulse: waiting, empty and first-time states only. They loop while waiting and
+   stop as soon as content is present (see "Loops stop" below). */
+.motion-float {
+  animation: eg-float var(--eg-duration-float) ease-in-out infinite alternate;
+}
+.motion-soft-pulse {
+  animation: eg-soft-pulse var(--eg-duration-pulse) ease-in-out infinite;
+}
+
+/* Shimmer: a highlight sweeps across a placeholder, by transform (the older .shimmer moves a
+   background). Give the placeholder its size and radius; it clips its own sweep. */
+.motion-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--eg-surface-track);
+  isolation: isolate;
+}
+.motion-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg, transparent 0%, var(--eg-surface-shimmer) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: eg-shimmer-sweep var(--eg-duration-shimmer) linear infinite;
+}
+
+/* Count up: a whole number counts from --eg-count-from (0) to --eg-count-to. The counter is
+   drawn by ::after, so mark the element aria-hidden and keep the real, formatted value beside it
+   for screen readers (an sr-only span). Whole numbers only. */
+.motion-count-up {
+  font-variant-numeric: tabular-nums;
+  counter-reset: eg-count var(--eg-count);
+  animation: eg-count-up var(--eg-duration-count) var(--eg-ease-settle) both;
+}
+.motion-count-up::after {
+  content: counter(eg-count);
+}
+
+/* Draw check: a success check draws its stroke once. The path needs pathLength="1". */
+.motion-draw-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: eg-draw-check var(--eg-duration-slow) var(--eg-ease-settle) both;
+}
+
+/* Slide marker: the marker under tabs, the selected fill of a segmented control, the rail's
+   current-item marker. Set --eg-marker-x (offset) and --eg-marker-w (width as a scale of a 1px
+   bar, or leave it 1 and size the marker yourself). A transition, so it turns around mid-way. */
+.motion-slide-marker {
+  transform-origin: left center;
+  transform: translateX(var(--eg-marker-x, 0px)) scaleX(var(--eg-marker-w, 1));
+  transition: transform var(--eg-duration-spring) var(--eg-ease-spring-soft);
+}
+:is([dir='rtl']) .motion-slide-marker {
+  transform-origin: right center;
+}
+
+/* Turn: an arrow turns when what it controls opens (menus, the Community tab, accordions,
+   selects, tree rows). Turns back when it closes. --eg-motion-turn: 90deg for side arrows.
+   Timing (0.3.4): motion-turn-duration (duration-slow, 320ms) on ease-spring-soft. An arrow
+   answers a click, so it turns faster than an icon plays (icon-motion-duration, 560ms). */
+.motion-turn {
+  transition: transform var(--eg-motion-turn-duration) var(--eg-ease-spring-soft);
+}
+:is([data-state='open'], [aria-expanded='true'], [open]) > .motion-turn,
+:is([data-state='open'], [aria-expanded='true'], [open]) > * > .motion-turn,
+.motion-turn:is([data-state='open'], [data-open]) {
+  transform: rotate(var(--eg-motion-turn));
+}
+
+/* ---------- Loops stop when content is present ----------
+   Float, soft pulse and shimmer run only while something is waiting. As soon as a region says it
+   is ready (aria-busy="false" or data-loaded on it or any ancestor) they stop, even if the class
+   is still there. Better still, remove the placeholder. */
+:is([aria-busy='false'], [data-loaded]) :is(.motion-float, .motion-soft-pulse),
+:is([aria-busy='false'], [data-loaded]):is(.motion-float, .motion-soft-pulse),
+:is([aria-busy='false'], [data-loaded]) .motion-shimmer::after,
+:is([aria-busy='false'], [data-loaded]).motion-shimmer::after {
+  animation: none;
+}
+
+/* ---------- Page transitions (0.3.3) ----------
+   View Transitions between pages: the old page fades out (duration-fast, ease-exit) while the new
+   one fades in and rises 8px (duration-base, ease-enter). Shared pieces (the same
+   view-transition-name on both pages) move on the soft spring. Spec: /motion/page-transitions. */
+@keyframes eg-vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes eg-vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+::view-transition-old(root) {
+  animation: eg-vt-out var(--eg-duration-fast) var(--eg-ease-exit) both;
+}
+::view-transition-new(root) {
+  animation: eg-vt-in var(--eg-duration-base) var(--eg-ease-enter) both;
+}
+::view-transition-group(*) {
+  animation-duration: var(--eg-duration-slow);
+  animation-timing-function: var(--eg-ease-spring-soft);
+}
+::view-transition-old(*),
+::view-transition-new(*) {
+  mix-blend-mode: normal;
+}
+
+/* ---------- Reduced motion ----------
+   The device setting and the in-app switch (data-reduce-motion on the root; on any other element
+   it reduces motion inside that element) do the same thing.
+   Everything stops moving; arrivals become a short fade; loops stop; numbers and checks show
+   their end state. Written once here; the build emits it under both. */
+/* @reduce-motion */
+:root {
+  scroll-behavior: auto !important;
+}
+*,
+*::before,
+*::after {
+  animation-duration: 1ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  scroll-behavior: auto !important;
+}
+.lift:hover,
+.press:is(:active, [data-force-state~='active']:not([data-force-scope]), :where([data-force-scope][data-force-state~='active']) > *):not(:disabled, [aria-disabled='true']) {
+  transform: none;
+}
+.shimmer,
+.pulse-dot,
+.spin,
+.progress-slide,
+.motion-float,
+.motion-soft-pulse,
+.motion-shimmer::after {
+  animation: none !important;
+}
+.motion-rise-in,
+.motion-stagger > *,
+.motion-settle,
+.motion-pop {
+  animation: eg-fade var(--eg-duration-fast) linear both !important;
+}
+.motion-count-up {
+  --eg-count: var(--eg-count-to, 0);
+  animation: none !important;
+}
+.motion-draw-check {
+  animation: none !important;
+  stroke-dashoffset: 0;
+}
+.motion-slide-marker,
+.motion-turn {
+  transition: none !important;
+}
+/* The universal rules above do not reach the view-transition pseudo-elements. */
+:root::view-transition-group(*),
+:root::view-transition-old(*),
+:root::view-transition-new(*) {
+  animation: none !important;
+}
+/* @end-reduce-motion */

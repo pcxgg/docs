@@ -1,0 +1,210 @@
+/* Synced from Evergreen (packages/tokens/src/base-utilities.css) by pnpm evergreen:sync at the ref in evergreen.lock.json. Proprietary, see src/evergreen/LICENSE. Do not edit: change Evergreen and re-sync. */
+/* Utilities that go with the base layer: safe-area insets, long-word wrapping, the media
+   placeholder and the print switches. Hand-written (not generated from source.ts).
+   Spec: /foundations/base-surfaces-2. Wave 3, lane base-rest.
+
+   Plain classes in @layer utilities, so they work whether or not the file passes through
+   Tailwind. Tailwind already has what the rest of the list needs, and Evergreen uses those as
+   they are: truncate (one line with an ellipsis), line-clamp-2..6, tabular-nums, text-balance,
+   text-pretty, wrap-anywhere, touch-manipulation, print:hidden. */
+/* ---------- Page widths and gutters (0.3.3) ----------
+   Five named widths, the same in every product: narrow (480), reading (900), standard (90% of the
+   window from 1024px, up to 1600), wide (1600) and full. The gutter is fixed per screen size:
+   16px, 24px from 640px, 32px from 1024px. Unlayered, like scales.css, so they switch the tokens
+   scales.css declares. */
+@media (min-width: 40rem) {
+  :root {
+    --eg-gutter: var(--eg-gutter-md);
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --eg-gutter: var(--eg-gutter-lg);
+  }
+}
+/* Below 1024px Standard is the whole width inside the gutters; from 1024px it is 90% of it. */
+@media (max-width: 63.998rem) {
+  :root {
+    --eg-width-standard-fluid: 100%;
+  }
+}
+
+@layer utilities {
+  /* ---------- Page widths ----------
+     A page (or a band's content) names one width. It is centered and keeps at least the gutter on
+     each side; nothing else sets a page's max width. page-full is edge to edge with no gutter (put
+     px-gutter on the content inside it). max-w-narrow ... max-w-wide (Tailwind) are the same
+     widths for a box inside a page, with no centering or gutter. */
+  .page-narrow,
+  .page-reading,
+  .page-standard,
+  .page-wide {
+    box-sizing: border-box;
+    width: min(calc(100% - 2 * var(--eg-gutter)), var(--eg-page-width));
+    margin-inline: auto;
+    min-width: 0;
+  }
+  .page-narrow {
+    --eg-page-width: var(--eg-width-narrow);
+  }
+  .page-reading {
+    --eg-page-width: var(--eg-width-reading);
+  }
+  .page-standard {
+    --eg-page-width: var(--eg-width-standard);
+  }
+  .page-wide {
+    --eg-page-width: var(--eg-width-wide);
+  }
+  .page-full {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+  .px-gutter {
+    padding-inline: var(--eg-gutter);
+  }
+
+  /* ---------- Safe-area insets ----------
+     Padding that clears a notch, rounded corners or the home indicator, and never less than the
+     padding the element would have anyway (--eg-safe-min, default 0). Needs
+     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">.
+     Use on fixed and sticky edges only: the bottom tab bar, a sticky footer action, a full-bleed
+     header, a sheet's last row. Content between them needs nothing. */
+  .pt-safe {
+    padding-top: max(var(--eg-safe-min, 0px), var(--eg-safe-top));
+  }
+  .pb-safe {
+    padding-bottom: max(var(--eg-safe-min, 0px), var(--eg-safe-bottom));
+  }
+  .pl-safe {
+    padding-left: max(var(--eg-safe-min, 0px), var(--eg-safe-left));
+  }
+  .pr-safe {
+    padding-right: max(var(--eg-safe-min, 0px), var(--eg-safe-right));
+  }
+  .px-safe {
+    padding-left: max(var(--eg-safe-min, 0px), var(--eg-safe-left));
+    padding-right: max(var(--eg-safe-min, 0px), var(--eg-safe-right));
+  }
+  .py-safe {
+    padding-top: max(var(--eg-safe-min, 0px), var(--eg-safe-top));
+    padding-bottom: max(var(--eg-safe-min, 0px), var(--eg-safe-bottom));
+  }
+  /* A fixed element's offset from the bottom edge (a floating action button, a toast stack). */
+  .bottom-safe {
+    bottom: calc(var(--eg-safe-offset, 16px) + var(--eg-safe-bottom));
+  }
+  .top-safe {
+    top: calc(var(--eg-safe-offset, 0px) + var(--eg-safe-top));
+  }
+
+  /* ---------- Long words ----------
+     For titles in narrow columns (a product name in a card, a member name in a table): hyphenate
+     long words where the language allows, keeping at least 4 letters on each side, and break
+     a word with no break points anywhere rather than push the layout sideways. anywhere (unlike
+     break-word) also lowers min-content, so a grid or flex track holding it shrinks. Set lang on
+     <html> for hyphenation to work. From Kovu's packages/ui. */
+  .hyphens-long {
+    overflow-wrap: anywhere;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 10 4 4;
+  }
+
+  /* ---------- Media placeholder ----------
+     The surface an image, video or frame sits on until it arrives: surface-track (the skeleton fill; surface-sunken is the canvas color in light mode, so it would not show), with the
+     media radius from the component. The MediaImage component uses it; use it directly on a
+     wrapper with a fixed aspect ratio so nothing moves when the media loads. */
+  .media-placeholder {
+    background-color: var(--eg-surface-track);
+  }
+
+  /* ---------- Print ----------
+     data-print="hide" and data-print="show" on any element do the same; these are for places
+     where a class is easier. print-only is hidden on screens only, so on paper it keeps its own
+     display (flex stays flex, grid stays grid). */
+  @media print {
+    .print-hide {
+      display: none !important;
+    }
+  }
+  @media not print {
+    .print-only {
+      display: none !important;
+    }
+  }
+
+  /* ---------- Touch target ----------
+     A text-size control (a text link or a text button in a dense row) keeps its look and gets an
+     invisible 44px (--eg-size-touch) hit area on coarse pointers, centered on it. The element
+     becomes the containing block, so give the class to the control itself, not a wrapper.
+     touch-targets (0.3.3) does the same for the links and buttons directly inside a slot whose
+     content comes from outside (a logo passed to a top bar). */
+  .touch-target,
+  .touch-targets > :is(a[href], button) {
+    position: relative;
+  }
+  @media (pointer: coarse) {
+    .touch-target::after,
+    .touch-targets > :is(a[href], button)::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, var(--eg-size-touch));
+      height: max(100%, var(--eg-size-touch));
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  /* ---------- Touch targets for a whole page (0.3.3, on by default since 0.3.4) ----------
+     On coarse pointers every tappable thing on the page gets the touch-target hit area (links,
+     buttons, summaries, tabs, switches, menu items, options, tree rows); nothing changes with a
+     mouse. It is on by default. Turn it off for a whole page with data-touch-targets="off" on
+     <html>, for a subtree with data-touch-targets="off" on its root (a product stylesheet that
+     draws its own ::after on links, while it is checked), and for one element with
+     data-touch="off". Rules:
+     - An element that styles neither ::before nor ::after with Tailwind classes becomes relative
+       and gets the invisible 44px ::after.
+     - One that styles ::after and is already relative (class "relative") gets it on ::before.
+     - One that styles a pseudo-element and is not relative is left alone: it may be a stretched
+       link whose ::after covers a card, which relative would shrink to the link.
+     - A truncated text control (overflow: hidden clips its own pseudo-elements) without a fixed
+       height, a border, its own block padding, pseudo-element classes (a stretched link already
+       covers its card) or an inline display (a name inside a sentence) is 44px tall on touch, its
+       text centered: the row grows rather than the hit area reaching into its neighbors.
+     - A label around a checkbox or radio, and a native select, are at least 44px tall; so is the
+       direct parent of a drawn checkbox, radio or switch (0.3.5), unless it is a table cell.
+     Dense stacked rows still set pointer-coarse:min-h-touch, so neighbors' hit areas do not
+     overlap. */
+  @media (pointer: coarse) {
+    :where(a[href], button, summary, [role='button'], [role='tab'], [role='link'], [role='switch'], [role='checkbox'], [role='radio'], [role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio'], [role='option'], [role='treeitem']):where(:not([data-touch='off'], [data-touch-targets='off'], [data-touch-targets='off'] *, [class*='after:'], [class*='before:'])) {
+      position: relative;
+    }
+    :where(a[href], button, summary, [role='button'], [role='tab'], [role='link'], [role='switch'], [role='checkbox'], [role='radio'], [role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio'], [role='option'], [role='treeitem']):where(:not([data-touch='off'], [data-touch-targets='off'], [data-touch-targets='off'] *, [class*='after:'], [class*='before:'], .motion-shimmer, .motion-count-up))::after,
+    :where(a[href], button, summary, [role='button'], [role='tab'], [role='link'], [role='switch'], [role='checkbox'], [role='radio'], [role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio'], [role='option'], [role='treeitem']):where([class~='relative'][class*='after:']):where(:not([data-touch='off'], [data-touch-targets='off'], [data-touch-targets='off'] *, [class*='before:']))::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, var(--eg-size-touch));
+      height: max(100%, var(--eg-size-touch));
+      transform: translate(-50%, -50%);
+    }
+    :where(a[href], button, [role='button'], [role='link'], [role='tab']):where(.truncate):where(:not([data-touch='off'], [data-touch-targets='off'], [data-touch-targets='off'] *, [class*='border'], [class*=' h-'], [class^='h-'], [class*='after:'], [class*='before:'], [class*='py-'], [class*='pt-'], [class*='pb-'], [class*=' p-'], [class^='p-'], [class*='inline'])) {
+      min-height: var(--eg-size-touch);
+      align-content: center;
+    }
+    :where(label:has(input:is([type='checkbox'], [type='radio'])), select):where(:not([data-touch='off'], [data-touch-targets='off'], [data-touch-targets='off'] *)) {
+      min-height: var(--eg-size-touch);
+    }
+    /* A row that holds a drawn checkbox, radio or switch (0.3.5) is at least 44px tall, so the
+       control's 44px hit area does not reach into the next row's. Table cells keep their height.
+       The native checkbox and radio (0.3.6, the no-script forms) count too. */
+    :where(:has(> :is([data-slot='checkbox'], [data-slot='checkbox-native'], [data-slot='radio-native'], [data-slot='radio-group-item'], [data-slot='switch'], [data-slot='form-control']:is([role='checkbox'], [role='radio'], [role='switch'])))):where(:not(td, th, tr, [data-touch='off'], [data-touch-targets='off'], [data-touch-targets='off'] *)) {
+      min-height: var(--eg-size-touch);
+    }
+  }
+}

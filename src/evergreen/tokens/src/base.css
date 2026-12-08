@@ -1,0 +1,210 @@
+/* Synced from Evergreen (packages/tokens/src/base.css) by pnpm evergreen:sync at the ref in evergreen.lock.json. Proprietary, see src/evergreen/LICENSE. Do not edit: change Evergreen and re-sync. */
+/* Base rules every Evergreen product needs: the focus ring and the browser's own surfaces
+   (scrollbars, selection, caret, native control accent, color-scheme, autofill, placeholder).
+   In @layer base so utilities win. Spec: /foundations/base-surfaces.
+
+   Opting out: index.css imports this file last. A product that wants the tokens without these
+   rules imports the other files one by one instead of index.css (see the tokens README), or
+   overrides a single rule in its own @layer base. */
+@layer base {
+  /* ---------- Focus ----------
+     The one focus ring: 2px outline at a 2px offset, in the focus-ring role. Never a box-shadow,
+     which a parent can clip. Anything that clips or scrolls keeps --eg-focus-gutter (4px) of
+     inner padding so this ring is never cut. data-force-state="focus" shows it statically.
+     :focus-visible covers links, summary, native buttons, fields, [tabindex] and focusable scroll
+     regions alike; a mouse click on a button shows no ring (the browser's own heuristic). */
+  :focus-visible,
+  :where([data-force-scope][data-force-state~='focus'])
+    > :is(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex='-1'])),
+  :where([data-force-scope][data-force-state~='focus']) [data-force-target],
+  [data-force-state~='focus']:not([data-force-scope]) {
+    outline: var(--eg-focus-width) solid var(--eg-focus-ring);
+    outline-offset: var(--eg-focus-offset);
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* ---------- Color scheme ----------
+     Native menus, date pickers, form controls and scrollbars follow the mode. */
+  :root,
+  [data-theme='dark'] {
+    color-scheme: dark;
+  }
+  [data-theme='light'] {
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+      color-scheme: light;
+    }
+  }
+
+  /* ---------- Page ---------- */
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    /* Anchors and focused elements land below a sticky header, never under it. */
+    scroll-padding-top: var(--eg-scroll-offset);
+    /* The page's scrollbar reserves its room, so content does not shift when it appears, or
+       when something that covers the page (a dialog, a sheet, a select) locks scrolling. */
+    scrollbar-gutter: stable;
+  }
+  /* No page shift when something locks scrolling (0.3.3). Radix's scroll lock
+     (react-remove-scroll) sets overflow: hidden on body, which takes the page's scrollbar away
+     (browsers drop the reserved gutter with it), and adds the scrollbar's width back as a right
+     margin, which fixed and sticky elements do not get and which doubles up where the gutter
+     stays. Both are undone here: the scrollbar stays where it is, and the lock still holds, by
+     the library's wheel and touch handlers and the modal's scrim. Layered !important wins over
+     the library's unlayered !important. */
+  html body[data-scroll-locked] {
+    overflow: visible !important;
+    margin-right: 0 !important;
+  }
+  /* No smooth scrolling by default: an in-page jump is instant. A product that wants it sets
+     scroll-behavior: smooth inside @media (prefers-reduced-motion: no-preference) only. */
+
+  /* ---------- Scrollbars ----------
+     Native scrolling everywhere, styled with the standard properties (Chromium, Firefox, Safari
+     18.2+); a WebKit fallback for older Safari. The thumb keeps 3:1 against the canvas and
+     surface 1; the track is transparent. Overlay scrollbars (macOS, phones) are left alone: the
+     system draws them when it wants. Inside menus, lists, code, tables, the editor, sheets and
+     shelves the bar is thin (8px). Never hide a scrollbar on content that scrolls unless another
+     visible affordance (scroll shadows, Previous/Next controls) says there is more. */
+  * {
+    scrollbar-color: var(--eg-scrollbar-thumb) var(--eg-scrollbar-track);
+  }
+  :where([role='menu'], [role='listbox'], [role='dialog'], [role='tablist'], pre, table, [data-slot='scroll-area'], [data-slot='popover-content'], [data-slot='select-content'], [data-slot='dropdown-menu-content']),
+  :where([role='menu'], [role='listbox'], [role='dialog'], pre) * {
+    scrollbar-width: thin;
+  }
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar {
+      width: var(--eg-scrollbar-size);
+      height: var(--eg-scrollbar-size);
+      background: var(--eg-scrollbar-track);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--eg-scrollbar-thumb);
+      border: 2px solid transparent;
+      border-radius: var(--eg-scrollbar-radius);
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--eg-scrollbar-thumb-hover);
+    }
+    ::-webkit-scrollbar-thumb:active {
+      background-color: var(--eg-scrollbar-thumb-active);
+    }
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+  }
+
+  /* Menus, dialogs and sheets keep their scroll to themselves. */
+  :where([role='menu'], [role='listbox'], [role='dialog'], dialog) {
+    overscroll-behavior: contain;
+  }
+
+  /* ---------- Selection ----------
+     An opaque fill with a fixed text color, so selected text reads the same on any surface,
+     including the green, Iris and Blurple fills. Keys, ids and code can always be selected. */
+  ::selection {
+    background-color: var(--eg-selection-bg);
+    color: var(--eg-selection-text);
+  }
+  :where(code, kbd, samp, pre, .font-mono) {
+    user-select: text;
+  }
+
+  /* ---------- Caret and native controls ---------- */
+  :where(input, textarea, [contenteditable='true'], [contenteditable='']) {
+    caret-color: var(--eg-caret);
+  }
+  :where(input[type='checkbox'], input[type='radio'], input[type='range'], progress, meter) {
+    accent-color: var(--eg-action-accent);
+  }
+
+  /* ---------- Placeholder ----------
+     text-muted: 4.5:1 or better on the field fills in every product and mode. A placeholder is a
+     hint, never the label. Disabled fields fade as a whole (opacity-disabled); read-only text keeps
+     its color. */
+  ::placeholder {
+    color: var(--eg-text-muted);
+    opacity: 1;
+  }
+
+  /* ---------- Autofill ----------
+     The browser paints autofilled fields yellow or blue and ignores background-color, so the field
+     fill is drawn with a large inset shadow, and the text keeps text-primary and the caret. */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: var(--eg-text-primary);
+    caret-color: var(--eg-caret);
+    box-shadow: 0 0 0 1000px var(--eg-autofill-bg) inset;
+    transition: background-color 600000s 0s;
+  }
+  input:autofill {
+    background-color: var(--eg-autofill-bg);
+    color: var(--eg-text-primary);
+  }
+
+  /* ---------- Search highlight ---------- */
+  mark {
+    background-color: var(--eg-search-highlight);
+    color: var(--eg-text-primary);
+    border-radius: 2px;
+    padding-inline: 1px;
+  }
+
+  /* ---------- Touch ----------
+     No double-tap zoom delay on controls. */
+  :where(a, button, input, select, textarea, label, summary, [role='button'], [role='tab'], [role='option'], [role='menuitem']) {
+    touch-action: manipulation;
+  }
+
+  /* ---------- Windows high contrast ----------
+     Borders, the focus ring and both duotone layers survive forced colors. */
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline-color: Highlight;
+    }
+    .svg-inline--fa .fa-secondary {
+      opacity: 1;
+    }
+  }
+}
+
+/* Scroll shadows: a soft edge where content is clipped, the visible affordance that allows a
+   hidden scrollbar (a shelf with Previous and Next, a strip of tabs). Background-attachment local
+   versus scroll draws the shadow only while there is more to scroll. Set --eg-scroll-shadow-bg to
+   the surface the container sits on (default canvas). */
+@utility scroll-shadows-x {
+  background:
+    linear-gradient(to right, var(--eg-scroll-shadow-bg, var(--eg-surface-canvas)) 30%, transparent) left / 24px 100% no-repeat local,
+    linear-gradient(to left, var(--eg-scroll-shadow-bg, var(--eg-surface-canvas)) 30%, transparent) right / 24px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 0.28), transparent) left / 10px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 0.28), transparent) right / 10px 100% no-repeat scroll;
+}
+@utility scroll-shadows-y {
+  background:
+    linear-gradient(var(--eg-scroll-shadow-bg, var(--eg-surface-canvas)) 30%, transparent) top / 100% 24px no-repeat local,
+    linear-gradient(to top, var(--eg-scroll-shadow-bg, var(--eg-surface-canvas)) 30%, transparent) bottom / 100% 24px no-repeat local,
+    radial-gradient(farthest-side at 50% 0, rgb(0 0 0 / 0.28), transparent) top / 100% 10px no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.28), transparent) bottom / 100% 10px no-repeat scroll;
+}
+/* A thin bar, for a panel the base rules do not already make thin. */
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+}
+/* Hidden bar: only with scroll-shadows-* or visible controls beside it. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

@@ -1,0 +1,143 @@
+/* Synced from Evergreen (packages/tokens/src/occasion.css) by pnpm evergreen:sync at the ref in evergreen.lock.json. Proprietary, see src/evergreen/LICENSE. Do not edit: change Evergreen and re-sync. */
+/*
+ * Occasion themes: the defined set of things a seasonal or site-wide-sale theme may change.
+ * Hand-written (not generated from source.ts). Wave 3, lane w3-themes.
+ *
+ * An occasion theme is a named variant staff schedule site-wide (Kovari admin > Themes). It may
+ * change exactly these slots, in a dark and a light version, and nothing else:
+ *
+ *   accent        --eg-occasion-accent        decorative fill: header edge, band, spot art
+ *                 --eg-occasion-accent-text   the accent as text: banner emphasis, hero kicker
+ *                 --eg-occasion-on-accent     text on a solid accent fill (solid banner)
+ *                 --eg-occasion-tint / -edge  derived: banner fill (laid over surface-1) and border (translucent, so
+ *                                             they sit on any surface)
+ *   banner        the site-wide strip above the header (message, optional sale link)
+ *   hero art      --eg-occasion-hero-art      image behind the home hero, per mode
+ *                 --eg-occasion-hero-scrim    how much canvas is laid over the art behind text
+ *   decorative    header edge (--eg-occasion-edge-size), footer band (--eg-occasion-band-art,
+ *                 --eg-occasion-band-height), spot art (--eg-occasion-spot-art). Band and spot
+ *                 art are shapes (used as a mask), painted in the accent, so they follow the mode.
+ *
+ * It never changes: the action green, focus ring, status colors, Iris, Blurple, rating amber,
+ * chart colors, surfaces, text roles, type, radii, spacing, layout or logos. A theme sets only
+ * the inputs below; it cannot write CSS.
+ *
+ * Inputs (set by the live theme on <html>, beside data-theme and data-product, either by a
+ * preset name in data-occasion or as inline custom properties written by the server from the
+ * stored theme record):
+ *
+ *   --eg-occasion-{dark|light}-accent        a swatch: var(--eg-occasion-swatch-*)
+ *   --eg-occasion-{dark|light}-accent-text   a swatch
+ *   --eg-occasion-{dark|light}-on-accent     var(--eg-color-paper-0) or var(--eg-color-ink-900)
+ *   --eg-occasion-{dark|light}-hero-art      url(...) or none
+ *   --eg-occasion-{dark|light}-hero-scrim    0% to 85%
+ *   --eg-occasion-band-art, --eg-occasion-spot-art   url(...) or none (one shape for both modes)
+ *
+ * Roles are re-declared on every [data-theme] element, so a scoped preview must set data-theme on
+ * the element that carries the inputs (OccasionScope does). Every value must pass the contrast
+ * gate (/foundations/occasion-themes) before a theme can be scheduled.
+ */
+
+/* ---------------------------------------------------------------- swatches
+   The only colors an occasion accent may use. Built from primitives; no green (action), no Iris
+   (commerce), no Blurple (Discord), no amber (rating, warning), no red (danger), no sky (info). */
+:root {
+  --eg-occasion-swatch-frost: var(--eg-color-cyan-400);
+  --eg-occasion-swatch-ice: var(--eg-color-cyan-500);
+  --eg-occasion-swatch-glacier: var(--eg-color-cyan-600);
+  --eg-occasion-swatch-deep-ice: color-mix(in oklab, var(--eg-color-cyan-600) 62%, var(--eg-color-ink-900));
+  --eg-occasion-swatch-lake: var(--eg-color-blue-400);
+  --eg-occasion-swatch-cobalt: var(--eg-color-blue-700);
+  --eg-occasion-swatch-lilac: var(--eg-color-violet-400);
+  --eg-occasion-swatch-plum: var(--eg-color-violet-700);
+  --eg-occasion-swatch-blossom: var(--eg-color-pink-400);
+  --eg-occasion-swatch-magenta: var(--eg-color-pink-600);
+  --eg-occasion-swatch-berry: color-mix(in oklab, var(--eg-color-pink-600) 70%, var(--eg-color-ink-900));
+
+  /* Measurements of the decorative slots. Not changeable by a theme. */
+  --eg-occasion-edge-size: 3px;
+  --eg-occasion-band-height: 56px;
+  --eg-occasion-spot-size: 64px;
+  --eg-occasion-tint-amount: 12%;
+  --eg-occasion-edge-amount: 40%;
+
+  /* The art library for the two worked examples. Uploaded art is stored in R2 and set as url(). */
+  --eg-occasion-art-winter-hero-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='600' viewBox='0 0 1600 600'%3E%3Ccircle cx='1380' cy='150' r='54' fill='%2322d3ee' fill-opacity='0.18'/%3E%3Cpath d='M640 600 L960 380 L1100 470 L1290 290 L1470 440 L1600 360 V600Z' fill='%230891b2' fill-opacity='0.24'/%3E%3Cpath d='M820 600 L1060 450 L1210 520 L1400 400 L1600 500 V600Z' fill='%2322d3ee' fill-opacity='0.16'/%3E%3Cg fill='%23f7f8f8' fill-opacity='0.55'%3E%3Ccircle cx='1010' cy='120' r='2.5'/%3E%3Ccircle cx='1120' cy='210' r='2'/%3E%3Ccircle cx='1190' cy='90' r='3'/%3E%3Ccircle cx='1260' cy='250' r='2'/%3E%3Ccircle cx='1440' cy='230' r='2.5'/%3E%3Ccircle cx='1520' cy='110' r='2'/%3E%3Ccircle cx='1560' cy='300' r='3'/%3E%3Ccircle cx='1080' cy='320' r='2'/%3E%3Ccircle cx='1330' cy='330' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  --eg-occasion-art-winter-hero-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='600' viewBox='0 0 1600 600'%3E%3Ccircle cx='1380' cy='150' r='54' fill='%2306b6d4' fill-opacity='0.16'/%3E%3Cpath d='M640 600 L960 380 L1100 470 L1290 290 L1470 440 L1600 360 V600Z' fill='%230891b2' fill-opacity='0.14'/%3E%3Cpath d='M820 600 L1060 450 L1210 520 L1400 400 L1600 500 V600Z' fill='%2306b6d4' fill-opacity='0.1'/%3E%3Cg fill='%230891b2' fill-opacity='0.35'%3E%3Ccircle cx='1010' cy='120' r='2.5'/%3E%3Ccircle cx='1120' cy='210' r='2'/%3E%3Ccircle cx='1190' cy='90' r='3'/%3E%3Ccircle cx='1260' cy='250' r='2'/%3E%3Ccircle cx='1440' cy='230' r='2.5'/%3E%3Ccircle cx='1520' cy='110' r='2'/%3E%3Ccircle cx='1560' cy='300' r='3'/%3E%3Ccircle cx='1080' cy='320' r='2'/%3E%3Ccircle cx='1330' cy='330' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  --eg-occasion-art-winter-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 56'%3E%3Cpath d='M0 56 V38 Q30 26 60 36 T120 34 T180 32 T240 38 V56Z'/%3E%3Ccircle cx='34' cy='14' r='2'/%3E%3Ccircle cx='92' cy='8' r='1.5'/%3E%3Ccircle cx='150' cy='18' r='2'/%3E%3Ccircle cx='206' cy='10' r='1.5'/%3E%3C/svg%3E");
+  --eg-occasion-art-winter-spot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M32 6 V58 M9.5 19 L54.5 45 M9.5 45 L54.5 19'/%3E%3Cpath d='M25 11 L32 17 L39 11 M25 53 L32 47 L39 53' stroke-width='3'/%3E%3C/svg%3E");
+  --eg-occasion-art-sale-hero-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='600' viewBox='0 0 1600 600'%3E%3Cg fill='%23f472b6'%3E%3Cpolygon points='1000,600 1250,0 1340,0 1090,600' fill-opacity='0.3'/%3E%3Cpolygon points='1150,600 1400,0 1440,0 1190,600' fill-opacity='0.18'/%3E%3Cpolygon points='1270,600 1520,0 1640,0 1390,600' fill-opacity='0.12'/%3E%3Cpolygon points='1440,600 1690,0 1720,0 1470,600' fill-opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
+  --eg-occasion-art-sale-hero-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='600' viewBox='0 0 1600 600'%3E%3Cg fill='%23db2777'%3E%3Cpolygon points='1000,600 1250,0 1340,0 1090,600' fill-opacity='0.16'/%3E%3Cpolygon points='1150,600 1400,0 1440,0 1190,600' fill-opacity='0.1'/%3E%3Cpolygon points='1270,600 1520,0 1640,0 1390,600' fill-opacity='0.07'/%3E%3Cpolygon points='1440,600 1690,0 1720,0 1470,600' fill-opacity='0.16'/%3E%3C/g%3E%3C/svg%3E");
+  --eg-occasion-art-sale-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 56'%3E%3Cpolygon points='0,56 28,0 46,0 18,56'/%3E%3Cpolygon points='56,56 84,0 102,0 74,56'/%3E%3C/svg%3E");
+  --eg-occasion-art-sale-spot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill-rule='evenodd' d='M34 6 H56 A2 2 0 0 1 58 8 V30 L30 58 L6 34 Z M46 14 A4 4 0 1 0 46.01 14 Z'/%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------------------------- roles by mode */
+:root,
+[data-theme='dark'] {
+  --eg-occasion-accent: var(--eg-occasion-dark-accent, transparent);
+  --eg-occasion-accent-text: var(--eg-occasion-dark-accent-text, var(--eg-text-primary));
+  --eg-occasion-on-accent: var(--eg-occasion-dark-on-accent, var(--eg-text-primary));
+  --eg-occasion-hero-art: var(--eg-occasion-dark-hero-art, none);
+  --eg-occasion-hero-scrim: var(--eg-occasion-dark-hero-scrim, 0%);
+  --eg-occasion-tint: color-mix(in oklab, var(--eg-occasion-accent) var(--eg-occasion-tint-amount), transparent);
+  --eg-occasion-edge: color-mix(in oklab, var(--eg-occasion-accent) var(--eg-occasion-edge-amount), transparent);
+}
+
+[data-theme='light'] {
+  --eg-occasion-accent: var(--eg-occasion-light-accent, transparent);
+  --eg-occasion-accent-text: var(--eg-occasion-light-accent-text, var(--eg-text-primary));
+  --eg-occasion-on-accent: var(--eg-occasion-light-on-accent, var(--eg-text-primary));
+  --eg-occasion-hero-art: var(--eg-occasion-light-hero-art, none);
+  --eg-occasion-hero-scrim: var(--eg-occasion-light-hero-scrim, 0%);
+  --eg-occasion-tint: color-mix(in oklab, var(--eg-occasion-accent) var(--eg-occasion-tint-amount), transparent);
+  --eg-occasion-edge: color-mix(in oklab, var(--eg-occasion-accent) var(--eg-occasion-edge-amount), transparent);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --eg-occasion-accent: var(--eg-occasion-light-accent, transparent);
+    --eg-occasion-accent-text: var(--eg-occasion-light-accent-text, var(--eg-text-primary));
+    --eg-occasion-on-accent: var(--eg-occasion-light-on-accent, var(--eg-text-primary));
+    --eg-occasion-hero-art: var(--eg-occasion-light-hero-art, none);
+    --eg-occasion-hero-scrim: var(--eg-occasion-light-hero-scrim, 0%);
+    --eg-occasion-tint: color-mix(in oklab, var(--eg-occasion-accent) var(--eg-occasion-tint-amount), transparent);
+    --eg-occasion-edge: color-mix(in oklab, var(--eg-occasion-accent) var(--eg-occasion-edge-amount), transparent);
+  }
+}
+
+/* ---------------------------------------------------------------- worked example: winter
+   Frost in dark, glacier and deep ice in light. Tint banner, hero art, header edge, snow band,
+   snowflake spot. Every pair passes the gate in Kovari, Kovu and Honedly, dark and light. */
+[data-occasion='winter'] {
+  --eg-occasion-dark-accent: var(--eg-occasion-swatch-frost);
+  --eg-occasion-dark-accent-text: var(--eg-occasion-swatch-frost);
+  --eg-occasion-dark-on-accent: var(--eg-color-ink-900);
+  --eg-occasion-dark-hero-art: var(--eg-occasion-art-winter-hero-dark);
+  --eg-occasion-dark-hero-scrim: 55%;
+  --eg-occasion-light-accent: var(--eg-occasion-swatch-glacier);
+  --eg-occasion-light-accent-text: var(--eg-occasion-swatch-deep-ice);
+  --eg-occasion-light-on-accent: var(--eg-color-ink-900);
+  --eg-occasion-light-hero-art: var(--eg-occasion-art-winter-hero-light);
+  --eg-occasion-light-hero-scrim: 65%;
+  --eg-occasion-band-art: var(--eg-occasion-art-winter-band);
+  --eg-occasion-spot-art: var(--eg-occasion-art-winter-spot);
+}
+
+/* ---------------------------------------------------------------- worked example: sale
+   Blossom in dark, magenta and berry in light. Solid banner with the sale link, hero art,
+   header edge, striped band, tag spot. Linked to a site-wide sale: both switch on together. */
+[data-occasion='sale'] {
+  --eg-occasion-dark-accent: var(--eg-occasion-swatch-blossom);
+  --eg-occasion-dark-accent-text: var(--eg-occasion-swatch-blossom);
+  --eg-occasion-dark-on-accent: var(--eg-color-ink-900);
+  --eg-occasion-dark-hero-art: var(--eg-occasion-art-sale-hero-dark);
+  --eg-occasion-dark-hero-scrim: 50%;
+  --eg-occasion-light-accent: var(--eg-occasion-swatch-magenta);
+  --eg-occasion-light-accent-text: var(--eg-occasion-swatch-berry);
+  --eg-occasion-light-on-accent: var(--eg-color-paper-0);
+  --eg-occasion-light-hero-art: var(--eg-occasion-art-sale-hero-light);
+  --eg-occasion-light-hero-scrim: 60%;
+  --eg-occasion-band-art: var(--eg-occasion-art-sale-band);
+  --eg-occasion-spot-art: var(--eg-occasion-art-sale-spot);
+}

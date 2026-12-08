@@ -1,0 +1,41 @@
+/* Synced from Evergreen (packages/tokens/src/variants.css) by pnpm evergreen:sync at the ref in evergreen.lock.json. Proprietary, see src/evergreen/LICENSE. Do not edit: change Evergreen and re-sync. */
+/* Tailwind 4 variants for Evergreen. Import after "tailwindcss" (index.css does). */
+
+/* shadcn's dark: variant follows Evergreen's mode attribute. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ---------- Forced states ----------
+   Every interactive state can be shown statically, side by side, without a pointer or keyboard.
+   Component authors style states with these variants instead of hover:, active:, ... :
+
+     state-hover:     :hover (on devices that hover)        or forced "hover"
+     state-active:    :active                                or forced "active"
+     state-focus:     :focus-visible                         or forced "focus"
+     state-open:      [data-state=open], [aria-expanded=true] or forced "open"
+     state-selected:  [aria-selected=true], [aria-pressed=true], [data-state=checked|on|active],
+                      [data-selected=true]                   or forced "selected"   (a toggle that is on)
+     state-current:   [aria-current] other than "false"      or forced "current"    (where you are)
+     state-disabled:  :disabled, [aria-disabled=true], [data-disabled] or forced "disabled"
+     state-loading:   [data-loading=true], [aria-busy=true]  or forced "loading"
+
+   A state is forced with data-force-state="hover" (space-separated for several) on the element
+   itself, or on a wrapper marked data-force-scope, which forces it on its direct children (what
+   the docs app's StateMatrix does). The wrapper itself is not styled. A forced focus ring lands only
+   on a direct child that can take focus, or on a descendant marked data-force-target. */
+@custom-variant state-hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &:is([data-force-state~='hover']:not([data-force-scope]), :where([data-force-scope][data-force-state~='hover']) > *) {
+    @slot;
+  }
+}
+@custom-variant state-active (&:is(:active, [data-force-state~='active']:not([data-force-scope]), :where([data-force-scope][data-force-state~='active']) > *));
+@custom-variant state-focus (&:is(:focus-visible, [data-force-state~='focus']:not([data-force-scope]), :where([data-force-scope][data-force-state~='focus']) > *));
+@custom-variant state-open (&:is([data-state='open'], [aria-expanded='true'], [data-force-state~='open']:not([data-force-scope]), :where([data-force-scope][data-force-state~='open']) > *));
+@custom-variant state-selected (&:is([aria-selected='true'], [aria-pressed='true'], [data-state='checked'], [data-state='on'], [data-state='active'], [data-selected='true'], [data-force-state~='selected']:not([data-force-scope]), :where([data-force-scope][data-force-state~='selected']) > *));
+@custom-variant state-disabled (&:is(:disabled, [aria-disabled='true'], [data-disabled]:not([data-disabled='false']), [data-force-state~='disabled']:not([data-force-scope]), :where([data-force-scope][data-force-state~='disabled']) > *));
+@custom-variant state-loading (&:is([data-loading='true'], [aria-busy='true'], [data-force-state~='loading']:not([data-force-scope]), :where([data-force-scope][data-force-state~='loading']) > *));
+@custom-variant state-current (&:is([aria-current]:not([aria-current='false']), [data-force-state~='current']:not([data-force-scope]), :where([data-force-scope][data-force-state~='current']) > *));

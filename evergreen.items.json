@@ -1,0 +1,26 @@
+{
+  "$comment": "Which Evergreen registry items pnpm evergreen:sync copies into src/evergreen, with everything they depend on.",
+  "include": [
+    "base-layer",
+    "reading-layout",
+    "on-this-page",
+    "layout-primitives",
+    "code-block",
+    "code-tabs",
+    "callout",
+    "kbd",
+    "sidebar",
+    "breadcrumb",
+    "footer",
+    "command",
+    "button",
+    "card",
+    "badge",
+    "table",
+    "tabs",
+    "tooltip",
+    "mode-switch",
+    "labels",
+    "utils"
+  ]
+}

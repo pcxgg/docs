@@ -1,0 +1,367 @@
+{
+  "$comment": "Written by pnpm evergreen:sync. Do not edit. evergreen:sync --check fails if a synced file differs.",
+  "ref": "pcx-theme",
+  "tag": null,
+  "commit": "e0778a032986b3889cf62ede63a44b190c3015c5",
+  "items": [
+    "alert",
+    "badge",
+    "base-layer",
+    "breadcrumb",
+    "button",
+    "callout",
+    "card",
+    "code-block",
+    "code-tabs",
+    "command",
+    "copy-button",
+    "dialog",
+    "dropdown-menu",
+    "first-paint",
+    "footer",
+    "icon-button",
+    "icon-provider",
+    "input",
+    "kbd",
+    "labels",
+    "layout-primitives",
+    "mode-switch",
+    "nav-item",
+    "on-this-page",
+    "reading-layout",
+    "separator",
+    "sheet",
+    "sidebar",
+    "skeleton",
+    "spinner",
+    "table",
+    "tabs",
+    "tooltip",
+    "use-return-focus",
+    "utils"
+  ],
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "lucide-react": "^1.75.0",
+    "radix-ui": "^1.8.1",
+    "refractor": "^5.0.0",
+    "tailwind-merge": "^3.7.0",
+    "tw-animate-css": "^1.4.0"
+  },
+  "files": {
+    "src/evergreen/components/evergreen/breadcrumb-start.tsx": {
+      "from": "apps/docs/src/components/evergreen/breadcrumb-start.tsx",
+      "sha256": "deca56de00f210e27583d5898682e716e318935263bde711e86239485cf709e4"
+    },
+    "src/evergreen/components/evergreen/callout.tsx": {
+      "from": "apps/docs/src/components/evergreen/callout.tsx",
+      "sha256": "c4a3479021eee750a64264541313afde7d7445da32db6d6dccb0e4e08851b3e6"
+    },
+    "src/evergreen/components/evergreen/code-block-frame.tsx": {
+      "from": "apps/docs/src/components/evergreen/code-block-frame.tsx",
+      "sha256": "4e593e054342c3968d8814c1f8cb05db03af7f65480f6f0416384ab3c2edca35"
+    },
+    "src/evergreen/components/evergreen/code-block.tsx": {
+      "from": "apps/docs/src/components/evergreen/code-block.tsx",
+      "sha256": "e9d7c10ea569df6c989dbc0c68813f37ee46319c31594e7123d57e958ca9f2a7"
+    },
+    "src/evergreen/components/evergreen/code-tabs.tsx": {
+      "from": "apps/docs/src/components/evergreen/code-tabs.tsx",
+      "sha256": "f06a90653350e40b89ecc95ea6255f7b40f20155ae96a550cfa3bcee0128a662"
+    },
+    "src/evergreen/components/evergreen/copy-button.tsx": {
+      "from": "apps/docs/src/components/evergreen/copy-button.tsx",
+      "sha256": "97ae01752614e737146ecec0907d5480805b5e65f412d61c98807641f7a662f3"
+    },
+    "src/evergreen/components/evergreen/first-paint.tsx": {
+      "from": "apps/docs/src/components/evergreen/first-paint.tsx",
+      "sha256": "81e29a8a3ca6f2e3d14ae79e64a1d03eadff02513e7a21db6f10f679eff8f3b6"
+    },
+    "src/evergreen/components/evergreen/footer.tsx": {
+      "from": "apps/docs/src/components/evergreen/footer.tsx",
+      "sha256": "757bb783bfb4313bb4314206260be0b2f5463e01625fe47938c02b259d7b2398"
+    },
+    "src/evergreen/components/evergreen/icon-button-tooltip.tsx": {
+      "from": "apps/docs/src/components/evergreen/icon-button-tooltip.tsx",
+      "sha256": "2e102ddea79ab1680ed8854e546a1ca5b85202a241c927ff5b5d8b65b05032c4"
+    },
+    "src/evergreen/components/evergreen/icon-button.tsx": {
+      "from": "apps/docs/src/components/evergreen/icon-button.tsx",
+      "sha256": "96be4e502e5a89e04d0e670f7aa0fdb3abe5434af0a8b8c93747176906b132c5"
+    },
+    "src/evergreen/components/evergreen/icon-provider.tsx": {
+      "from": "apps/docs/src/components/evergreen/icon-provider.tsx",
+      "sha256": "01f7dc30973202351ad9548ac0c532728b03380571e67ebcb47233865dcc883a"
+    },
+    "src/evergreen/components/evergreen/kbd.tsx": {
+      "from": "apps/docs/src/components/evergreen/kbd.tsx",
+      "sha256": "c912614d978cd9714ea2f18c23653860e8136c3cd40c89c4581207904183cd74"
+    },
+    "src/evergreen/components/evergreen/labels.tsx": {
+      "from": "apps/docs/src/components/evergreen/labels.tsx",
+      "sha256": "2a7ffe9e35072aec8068be465a035510112627eeaa96fdc664eb85aaae74222d"
+    },
+    "src/evergreen/components/evergreen/layouts/landmark.tsx": {
+      "from": "apps/docs/src/components/evergreen/layouts/landmark.tsx",
+      "sha256": "a72907f0678a7176547fb05fbc2a7642a0b051abcbbbe0f148e3805de34da27a"
+    },
+    "src/evergreen/components/evergreen/layouts/layout-primitives.tsx": {
+      "from": "apps/docs/src/components/evergreen/layouts/layout-primitives.tsx",
+      "sha256": "87fc8a8fe947476e655fef9e68d3aba1205c74c3e17caf829cc98eb0618cbeb9"
+    },
+    "src/evergreen/components/evergreen/layouts/on-this-page.tsx": {
+      "from": "apps/docs/src/components/evergreen/layouts/on-this-page.tsx",
+      "sha256": "565fbc6e374742418fc86dc635c44fa4eb50b8a698d3ac41be01a2ce3e1ffb61"
+    },
+    "src/evergreen/components/evergreen/layouts/reading.tsx": {
+      "from": "apps/docs/src/components/evergreen/layouts/reading.tsx",
+      "sha256": "f267663e7788eb6253f8c1258bceb5236d931a0b6e605526f2f80db9a871f94d"
+    },
+    "src/evergreen/components/evergreen/lazy-part.tsx": {
+      "from": "apps/docs/src/components/evergreen/lazy-part.tsx",
+      "sha256": "76bcd814e4f7e1f823bbeb0283db06c83fcaf08c78dab7136f1b9c5be8645b07"
+    },
+    "src/evergreen/components/evergreen/mode-script.ts": {
+      "from": "apps/docs/src/components/evergreen/mode-script.ts",
+      "sha256": "b959743d20c8c84ffc56f330db3d66bf6ec285f6b217bc2dde4ac05e6e669e5f"
+    },
+    "src/evergreen/components/evergreen/mode-switch.tsx": {
+      "from": "apps/docs/src/components/evergreen/mode-switch.tsx",
+      "sha256": "4f20070a6031efc4296a563e756e8af3acfe14c1f5d298ab1a6e77ef33879023"
+    },
+    "src/evergreen/components/evergreen/nav-item.tsx": {
+      "from": "apps/docs/src/components/evergreen/nav-item.tsx",
+      "sha256": "59ea9f0ee04af5972189e5ea29c2205d51750d879ecdbf6f0ae60743ea5ac2f4"
+    },
+    "src/evergreen/components/evergreen/spinner.tsx": {
+      "from": "apps/docs/src/components/evergreen/spinner.tsx",
+      "sha256": "483ca5c8f9dbdd7965e4708e566c33b7d9c81bc50b3b98fca266e19b44f04b9b"
+    },
+    "src/evergreen/components/evergreen/use-return-focus.ts": {
+      "from": "apps/docs/src/components/evergreen/use-return-focus.ts",
+      "sha256": "678d715c0fa210550f1ec59428508a20aa0b41f11cbb8adedb97d744732ab78a"
+    },
+    "src/evergreen/components/ui/alert.tsx": {
+      "from": "apps/docs/src/components/ui/alert.tsx",
+      "sha256": "c4958abc14745a0d100604b3d635203490f46305026a244b6d37837c4a874c12"
+    },
+    "src/evergreen/components/ui/badge.tsx": {
+      "from": "apps/docs/src/components/ui/badge.tsx",
+      "sha256": "8c801ac47b58b7319748879be6f42921e1cc37d1be538f910d81d61edaae41ef"
+    },
+    "src/evergreen/components/ui/breadcrumb.tsx": {
+      "from": "apps/docs/src/components/ui/breadcrumb.tsx",
+      "sha256": "c5b09cb62c7f3ae750be4b507405aea4cd1271d450c83b9443e7c78f3eccddf6"
+    },
+    "src/evergreen/components/ui/button.tsx": {
+      "from": "apps/docs/src/components/ui/button.tsx",
+      "sha256": "91f655038196b3b9ba3cea9ce0cf898cca3e8a131fcd50a12a49eae5da2b5f44"
+    },
+    "src/evergreen/components/ui/card.tsx": {
+      "from": "apps/docs/src/components/ui/card.tsx",
+      "sha256": "d61d1c9d983a177ab168d5abc2680771c4feb8fc62a3d4964f4c9e8fb4d4fc8a"
+    },
+    "src/evergreen/components/ui/command.tsx": {
+      "from": "apps/docs/src/components/ui/command.tsx",
+      "sha256": "fe6e7426acd47792ba85cd18e1df4215e28e6b752fc419ac2db07951893eb08a"
+    },
+    "src/evergreen/components/ui/dialog.tsx": {
+      "from": "apps/docs/src/components/ui/dialog.tsx",
+      "sha256": "e7f6bd854595c6da1354ba874d340f2932ad46759186b361e24a64fded20bd6d"
+    },
+    "src/evergreen/components/ui/dropdown-menu.tsx": {
+      "from": "apps/docs/src/components/ui/dropdown-menu.tsx",
+      "sha256": "6346788342bff5afcb2939b03d36934f2e1b68d8b0d7edd9aacac20ac00e17a2"
+    },
+    "src/evergreen/components/ui/input.tsx": {
+      "from": "apps/docs/src/components/ui/input.tsx",
+      "sha256": "9ac169b21677d23702d17bb42305e573773e3056ed137d004d8c34f730772f9c"
+    },
+    "src/evergreen/components/ui/menu-parts.tsx": {
+      "from": "apps/docs/src/components/ui/menu-parts.tsx",
+      "sha256": "47fafb31437a29f9dea49dc75b090fc02a9548d9bfb69d15489819794fbc0bd2"
+    },
+    "src/evergreen/components/ui/separator.tsx": {
+      "from": "apps/docs/src/components/ui/separator.tsx",
+      "sha256": "245d9f84bb49d814311336f5af52fbab55c06f46c9492bcb4dec2fa21cee9bf4"
+    },
+    "src/evergreen/components/ui/sheet.tsx": {
+      "from": "apps/docs/src/components/ui/sheet.tsx",
+      "sha256": "e54bdcae89690d53eea33b97c11547fb1e665d62fa6930f539c1948dc25eea6f"
+    },
+    "src/evergreen/components/ui/sidebar.tsx": {
+      "from": "apps/docs/src/components/ui/sidebar.tsx",
+      "sha256": "f3a164296504d9fdec855e8696741d0a84f2d0be7b4c6acd8f90bb07ba2cc603"
+    },
+    "src/evergreen/components/ui/skeleton.tsx": {
+      "from": "apps/docs/src/components/ui/skeleton.tsx",
+      "sha256": "dd6de836368dfca954a19bfc5f8a3630240c04a794cd7eec906c6ddfd50cb591"
+    },
+    "src/evergreen/components/ui/table.tsx": {
+      "from": "apps/docs/src/components/ui/table.tsx",
+      "sha256": "7a0ed8cf8ed8a41c0c3c90ec040312309491d0a57273fb7dcbfee7ff2d3c9cdf"
+    },
+    "src/evergreen/components/ui/tabs.tsx": {
+      "from": "apps/docs/src/components/ui/tabs.tsx",
+      "sha256": "8e77c76ab943376d34071c13c4012d557028ac940f6e1bfb0c6b0d290d575076"
+    },
+    "src/evergreen/components/ui/tooltip.tsx": {
+      "from": "apps/docs/src/components/ui/tooltip.tsx",
+      "sha256": "4fc1a69850be675e0637279f64ab10e7f632f7a9f486ec0ea5a1b92af00bd75a"
+    },
+    "src/evergreen/hooks/use-mobile.ts": {
+      "from": "apps/docs/src/hooks/use-mobile.ts",
+      "sha256": "1060a018d0f35914952406188af73394c559d5b54f04744dd7f9d6f0fe38c2b3"
+    },
+    "src/evergreen/lib/theme-color.ts": {
+      "from": "apps/docs/src/lib/theme-color.ts",
+      "sha256": "8a0b880f787f47a2d95606f0bac8a27999aa4057f36d3f0dada15bc5702a2c61"
+    },
+    "src/evergreen/lib/utils.ts": {
+      "from": "apps/docs/src/lib/utils.ts",
+      "sha256": "7ec78d2a4efd0b245d5b424e3ae690b659b55c0825bbb47f08a08a0f916537b3"
+    },
+    "src/evergreen/LICENSE": {
+      "from": "LICENSE",
+      "sha256": "b8c55b7a467609e7985da2fa1928283d03dc28127555dd6ef6803db2bb856ba6"
+    },
+    "src/evergreen/tokens/css/base-rest.css": {
+      "from": "packages/tokens/css/base-rest.css",
+      "sha256": "fffbd10873dbc7feb905fabd19c1ffcdc9dd57314def2bfa5e12ef32b6b94252"
+    },
+    "src/evergreen/tokens/css/base-utilities.css": {
+      "from": "packages/tokens/css/base-utilities.css",
+      "sha256": "2b763b3b71706f5b018a2297fa398d7604a5d9d889a340b3f48ef00878b6d427"
+    },
+    "src/evergreen/tokens/css/base.css": {
+      "from": "packages/tokens/css/base.css",
+      "sha256": "6ae8f6d98ba102c99ff101a9d284c23fdf81b7819abd40739a28c02fe323fd19"
+    },
+    "src/evergreen/tokens/css/icon-motion.css": {
+      "from": "packages/tokens/css/icon-motion.css",
+      "sha256": "7f5bc666e8101238d438f641e0d7dc6fd93a0e9ed9f78483ea7a1325d027be3e"
+    },
+    "src/evergreen/tokens/css/index.css": {
+      "from": "packages/tokens/css/index.css",
+      "sha256": "eb54a06ca3ccbb661646f511eb61925a261b1fce5a7f76365cef0752e577ba20"
+    },
+    "src/evergreen/tokens/css/motion.css": {
+      "from": "packages/tokens/css/motion.css",
+      "sha256": "a0b58fc67f74c7b028f5eb621b30f3aee981b84191956ba95e02c8117b8d8020"
+    },
+    "src/evergreen/tokens/css/occasion.css": {
+      "from": "packages/tokens/css/occasion.css",
+      "sha256": "1986d0717357141758770cd14eeaaf622a6a0a84012d4200c6885ab242e27960"
+    },
+    "src/evergreen/tokens/css/primitives.css": {
+      "from": "packages/tokens/css/primitives.css",
+      "sha256": "e76f509337c8c4ef5a8d52a2c36c2a09d027e1658f29b4f0efd97d93f522fed7"
+    },
+    "src/evergreen/tokens/css/products/honedly.css": {
+      "from": "packages/tokens/css/products/honedly.css",
+      "sha256": "b4fe0bd7ad6745e7c833b07082211fecd132aa255923bb44a297ac0511d07c0a"
+    },
+    "src/evergreen/tokens/css/products/kovari.css": {
+      "from": "packages/tokens/css/products/kovari.css",
+      "sha256": "416497f99271f8bdfda23c69b91523ce7ff46c70bb189b812197fc4e0e112114"
+    },
+    "src/evergreen/tokens/css/products/kovu.css": {
+      "from": "packages/tokens/css/products/kovu.css",
+      "sha256": "f931ad8cac0c7bee79dddc45e0a2c98e55feeab1886d7cf039760f818cd439bb"
+    },
+    "src/evergreen/tokens/css/products/pcx.css": {
+      "from": "packages/tokens/css/products/pcx.css",
+      "sha256": "0740a1ed6268c1029227f6621f9a39ecc16d6e6b9b70a82b317a13046d381a1f"
+    },
+    "src/evergreen/tokens/css/roles.css": {
+      "from": "packages/tokens/css/roles.css",
+      "sha256": "9741b080fd91187a318cbcd462a73450a9172fa782923946c78e77bcf1dcf43d"
+    },
+    "src/evergreen/tokens/css/scales.css": {
+      "from": "packages/tokens/css/scales.css",
+      "sha256": "c50df62c2e2e328707712524b61363a6d44866db67b38025ae32b673c5f2c302"
+    },
+    "src/evergreen/tokens/css/shadcn.css": {
+      "from": "packages/tokens/css/shadcn.css",
+      "sha256": "a39f331cf0a81ab33cc6cdccf39de87c39701569cc9d8c4bfbeda1c3974b48a5"
+    },
+    "src/evergreen/tokens/css/theme.css": {
+      "from": "packages/tokens/css/theme.css",
+      "sha256": "4908d95d408c113efb9511353971340fe969c481ec50664f70078a54510d5ee9"
+    },
+    "src/evergreen/tokens/css/themes/honedly.css": {
+      "from": "packages/tokens/css/themes/honedly.css",
+      "sha256": "9e9f842a71220ecf29fb62e7262f354d09efc77028e36dbbdd0689fd735c5f61"
+    },
+    "src/evergreen/tokens/css/themes/kovari.css": {
+      "from": "packages/tokens/css/themes/kovari.css",
+      "sha256": "cafe77cc68bb6fb15be6e8a4d33914376b77cc86e338055d3fd0d70875c532dc"
+    },
+    "src/evergreen/tokens/css/themes/kovu.css": {
+      "from": "packages/tokens/css/themes/kovu.css",
+      "sha256": "770edd78c58b7ac1ca0e094516345b98b310431b4ed712b2f52a7dc9f548a585"
+    },
+    "src/evergreen/tokens/css/themes/pcx.css": {
+      "from": "packages/tokens/css/themes/pcx.css",
+      "sha256": "b8d4f47aa521c0a2bfc6ccf5b5d37104f7c75c7ca04a78b8781779cb226e50b9"
+    },
+    "src/evergreen/tokens/css/variants.css": {
+      "from": "packages/tokens/css/variants.css",
+      "sha256": "357d5568121ceec618c09308557369567db304d6249e71b1d6b94236c60a2398"
+    },
+    "src/evergreen/tokens/README.md": {
+      "from": "packages/tokens/README.md",
+      "sha256": "37f75253173db4011f3e51d6ccdab2754f207527b26c5d296a755d448061e4b3"
+    },
+    "src/evergreen/tokens/src/base-rest.css": {
+      "from": "packages/tokens/src/base-rest.css",
+      "sha256": "006f263a5eb8a3882b6a90a44499a7345533120ac19d2b06f407cecfd26b4fb8"
+    },
+    "src/evergreen/tokens/src/base-utilities.css": {
+      "from": "packages/tokens/src/base-utilities.css",
+      "sha256": "e8272b903d7ddbc5edf0c44fa1fcad4b868894440413d0fc1d205dbef6686d11"
+    },
+    "src/evergreen/tokens/src/base.css": {
+      "from": "packages/tokens/src/base.css",
+      "sha256": "425edc89481da2a998148d8d39bde48422be6b7870e8889d2f9d217188589621"
+    },
+    "src/evergreen/tokens/src/icon-motion.css": {
+      "from": "packages/tokens/src/icon-motion.css",
+      "sha256": "172a7e8b65e3c17bf746b5b5871f54d9c888a33438c06cbab710a1d1c3dd1515"
+    },
+    "src/evergreen/tokens/src/index.ts": {
+      "from": "packages/tokens/src/index.ts",
+      "sha256": "2e5437591e07e0fc8cbd3ec093e399d5f662f2ea0b418116f0df4f3f79ebe9a1"
+    },
+    "src/evergreen/tokens/src/motion-utilities.css": {
+      "from": "packages/tokens/src/motion-utilities.css",
+      "sha256": "dab787ef89cc25817b48ab508df3b55092b5a63120c658d33e63102a1d6283b5"
+    },
+    "src/evergreen/tokens/src/native/color.ts": {
+      "from": "packages/tokens/src/native/color.ts",
+      "sha256": "17acf1abdb57dcc0465e53c2040f34abf9e0a0b897ac2c54f83e531c22ae09a9"
+    },
+    "src/evergreen/tokens/src/native/honedly.ts": {
+      "from": "packages/tokens/src/native/honedly.ts",
+      "sha256": "d5192f2d9d0a24eee1ebe7328b03456a990f84391bdbf365632a34e9cae2aed9"
+    },
+    "src/evergreen/tokens/src/occasion.css": {
+      "from": "packages/tokens/src/occasion.css",
+      "sha256": "2147c496afb7211d25808ce134b49b12a0585df47dbbf8506d78c12f3b2de2bc"
+    },
+    "src/evergreen/tokens/src/product-css.ts": {
+      "from": "packages/tokens/src/product-css.ts",
+      "sha256": "d3035222b26402af67c4c4b11ea5027ea181479bca1881414989297f08c04ab7"
+    },
+    "src/evergreen/tokens/src/source.ts": {
+      "from": "packages/tokens/src/source.ts",
+      "sha256": "d9d1259da86b3ba98946b716ec11ecc9297137779fa28112b49d664625bafdfe"
+    },
+    "src/evergreen/tokens/src/variants.css": {
+      "from": "packages/tokens/src/variants.css",
+      "sha256": "818e5c7c291676830546287713033f2f1c6775b30ba128f54469e1fec7d2f8ba"
+    }
+  }
+}

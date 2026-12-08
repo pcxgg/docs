@@ -1,0 +1,787 @@
+/* Synced from Evergreen (packages/tokens/src/base-rest.css) by pnpm evergreen:sync at the ref in evergreen.lock.json. Proprietary, see src/evergreen/LICENSE. Do not edit: change Evergreen and re-sync. */
+/* The rest of the base layer: links and prose, native elements, touch and pointer, page-level
+   media (print, forced colors, more contrast, reduced transparency), the navigation progress bar's
+   motion, and the loading and broken states of media. Hand-written (not generated from
+   source.ts). Spec: /foundations/base-surfaces-2. Wave 3, lane base-rest.
+
+   It completes base.css (focus, color-scheme, scrollbars, selection, caret and accent, autofill,
+   placeholder, mark, tap highlight, touch-action, text-size-adjust) and never repeats a rule
+   from it. Both are in @layer base, so every Tailwind utility and every component class wins:
+   these rules only decide what an element looks like when nothing else says.
+
+   Opting out: index.css imports this file after base.css. A product that wants the tokens
+   without it imports the parts one by one (see the tokens README), or overrides a single rule in
+   its own @layer base.
+
+   Specificity: selectors use :is(), not :where(), on purpose. Tailwind's preflight is in the same
+   base layer with element selectors (a { color: inherit }, summary { display: list-item },
+   button, input, select { background: transparent }), so a zero-specificity rule here would lose
+   to it. Everything here is still in @layer base, so any utility or component class wins.
+
+   Rule of thumb for what is targeted: a bare element (no class attribute) is content, written by
+   people or rendered from Markdown, so it gets the full Evergreen treatment (links, summary
+   markers, kbd). An element with classes belongs to a component, which styles itself; the base
+   layer then only fixes what the browser gets wrong (fieldset min-width, number spinners, the
+   select arrow, the file button, alt text). */
+
+/* Safe-area insets (--eg-safe-top/right/bottom/left), the navigation progress bar's height
+   (--eg-nav-progress-height) and layer (--eg-z-nav-progress) are tokens in scales.css. */
+
+@layer base {
+  /* ---------- Links ----------
+     A bare link is a link in running text: action-text, underlined 1px at a 3px offset, the
+     line thickening to 2px on hover (no reflow: thickness is paint only). Links with classes
+     (navigation, buttons, cards, menu items) are styled by their component and are not
+     underlined. No visited color: the products are apps, and a second link color would break
+     "one meaning per color". */
+  :is(a[href]:not([class])) {
+    color: var(--eg-action-text);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-skip-ink: auto;
+  }
+  @media (hover: hover) {
+    :is(a[href]:not([class])):hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+  :is(a[href]:not([class])):visited {
+    color: var(--eg-action-text);
+  }
+
+  /* ---------- Prose defaults ----------
+     Headings balance their lines; paragraphs avoid a single word on the last line. Text breaks
+     a word only when nothing else fits (break-word keeps min-content, so tables and grids keep
+     their columns); long ids in running text wrap anywhere. Numbers in tables, times and data
+     line up. */
+  :is(h1, h2, h3, h4, h5, h6) {
+    text-wrap: balance;
+  }
+  :is(p, li, dd, dt, blockquote, figcaption, caption) {
+    text-wrap: pretty;
+  }
+  :is(body) {
+    overflow-wrap: break-word;
+  }
+  :is(p, li, dd, td, th, blockquote, figcaption) :is(code, samp, a[href]:not([class])) {
+    overflow-wrap: anywhere;
+  }
+  :is(table, time, data, output, meter, progress) {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Korean breaks between words, not inside them (from Kovu's web app). */
+  :is(:lang(ko)) {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- hr ----------
+     A 1px border-subtle hairline with space-6 around it; never a thicker or colored rule. Bare
+     rules only: a classed hr (the Prose component's, a Separator) draws itself, and adding a
+     border to one drawn with a background would double it. */
+  :is(hr:not([class])) {
+    height: 0;
+    margin-block: var(--eg-space-6);
+    border: 0;
+    border-block-start: var(--eg-border-1) solid var(--eg-border-subtle);
+    color: inherit;
+  }
+
+  /* ---------- kbd ----------
+     The same key as the Kbd component, for keys written in content: mono 500, 2xs, text-muted,
+     a 1px border-strong edge, xs radius. A key combination nests keys in an outer kbd, which
+     draws nothing itself. */
+  :is(kbd:not([class])) {
+    display: inline-block;
+    min-width: 18px;
+    padding: 1px 5px;
+    border: var(--eg-border-1) solid var(--eg-border-strong);
+    border-radius: var(--eg-radius-xs);
+    font-family: var(--eg-font-mono);
+    font-size: var(--eg-type-2xs);
+    font-weight: 500;
+    line-height: 14px;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--eg-text-muted);
+    vertical-align: 0.1em;
+  }
+  :is(kbd:not([class]):has(kbd)) {
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  /* ---------- abbr ----------
+     A dotted underline says there is more; the title gives it. help cursor only where a title
+     exists. */
+  :is(abbr[title]) {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    cursor: help;
+  }
+
+  /* ---------- details and summary ----------
+     A bare summary gets Evergreen's disclosure marker: a chevron in text-muted that turns a
+     quarter on open (transform only, duration-fast). Summaries with classes keep whatever their
+     component draws; their native marker takes text-muted. */
+  :is(summary) {
+    cursor: pointer;
+  }
+  :is(summary)::marker {
+    color: var(--eg-text-muted);
+  }
+  :is(summary:not([class])) {
+    display: flex;
+    align-items: center;
+    gap: var(--eg-space-2);
+    min-height: 32px;
+    list-style: none;
+    font-weight: 500;
+    color: var(--eg-text-primary);
+    border-radius: var(--eg-radius-xs);
+  }
+  :is(summary:not([class]))::-webkit-details-marker {
+    display: none;
+  }
+  :is(summary:not([class]))::before {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin-inline: 4px 2px;
+    border-block-end: 1.5px solid var(--eg-text-muted);
+    border-inline-end: 1.5px solid var(--eg-text-muted);
+    transform: rotate(-45deg);
+    transition: transform var(--eg-duration-fast, 120ms) var(--eg-ease-standard);
+  }
+  :is(details[open] > summary:not([class]))::before {
+    transform: rotate(45deg);
+  }
+  :is(details:not([class])) > :is(:not(summary)) {
+    margin-block-start: var(--eg-space-2);
+  }
+
+  /* ---------- dialog ----------
+     The scrim behind a native modal dialog, and the dialog's own colors. Tailwind's preflight
+     resets every margin to 0, which removes the browser's own centering (margin: auto) and pins
+     a modal dialog to the top-left corner; the margin comes back here. It never meets the
+     viewport edge: at most the viewport less space-4 on each side, in both directions (the
+     dialog scrolls inside, as the browser's own overflow: auto does). */
+  :is(dialog) {
+    margin: auto;
+    max-width: calc(100% - 2 * var(--eg-space-4));
+    max-height: calc(100dvh - 2 * var(--eg-space-4));
+    color: var(--eg-text-primary);
+    background-color: var(--eg-surface-1);
+    border: var(--eg-border-1) solid var(--eg-border-subtle);
+  }
+  :is(dialog)::backdrop {
+    background-color: var(--eg-surface-scrim);
+  }
+
+  /* ---------- progress and meter ----------
+     The native elements drawn like Evergreen's Progress and Meter: a 6px pill on surface-track.
+     progress fills with action-accent. meter fills with action-accent at its optimum, then
+     status-warning and status-danger as the value leaves it (that is status, so status colors). */
+  :is(progress, meter) {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-block;
+    width: 160px;
+    max-width: 100%;
+    height: 6px;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--eg-surface-track);
+    overflow: hidden;
+    vertical-align: middle;
+    color: var(--eg-action-accent);
+  }
+  :is(progress)::-webkit-progress-bar {
+    background: var(--eg-surface-track);
+    border-radius: 9999px;
+  }
+  :is(progress)::-webkit-progress-value {
+    background: var(--eg-action-accent);
+    border-radius: 9999px;
+  }
+  :is(progress)::-moz-progress-bar {
+    background: var(--eg-action-accent);
+    border-radius: 9999px;
+  }
+  /* Indeterminate: a still, half-strength track (no animation; a spinner says "working"). */
+  :is(progress:indeterminate)::-webkit-progress-bar {
+    background: color-mix(in oklab, var(--eg-action-accent) 35%, var(--eg-surface-track));
+  }
+  :is(progress:indeterminate)::-moz-progress-bar {
+    background: transparent;
+  }
+  :is(progress:indeterminate) {
+    background: color-mix(in oklab, var(--eg-action-accent) 35%, var(--eg-surface-track));
+  }
+  :is(meter)::-webkit-meter-bar {
+    height: 6px;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--eg-surface-track);
+  }
+  :is(meter)::-webkit-meter-optimum-value {
+    background: var(--eg-action-accent);
+    border-radius: 9999px;
+  }
+  :is(meter)::-webkit-meter-suboptimum-value {
+    background: var(--eg-status-warning);
+    border-radius: 9999px;
+  }
+  :is(meter)::-webkit-meter-even-less-good-value {
+    background: var(--eg-status-danger);
+    border-radius: 9999px;
+  }
+  :is(meter):-moz-meter-optimum::-moz-meter-bar {
+    background: var(--eg-action-accent);
+  }
+  :is(meter):-moz-meter-sub-optimum::-moz-meter-bar {
+    background: var(--eg-status-warning);
+  }
+  :is(meter):-moz-meter-sub-sub-optimum::-moz-meter-bar {
+    background: var(--eg-status-danger);
+  }
+
+  /* ---------- File input button ----------
+     The browser's "Choose file" button drawn as a small secondary button: control-sm tall,
+     surface-2 fill, 1px border-subtle, control radius, 500 weight. The file name beside it stays
+     text-secondary. A real upload uses the FileUpload component; this is for plain forms. */
+  :is(input[type='file']) {
+    max-width: 100%;
+    color: var(--eg-text-secondary);
+    font-size: var(--eg-type-sm);
+  }
+  :is(input[type='file'])::file-selector-button {
+    min-height: var(--eg-control-sm, 32px);
+    margin-inline-end: var(--eg-space-3);
+    padding: 0 var(--eg-space-3);
+    border: var(--eg-border-1) solid var(--eg-border-subtle);
+    border-radius: var(--eg-radius-control);
+    background-color: var(--eg-surface-2);
+    color: var(--eg-text-primary);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(input[type='file'])::file-selector-button {
+      transition: background-color var(--eg-duration-fast, 120ms) var(--eg-ease-standard);
+    }
+  }
+  @media (hover: hover) {
+    :is(input[type='file'])::file-selector-button:hover {
+      background-color: var(--eg-surface-hover);
+    }
+  }
+  :is(input[type='file']:disabled)::file-selector-button {
+    cursor: default;
+  }
+
+  /* ---------- Search field ----------
+     The native clear button, where the browser draws one (Chromium, Safari), is a 16px cross in
+     text-muted, text-primary on hover, on a bare search field. Fields with classes belong to a
+     component (SearchField draws its own clear button). The decoration (the magnifier some
+     engines add) is removed. */
+  :is(input[type='search']:not([class])) {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  :is(input[type='search']:not([class]))::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  :is(input[type='search']:not([class]))::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-inline-start: var(--eg-space-2);
+    background-color: var(--eg-text-muted);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' stroke='black' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' stroke='black' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+    cursor: pointer;
+  }
+  :is(input[type='search']:not([class]))::-webkit-search-cancel-button:hover {
+    background-color: var(--eg-text-primary);
+  }
+
+  /* ---------- Number spinners ----------
+     Hidden: they are 10px targets nobody can hit on a phone. The NumberInput component has its
+     own 44px steppers; arrow keys still step a plain number field. */
+  :is(input[type='number'])::-webkit-inner-spin-button,
+  :is(input[type='number'])::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  :is(input[type='number']) {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  /* ---------- Bare fields ----------
+     A text field, select or text area with no classes (a plain form: a newsletter box, an
+     admin quick filter, a server-rendered page) still looks like Evergreen's Input: control-md
+     tall, 11px across, a 1px border-strong edge, control radius, surface-sunken, text-primary,
+     16px text on phones so iOS does not zoom. Focus is the global ring. Never a fixed width.
+
+     Hidden fields are left alone: the class-less, aria-hidden native select that Radix Select
+     renders for form submission (and anything hidden or inert) keeps its 1px box.
+
+     The same selector is written out for every rule below (base, text area, invalid, disabled,
+     phones) so each has the same specificity and the later one wins: the phone rule must beat
+     the base rule's font size, which a shorter selector would not. */
+  :is(input:not([class], [aria-hidden='true'], [hidden], [inert]):not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'], [type='hidden'], [type='submit'], [type='button'], [type='reset'], [type='image']), select:not([class], [aria-hidden='true'], [hidden], [inert]), textarea:not([class], [aria-hidden='true'], [hidden], [inert])) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    min-height: var(--eg-control-md, 40px);
+    padding: 0 11px;
+    border: var(--eg-border-1) solid var(--eg-border-strong);
+    border-radius: var(--eg-radius-control);
+    background-color: var(--eg-surface-sunken);
+    color: var(--eg-text-primary);
+    font: inherit;
+    font-size: var(--eg-type-base);
+  }
+  :is(textarea:not([class], [aria-hidden='true'], [hidden], [inert])) {
+    min-height: 88px;
+    padding-block: 8px;
+    resize: vertical;
+  }
+  :is(input:not([class], [aria-hidden='true'], [hidden], [inert]):not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'], [type='hidden'], [type='submit'], [type='button'], [type='reset'], [type='image']), select:not([class], [aria-hidden='true'], [hidden], [inert]), textarea:not([class], [aria-hidden='true'], [hidden], [inert]))[aria-invalid='true'] {
+    border-color: var(--eg-status-danger);
+  }
+  :is(input:not([class], [aria-hidden='true'], [hidden], [inert]):not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'], [type='hidden'], [type='submit'], [type='button'], [type='reset'], [type='image']), select:not([class], [aria-hidden='true'], [hidden], [inert]), textarea:not([class], [aria-hidden='true'], [hidden], [inert])):disabled {
+    opacity: var(--eg-opacity-disabled);
+  }
+  /* Phones: 16px, so iOS does not zoom into the field. Same selector as the base rule (so it
+     wins by order); the file button is not a text field and keeps its size. */
+  @media (max-width: 639.98px) {
+    :is(input:not([class], [aria-hidden='true'], [hidden], [inert]):not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'], [type='hidden'], [type='submit'], [type='button'], [type='reset'], [type='image']), select:not([class], [aria-hidden='true'], [hidden], [inert]), textarea:not([class], [aria-hidden='true'], [hidden], [inert])) {
+      font-size: 16px;
+    }
+  }
+
+  /* ---------- Native select ----------
+     A bare single-line native select (components with classes draw their own chevron) draws Evergreen's chevron in text-muted (two gradients in the
+     element's own colors, so it follows the mode with no image), with room for it at the end.
+     Its options take the surface and text roles, so the open list is not white in dark mode
+     where the browser lets us color it. Multi-line selects keep the native look. */
+  :is(select:not([class], [aria-hidden='true'], [hidden], [inert]):not([multiple]):not([size])) {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-inline-end: 36px;
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--eg-text-muted) 50%),
+      linear-gradient(135deg, var(--eg-text-muted) 50%, transparent 50%);
+    background-position:
+      calc(100% - 18px) 50%,
+      calc(100% - 13px) 50%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    text-overflow: ellipsis;
+  }
+  :is(select:not([class], [aria-hidden='true'], [hidden], [inert]):not([multiple]):not([size]))::-ms-expand {
+    display: none;
+  }
+  :is(option, optgroup) {
+    background-color: var(--eg-surface-1);
+    color: var(--eg-text-primary);
+  }
+
+  /* ---------- fieldset and legend ----------
+     No browser frame and, above all, min-width 0: a fieldset is min-content wide by default, so
+     one long option label pushes the page sideways. The legend is the group's label: md, 600,
+     text-primary, space-3 above the first control. */
+  :is(fieldset) {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  :is(legend) {
+    max-width: 100%;
+    padding: 0;
+    margin-block-end: var(--eg-space-3);
+    font-size: var(--eg-type-md);
+    line-height: var(--eg-type-md-line);
+    font-weight: 600;
+    color: var(--eg-text-primary);
+    white-space: normal;
+  }
+
+  /* ---------- Images, video and frames ----------
+     Tailwind's preflight already makes them block and fluid. Evergreen adds: the alt text a
+     browser draws when an image fails is small, muted and italic, so a broken image reads as
+     "missing", not as content; video and frames never overflow; frames have no border and the
+     media placeholder fill (surface-track) while their page loads. Media radius comes from the component, not from here. */
+  :is(img) {
+    font-size: var(--eg-type-sm);
+    line-height: var(--eg-type-sm-line);
+    font-style: italic;
+    color: var(--eg-text-muted);
+  }
+  :is(video, iframe, embed, object) {
+    max-width: 100%;
+  }
+  :is(iframe) {
+    border: 0;
+    background-color: var(--eg-surface-track);
+  }
+  :is(video) {
+    background-color: var(--eg-color-ink-950);
+  }
+
+  /* ---------- Pointer ----------
+     The pointer hand only on things that act when clicked: links, buttons, summary, labels of
+     checkboxes and radios, and the file button. Everything else keeps the arrow or the text
+     beam. Disabled things are inert: the default arrow, never not-allowed (a stop sign blames
+     the person; the reason belongs in text beside the control). */
+  :is(a[href], button, [role='button'], [role='link'], [role='tab'], [role='menuitem'], [role='option'], [role='switch'], [role='checkbox'], [role='radio'], label:has(> input[type='checkbox']), label:has(> input[type='radio']), input[type='checkbox'], input[type='radio'], select):not(:disabled, [aria-disabled='true'], [data-disabled]) {
+    cursor: pointer;
+  }
+  :is(:disabled, [aria-disabled='true'], [data-disabled]) {
+    cursor: default;
+  }
+  /* No long-press callout on controls (it fights the pressed state); links keep it, so people can
+     preview or share them. */
+  :is(button, [role='button']) {
+    -webkit-touch-callout: none;
+  }
+
+  /* ---------- Smooth scrolling ----------
+     Off by default (base.css). A product that wants in-page jumps to glide opts in with
+     data-scroll="smooth" on <html>; it only applies when motion is allowed. */
+  @media (prefers-reduced-motion: no-preference) {
+    :is(html[data-scroll='smooth']) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* ---------- Windows high contrast (forced colors) ----------
+     The system palette replaces every color. What would vanish, and what keeps it:
+     - Edges drawn only with a shadow (panels, menus, popovers, dialogs, toasts): an outline in
+       CanvasText (outline does not take room, so nothing moves).
+     - Selected, current and checked items, shown only by a fill: a 2px SelectedItem outline
+       inside the box. The focus ring (Highlight, outside the box) still wins on focus.
+     - Fills that carry meaning (progress, meters, switches, the navigation bar): opt in with
+       data-forced-colors="fill" and they keep a Highlight fill.
+     - Disabled: GrayText.
+     base.css already keeps the focus ring (Highlight) and both duotone icon layers. */
+  @media (forced-colors: active) {
+    :is([role='menu'], [role='listbox'], [role='dialog'], [role='alertdialog'], [role='tooltip'], dialog, [data-slot='popover-content'], [data-slot='card'], [data-slot='panel'], [data-sonner-toast]) {
+      outline: 1px solid CanvasText;
+      outline-offset: 0;
+    }
+    :is([aria-selected='true'], [aria-current]:not([aria-current='false']), [aria-pressed='true'], [data-state='checked'], [data-state='on']):not(:focus-visible) {
+      outline: 2px solid SelectedItem;
+      outline-offset: -2px;
+    }
+    :is(:disabled, [aria-disabled='true']) {
+      color: GrayText;
+      border-color: GrayText;
+    }
+    :is([data-forced-colors='fill']) {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+    :is(progress, meter) {
+      forced-color-adjust: auto;
+      border: 1px solid CanvasText;
+    }
+    :is(summary:not([class]))::before {
+      border-color: CanvasText;
+    }
+    :is(img) {
+      color: CanvasText;
+    }
+    :is(a[href]:not([class])) {
+      color: LinkText;
+    }
+  }
+
+  /* ---------- More contrast ----------
+     When people ask the system for more contrast: hairlines become border-strong, muted text
+     becomes text-secondary (and so do placeholders, which use text-muted), the scrim is darker,
+     and disabled things fade less. Set on every scope that declares tokens, with !important,
+     because themes and nested scopes re-declare these roles. */
+  @media (prefers-contrast: more) {
+    :root,
+    [data-theme],
+    [data-product] {
+      --eg-border-subtle: var(--eg-border-strong) !important;
+      --eg-text-muted: var(--eg-text-secondary) !important;
+      --eg-opacity-disabled: 0.65 !important;
+      --eg-surface-scrim: color-mix(in oklab, var(--eg-color-ink-950) 85%, transparent) !important;
+    }
+    :is(a[href]:not([class])) {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  /* ---------- Reduced transparency ----------
+     The scrim becomes nearly opaque and nothing blurs what is behind it. (Hairlines and hovers
+     are solid in every product since 0.3.3.) */
+  @media (prefers-reduced-transparency: reduce) {
+    :root,
+    [data-theme],
+    [data-product] {
+      --eg-surface-scrim: color-mix(in oklab, var(--eg-surface-canvas) 94%, transparent) !important;
+    }
+    *,
+    ::before,
+    ::after {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+  }
+
+  /* ---------- Print ----------
+     Black on white with no chrome, whatever mode the page is in (dark is the default, so the
+     dark values must all be replaced, not only the surfaces).
+     - Colors: surfaces paper-0, text ink-950 / ink-800 / ink-600, hairlines grey, no shadows.
+       Every other role that is text or sits behind text takes its light-mode value: links,
+       status text and tints, commerce (iris) text, the rating, the search highlight and every
+       code syntax color (dark syntax colors on white paper are under 3:1).
+     - Left out: navigation, side columns, overlays, toasts, the controls in the page header
+       (search, mode and product switches, menu buttons) and anything marked data-print="hide"
+       or print-hide. data-print="show" keeps one of those, with its own display.
+     - A bare link to another site prints its address after it. Links inside the site
+       (/terms, #section) print no address: without the host it means nothing on paper.
+     - Code wraps instead of running off the page. Headings stay with what follows them;
+       images, figures, table rows and code blocks are not split across pages. */
+  @media print {
+    :root,
+    [data-theme],
+    [data-product] {
+      color-scheme: light;
+      --eg-surface-canvas: var(--eg-color-paper-0) !important;
+      --eg-surface-1: var(--eg-color-paper-0) !important;
+      --eg-surface-2: var(--eg-color-paper-0) !important;
+      --eg-surface-3: var(--eg-color-paper-0) !important;
+      --eg-surface-sunken: var(--eg-color-paper-0) !important;
+      --eg-surface-track: var(--eg-color-paper-5) !important;
+      --eg-surface-hover: transparent !important;
+      --eg-text-primary: var(--eg-color-ink-950) !important;
+      --eg-text-secondary: var(--eg-color-ink-800) !important;
+      --eg-text-muted: var(--eg-color-ink-600) !important;
+      --eg-text-disabled: var(--eg-color-ink-400) !important;
+      /* Cover scrims and default covers are backgrounds, which do not print: text laid on a cover
+         prints in ink, like the rest of the page. */
+      --eg-text-on-media: var(--eg-color-ink-950) !important;
+      --eg-action-text: var(--eg-color-ink-950) !important;
+      --eg-action-selected: var(--eg-color-green-50) !important;
+      --eg-action-selected-edge: var(--eg-color-green-edge-l) !important;
+      --eg-border-subtle: var(--eg-color-paper-8) !important;
+      --eg-border-strong: var(--eg-color-ink-400) !important;
+      --eg-base-iris-text: var(--eg-color-iris-650) !important;
+      --eg-base-iris-tint: var(--eg-color-iris-50) !important;
+      --eg-status-success: var(--eg-color-green-600) !important;
+      --eg-status-success-tint: var(--eg-color-green-50) !important;
+      --eg-status-success-edge: var(--eg-color-green-edge-l) !important;
+      --eg-status-warning: var(--eg-color-amber-800) !important;
+      --eg-status-warning-tint: var(--eg-color-amber-tint-l) !important;
+      --eg-status-warning-edge: var(--eg-color-amber-edge-l) !important;
+      --eg-status-danger: var(--eg-color-red-700) !important;
+      --eg-status-danger-tint: var(--eg-color-red-tint-l) !important;
+      --eg-status-danger-edge: var(--eg-color-red-edge-l) !important;
+      --eg-status-info: var(--eg-color-sky-700) !important;
+      --eg-status-info-tint: var(--eg-color-sky-tint-l) !important;
+      --eg-status-info-edge: var(--eg-color-sky-edge-l) !important;
+      --eg-rating: var(--eg-color-amber-700) !important;
+      /* A fill that shows on white paper behind ink-950 text (the light mode tint is too pale
+         to see on paper). */
+      --eg-search-highlight: var(--eg-color-amber-edge-l) !important;
+      --eg-code-bg: var(--eg-color-paper-0) !important;
+      --eg-code-fg: var(--eg-color-ink-950) !important;
+      --eg-code-comment: var(--eg-color-code-comment-l) !important;
+      --eg-code-punct: var(--eg-color-ink-600) !important;
+      --eg-code-keyword: var(--eg-color-violet-700) !important;
+      --eg-code-string: var(--eg-color-code-string-l) !important;
+      --eg-code-number: var(--eg-color-code-number-l) !important;
+      --eg-code-function: var(--eg-color-blue-700) !important;
+      --eg-code-type: var(--eg-color-code-type-l) !important;
+      --eg-code-property: var(--eg-color-code-property-l) !important;
+    }
+    html,
+    body {
+      background: var(--eg-color-paper-0) !important;
+      color: var(--eg-color-ink-950) !important;
+    }
+    *,
+    ::before,
+    ::after {
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+    :is(nav, aside, dialog, [role='dialog'], [role='navigation'], [role='complementary'], [data-sonner-toaster], [data-print='hide']):not([data-print='show']),
+    :is(header, [role='banner']) :is(button, input, select, textarea, [role='search'], [role='group'], [role='toolbar'], [role='combobox']):not([data-print='show']) {
+      display: none !important;
+    }
+    /* With the side column left out, the main column takes the whole row, so a shell grid
+       (rail | content) printed wide does not squeeze the content into the rail's track. */
+    :is(main) {
+      grid-column: 1 / -1;
+    }
+    :is(a[href^='http']:not([class]))::after {
+      content: ' (' attr(href) ')';
+      font-size: 0.85em;
+      overflow-wrap: anywhere;
+    }
+    :is(pre, code) {
+      white-space: pre-wrap !important;
+      overflow-wrap: anywhere;
+    }
+    :is(pre) {
+      overflow: visible !important;
+      max-height: none !important;
+      border: 1px solid var(--eg-color-paper-8);
+    }
+    :is(h1, h2, h3, h4, h5, h6) {
+      break-after: avoid;
+    }
+    :is(img, svg, figure, tr, pre, blockquote) {
+      break-inside: avoid;
+    }
+    :is(p, li) {
+      orphans: 3;
+      widows: 3;
+    }
+  }
+}
+
+/* ---------- Navigation progress bar: motion ----------
+   The bar along the top of the page while the next page loads. Transform only: it grows with
+   scaleX from the left and fades out when the page arrives. Under reduced motion it does not
+   creep: it sits still at full width while loading, and appears and leaves at once.
+   Spec: /foundations/base-surfaces-2#navigation-progress, component NavigationProgress. */
+@keyframes eg-nav-progress-trickle {
+  0% {
+    transform: scaleX(0.08);
+  }
+  20% {
+    transform: scaleX(0.35);
+  }
+  50% {
+    transform: scaleX(0.62);
+  }
+  80% {
+    transform: scaleX(0.8);
+  }
+  100% {
+    transform: scaleX(0.9);
+  }
+}
+@keyframes eg-nav-progress-out {
+  to {
+    opacity: 0;
+  }
+}
+.eg-nav-progress {
+  pointer-events: none;
+  height: var(--eg-nav-progress-height);
+  overflow: hidden;
+}
+.eg-nav-progress-bar {
+  height: 100%;
+  width: 100%;
+  background-color: var(--eg-action-accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+:is([dir='rtl']) .eg-nav-progress-bar {
+  transform-origin: right center;
+}
+.eg-nav-progress[data-state='loading'] .eg-nav-progress-bar {
+  animation: eg-nav-progress-trickle 8s cubic-bezier(0.1, 0.7, 0.2, 1) forwards;
+}
+.eg-nav-progress[data-state='progress'] .eg-nav-progress-bar {
+  transform: scaleX(var(--eg-nav-progress-value, 0));
+  transition: transform var(--eg-duration-base) var(--eg-ease-standard);
+}
+.eg-nav-progress[data-state='done'] .eg-nav-progress-bar {
+  transform: scaleX(1);
+  transition: transform var(--eg-duration-fast, 120ms) var(--eg-ease-standard);
+}
+.eg-nav-progress[data-state='done'] {
+  animation: eg-nav-progress-out var(--eg-duration-base) var(--eg-ease-exit) var(--eg-duration-fast, 120ms) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .eg-nav-progress[data-state='loading'] .eg-nav-progress-bar,
+  .eg-nav-progress[data-state='done'] .eg-nav-progress-bar {
+    animation: none;
+    transition: none;
+    transform: scaleX(1);
+  }
+  .eg-nav-progress[data-state='progress'] .eg-nav-progress-bar {
+    transition: none;
+  }
+  .eg-nav-progress[data-state='done'] {
+    animation: none;
+    opacity: 0;
+  }
+}
+/* The same under the in-app "reduce motion" switch (data-reduce-motion on the root). */
+:root[data-reduce-motion] .eg-nav-progress[data-state='loading'] .eg-nav-progress-bar,
+:root[data-reduce-motion] .eg-nav-progress[data-state='done'] .eg-nav-progress-bar {
+  animation: none;
+  transition: none;
+  transform: scaleX(1);
+}
+:root[data-reduce-motion] .eg-nav-progress[data-state='progress'] .eg-nav-progress-bar {
+  transition: none;
+}
+:root[data-reduce-motion] .eg-nav-progress[data-state='done'] {
+  animation: none;
+  opacity: 0;
+}
+@media (forced-colors: active) {
+  .eg-nav-progress-bar {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+}
+@media print {
+  .eg-nav-progress {
+    display: none;
+  }
+}
+
+/* ---------- Reader preferences (0.3.2) ----------
+   ReaderPrefs (and useReaderPrefs) set data-reader-width, data-reader-density and
+   data-reader-sticky on the root. Unlayered on purpose: the tokens they change are declared
+   unlayered in scales.css, which a layered rule could never override.
+   - wide: Standard pages (page-standard, max-w-standard) use the whole window inside the gutters.
+   - compact: --eg-density-step (0px) becomes one space step, 4px, taken off row padding by
+     Table cells and ListRow.
+   - sticky off: anything marked data-sticky-header scrolls with the page. */
+[data-reader-width='wide'] {
+  --eg-width-standard: 100%;
+}
+[data-reader-density='compact'] {
+  --eg-density-step: var(--eg-space-1);
+}
+[data-reader-sticky='off'] [data-sticky-header] {
+  position: relative !important;
+}
+
+/* ---------- Cookie consent room (0.3.2) ----------
+   While a pinned CookieConsentBanner shows, it sets --eg-consent-room (its height plus 16px) and
+   data-consent-open on the root. The page keeps that room free at the bottom, so the footer and a
+   focused control are never under the banner. In @layer base: a product's own rule wins. */
+@layer base {
+  :root[data-consent-open] {
+    scroll-padding-bottom: var(--eg-consent-room, 0px);
+  }
+  :root[data-consent-open] body {
+    padding-bottom: var(--eg-consent-room, 0px);
+  }
+}
