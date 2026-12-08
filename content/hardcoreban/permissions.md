@@ -25,6 +25,10 @@ order: 30
 | `hardcoreban.top` | everyone | `/hcb top` |
 | `hardcoreban.reload` | op | `/hcb reload` |
 | `hardcoreban.info` | op | `/hcb info` |
+| `hardcoreban.notify` | op | Told on join about a newer release, announcements and known problems (2.1.0 or later) |
+| `hardcoreban.changelog` | op | `/hcb changelog` (2.1.0 or later) |
+| `hardcoreban.language` | op | `/hcb language download`, which writes a messages file (2.1.0 or later) |
+| `hardcoreban.report` | op | `/hcb report`, which sends an error report after a confirm (2.1.0 or later) |
 | `hardcoreban.bypass` | nobody | Deaths never ban this player, cost no life and do not tag them in combat |
 | `hardcoreban.rank.<name>` | nobody | Puts the player in the rank `<name>` from the `ranks` section |
 
@@ -47,6 +51,9 @@ Notes:
   [Escalation and ranks](./features/escalation-and-ranks.md#ranks).
 - Revoking `hardcoreban.revive.item` stops players from reviving with the item; the item itself
   stays in their inventory.
+- `hardcoreban.notify`, `hardcoreban.changelog`, `hardcoreban.language` and `hardcoreban.report`
+  are children of `hardcoreban.admin`. Take away `hardcoreban.notify` from staff who should not see
+  update notices on join. See [Updates and reports](./features/updates-and-reports.md).
 
 ## Velocity permission
 

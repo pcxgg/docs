@@ -44,7 +44,13 @@ ranks with their own rules, statistics, Discord messages and a Velocity plugin f
 - **Networks**: a Velocity plugin that refuses banned players or sends them to a lobby. See
   [Velocity](./features/velocity.md).
 - **Languages**: English, plus German, Spanish, French, Italian and Polish (machine
-  translations), every message editable. See [Messages and languages](./messages.md).
+  translations), more with `/hcb language download`, every message editable. See
+  [Messages and languages](./messages.md).
+- **Update notices and error reports**: a notice in the console and on admin join when a newer
+  release is out, the author's announcements, a warning when your Minecraft version needs a newer
+  HardcoreBan or your version has a known problem, `/hcb changelog`, and an error report you see
+  before you confirm it. Nothing about your server is sent, and every part can be switched off.
+  Needs 2.1.0 or later. See [Updates and reports](./features/updates-and-reports.md).
 
 Everything past the plain death ban is switched on in `config.yml`, one feature at a time.
 

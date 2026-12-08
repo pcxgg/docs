@@ -23,6 +23,12 @@ language: "en"
 | `pl` | Polish (machine translation) | `messages_pl.yml` |
 
 The file for the chosen language is written to `plugins/HardcoreBan/` the first time it is used.
+
+Other languages can be downloaded with `/hcb language download <code>` (HardcoreBan 2.1.0 or
+later), for example `/hcb language download pt_br`. The file is saved as `messages_<code>.yml`;
+set `language: "pt_br"` and run `/hcb reload` to use it. See
+[Updates and reports](./features/updates-and-reports.md#hcb-language-download).
+
 Corrections to the translations are welcome on
 [GitHub](https://github.com/pcxgg/hardcoreban/issues).
 
@@ -39,9 +45,11 @@ Corrections to the translations are welcome on
   bundled text of your language, then to English. You can delete everything you leave as it is.
 - **A file that is not valid YAML** is reported at reload and the bundled messages are used until
   it is fixed; the rest of the plugin is unaffected.
-- **Your own language:** HardcoreBan reads only the six codes above. To translate into another
-  language, take one of the six files (for example set `language: "en"` and translate
-  `messages.yml`).
+- **Your own language:** besides the six codes above, HardcoreBan reads any
+  `messages_<code>.yml` in its folder, downloaded or written by you (2.1.0 or later), with English
+  for every key it does not have. A code with no file falls back to English and is reported. On
+  earlier versions, translate one of the six files instead (for example set `language: "en"` and
+  translate `messages.yml`).
 
 Duration units and other plain words are plain text: no colours there.
 
@@ -81,7 +89,7 @@ Duration units and other plain words are plain text: no colours there.
 | `usage` | `<usage>`: the correct syntax |
 | `help-header` | `<version>` |
 | `help-entry` | `<usage>`, `<description>` |
-| `help-ban`, `help-unban`, `help-check`, `help-list`, `help-history`, `help-lives`, `help-revive`, `help-reviveitem`, `help-gui`, `help-stats`, `help-top`, `help-display`, `help-reload`, `help-info` | none (the `<description>` of each subcommand) |
+| `help-ban`, `help-unban`, `help-check`, `help-list`, `help-history`, `help-lives`, `help-revive`, `help-reviveitem`, `help-gui`, `help-stats`, `help-top`, `help-display`, `help-reload`, `help-info`, `help-changelog`, `help-language`, `help-report` | none (the `<description>` of each subcommand) |
 | `player-not-found`, `player-offline`, `ban-cancelled`, `unbanned`, `not-banned`, `check-not-banned`, `history-header`, `history-empty`, `revived`, `revive-cancelled`, `revive-admin-ban` | `<player>` |
 | `invalid-duration` | `<error>`: what is wrong |
 | `invalid-page` | `<page>` |
@@ -176,6 +184,37 @@ The `{cause}` and `{source}` values passed to [webhooks and command hooks](./int
 follow the `language` setting. A script that matches on them should be written for the language
 you use.
 :::
+
+### Updates and reports
+
+The messages of the [PCX service](./features/updates-and-reports.md), in HardcoreBan 2.1.0 or
+later. The join notices go to players with `hardcoreban.notify`.
+
+| Key | Placeholders |
+|-----|--------------|
+| `update-available` | `<latest>`: the newer release, `<version>`: the running one, `<url>`: where to download it |
+| `service-announcement`, `service-announcement-critical` | `<text>`: the announcement (in English), `<url>`: where to read more |
+| `service-incompatible` | `<version>`, `<minecraft>`: the server's Minecraft version, `<required>`: the first release that supports it, `<url>` |
+| `service-unsafe` | `<version>`, `<reason>`, `<fixed>`: the release with the fix, `<url>`: the documentation |
+| `service-unsafe-unfixed` | `<version>`, `<reason>`, `<url>` |
+| `service-unreachable` | `<error>`: why |
+| `changelog-header` | `<version>`: the running one |
+| `changelog-release` | `<version>`, `<date>` |
+| `changelog-note` | `<note>`: one line of the release notes |
+| `changelog-empty`, `language-english`, `report-header`, `report-confirm`, `report-nothing-pending`, `report-sending` | none |
+| `language-downloading` | `<code>` |
+| `language-saved` | `<file>`, `<code>` |
+| `language-saved-current`, `language-unchanged` | `<file>` |
+| `language-backup` | `<backup>`: where the edited copy was kept |
+| `language-failed` | `<code>`, `<error>` |
+| `report-summary` | `<plugin>`, `<version>`, `<platform>`, `<minecraft>`, `<java>` |
+| `report-error` | `<error>`: the first line of the last error, `<lines>` |
+| `report-config` | `<lines>`: how many lines of `config.yml` go with it |
+| `report-notes` | `<notes>` |
+| `report-file` | `<file>`: where the full text is |
+| `report-sent` | `<url>`: the report's private link |
+| `report-rate-limited` | `<seconds>`: how long to wait |
+| `report-failed` | `<error>` |
 
 ## Velocity messages
 

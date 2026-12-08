@@ -26,6 +26,9 @@ the ones marked "players only".
 | `/hcb display <actionbar\|bossbar> <on\|off>` | `hardcoreban.display` | Switch your own displays |
 | `/hcb reload` | `hardcoreban.reload` | Reload the config and messages |
 | `/hcb info` | `hardcoreban.info` | Version, platform, database state |
+| `/hcb changelog` | `hardcoreban.changelog` | The recent releases and what changed (2.1.0 or later) |
+| `/hcb language download <code>` | `hardcoreban.language` | Download a translation of the messages (2.1.0 or later) |
+| `/hcb report [notes]` | `hardcoreban.report` | Show an error report; `/hcb report confirm` sends it (2.1.0 or later) |
 
 Some subcommands only exist while their feature is on. They are hidden from help and tab
 completion, and answer "You don't have permission", otherwise:
@@ -34,6 +37,8 @@ completion, and answer "You don't have permission", otherwise:
 - `stats` and `top` need `stats.enabled: true` (on by default).
 - `display` needs `displays.action-bar.enabled` or `displays.boss-bar.enabled`.
 - `revive` for players without `hardcoreban.revive` needs `revive.item.enabled: true`.
+- `changelog`, `language` and `report` need `service.enabled` and their own switch under `service`
+  (`service.changelog`, `service.languages`, `service.reports`; all on by default).
 
 ### Durations
 
@@ -220,6 +225,43 @@ not loaded yet, connected, last operation failed), the number of active bans, kn
 unsaved changes, the Floodgate prefix if Floodgate is installed, the clock difference to the
 database if there is one, and the last database error. The first thing to run when something
 looks wrong; see [Troubleshooting](./troubleshooting.md).
+
+### changelog
+
+`/hcb changelog`. Permission: `hardcoreban.changelog`. Needs HardcoreBan 2.1.0 or later.
+
+Lists the five most recent HardcoreBan releases, newest first, with their dates and notes, from the
+PCX service. See [Updates and reports](./features/updates-and-reports.md#hcb-changelog).
+
+### language
+
+`/hcb language download <code>`. Permission: `hardcoreban.language`. Needs HardcoreBan 2.1.0 or
+later.
+
+Downloads a translation of the messages from the PCX service, checks it against its checksum and
+saves it as `messages_<code>.yml` in the plugin folder (an edited copy is kept as a backup first).
+Set `language` to the code and run `/hcb reload` to use it. See
+[Updates and reports](./features/updates-and-reports.md#hcb-language-download).
+
+```text
+/hcb language download pt_br
+```
+
+### report
+
+`/hcb report [notes]`, then `/hcb report confirm`. Permission: `hardcoreban.report`. Needs
+HardcoreBan 2.1.0 or later.
+
+Prepares an error report with the last error HardcoreBan logged, the server and Java versions,
+`config.yml` with passwords, addresses and links stripped, and your notes. It shows a summary and
+writes every line to `plugins/HardcoreBan/report-preview.txt`. Nothing is sent until you run
+`/hcb report confirm` within 5 minutes; the answer is a private `paste.pcx.sh` link, deleted after
+30 days. See [Updates and reports](./features/updates-and-reports.md#error-reports).
+
+```text
+/hcb report happens after /hcb reload
+/hcb report confirm
+```
 
 ## Velocity commands
 

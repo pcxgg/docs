@@ -34,8 +34,8 @@ on the defaults with `fail-closed` on and no database, so **every login is refus
 
 | Key | Type | Default | What it does |
 |-----|------|---------|--------------|
-| `config-version` | number | `2` | The layout of the file. Do not change it. A higher number than the plugin knows is reported and unknown settings are ignored. |
-| `language` | text | `"en"` | Language of the messages: `en`, `de`, `es`, `fr`, `it` or `pl`. See [Messages and languages](./messages.md). Anything else falls back to `en`. |
+| `config-version` | number | `3` | The layout of the file. Do not change it. A file at `2` is brought up to `3` on start by adding the `service` section, everything else kept as it is, with the old file saved as `config.v2-backup.yml`. A higher number than the plugin knows is reported and unknown settings are ignored. |
+| `language` | text | `"en"` | Language of the messages: `en`, `de`, `es`, `fr`, `it` or `pl`, or a language downloaded with [`/hcb language download`](./features/updates-and-reports.md#hcb-language-download). See [Messages and languages](./messages.md). A code with no bundled or downloaded file falls back to `en`, and is reported. |
 | `ban-duration` | duration | `"24h"` | How long a death ban lasts. Used in `constant` escalation mode; `ladder` mode uses its steps instead. `permanent` bans for good. |
 | `reset-gamemode` | text | `"SURVIVAL"` | Game mode a player gets back after their ban: `SURVIVAL`, `ADVENTURE` or `CREATIVE`. Only players HardcoreBan itself put into spectator are changed; staff in spectator are never touched. |
 | `grace-period` | duration or off | `"0"` | Deaths in a player's first part of their time on the server do not count, measured from their first join while HardcoreBan is installed. `0` is off. See [Combat logging and death filters](./features/combat-logging.md#grace-period). |
@@ -254,6 +254,23 @@ Console commands run on ban events. Each entry is one command, without a leading
 | `command-hooks.replace-ban.enabled` | yes/no | `false` | Run the commands below INSTEAD of a HardcoreBan ban when a death would ban. |
 | `command-hooks.replace-ban.commands` | list of commands | `["tempban {player} {duration_compact} Died in hardcore mode"]` | The commands that replace the ban. With `enabled: true` and no commands, deaths ban as usual and the problem is reported. |
 
+## service
+
+The PCX service at `api.pcx.sh`: update notices, announcements and compatibility warnings for
+admins, and the commands that use it. Needs HardcoreBan 2.1.0 or later. Nothing about the server
+is sent, and an unreachable service changes nothing. See
+[Updates and reports](./features/updates-and-reports.md).
+
+| Key | Type | Default | What it does |
+|-----|------|---------|--------------|
+| `service.enabled` | yes/no | `true` | The main switch. Off: HardcoreBan never contacts the service, and every switch below counts as off. |
+| `service.updates` | yes/no | `true` | Tell admins about a newer release, in the console and on join (`hardcoreban.notify`). |
+| `service.announcements` | yes/no | `true` | Show the author's announcements; each one once, critical ones on every start. |
+| `service.compatibility` | yes/no | `true` | Warn when this Minecraft version needs a newer HardcoreBan, or this version has a known problem. |
+| `service.changelog` | yes/no | `true` | `/hcb changelog`: the recent releases. |
+| `service.languages` | yes/no | `true` | `/hcb language download <code>`: get a translation of the messages. |
+| `service.reports` | yes/no | `true` | `/hcb report [notes]`: an error report you see first and send with `/hcb report confirm`. |
+
 ## storage
 
 Where bans and player data are kept. **Changes need a server restart.** See
@@ -279,7 +296,7 @@ Where bans and player data are kept. **Changes need a server restart.** See
 ## The complete default file
 
 ```yaml title="config.yml"
-config-version: 2
+config-version: 3
 language: "en"
 ban-duration: "24h"
 
@@ -432,6 +449,15 @@ command-hooks:
 
 fail-closed: true
 debug: false
+
+service:
+  enabled: true
+  updates: true
+  announcements: true
+  compatibility: true
+  changelog: true
+  languages: true
+  reports: true
 
 storage:
   type: "sqlite"

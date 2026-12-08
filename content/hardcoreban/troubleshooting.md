@@ -161,7 +161,28 @@ means it points at a hardcore server, which is not allowed.
 A message key is missing from both your file and the bundled files, usually after a typo in the
 key name. Correct the key, or delete the line to use the bundled text.
 
+## No update notice appears
+
+HardcoreBan 2.1.0 or later asks the PCX service at start-up and every six hours. When nothing is
+shown:
+
+- Check that `service.enabled` and `service.updates` are on in `config.yml`, and that the admin has
+  `hardcoreban.notify`.
+- There may be nothing to say: the running version is the latest one.
+- The server may not reach `api.pcx.sh` (no outbound internet, a firewall). Set `debug: true` and
+  `/hcb reload`; a failed check is logged as one debug line. HardcoreBan works the same without
+  the service. Release status is also on [status.pcx.sh](https://status.pcx.sh/hardcoreban).
+
+See [Updates and reports](./features/updates-and-reports.md).
+
 ## FAQ
+
+### Does HardcoreBan contact anything on the internet?
+
+HardcoreBan 2.1.0 or later asks the PCX service at `api.pcx.sh` what is new for HardcoreBan, at start-up and
+every six hours, and sends nothing about your server. An error report is only sent when an admin
+runs `/hcb report` and confirms it. Switch it all off with `service.enabled: false`. bStats is
+separate; see [Integrations](./integrations.md#metrics).
 
 ### Does HardcoreBan put the server in hardcore mode?
 
@@ -194,4 +215,7 @@ database untouched.
 ### Where do I report a bug?
 
 On the [issue tracker](https://github.com/pcxgg/hardcoreban/issues). Include the output of
-`/hcb info` and the console lines around the problem.
+`/hcb info` and the console lines around the problem. On 2.1.0 or later, `/hcb report` followed by
+`/hcb report confirm` sends the last error and your stripped `config.yml`, and gives you a
+`paste.pcx.sh` link to put in the issue. See
+[Error reports](./features/updates-and-reports.md#error-reports).
