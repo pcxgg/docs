@@ -127,11 +127,12 @@ what is used instead.
 **Fix:** correct the value and run `/xh reload`. Allowed values are in
 [Configuration](/xhomes/configuration).
 
-### "language: 'de' is not one of en, using en"
+### "language: 'de' is not bundled and messages_de.yml does not exist"
 
-**Cause:** English is the only bundled language.
+**Cause:** `language` names a language whose messages file is not in the plugin folder. xHomes
+uses English until it is.
 
-**Fix:** set `language: "en"` and edit `messages.yml` to change the wording. See
+**Fix:** run `/xh language download de`, then `/xh reload`; or set `language: "en"`. See
 [Messages and languages](/xhomes/messages#the-language-setting).
 
 ### "config-version 2 was written by a newer version of xHomes"
@@ -259,6 +260,32 @@ an existing home, which posts nothing; or Discord refused the message
 **Fix:** correct the setting, or create a new webhook in Discord and paste its URL, then run
 `/xh reload`.
 
+### No update notice, or "The PCX service could not be reached"
+
+**Cause:** the server cannot reach `api.pcx.sh` (a firewall, no outbound internet, a DNS
+problem), or the notices are switched off under `service` in `config.yml`. A failed check is only
+logged with `debug: true` (`PCX service unreachable: ...`); xHomes works the same without it.
+
+**Fix:** allow outbound HTTPS to `api.pcx.sh`, or leave it: the check tries again every six hours.
+The current release is always on <https://status.pcx.sh/xhomes>. See
+[Updates and reports](/xhomes/features/updates-and-reports).
+
+### /xh changelog, language or report answers "You don't have permission to do that."
+
+**Cause:** the command is switched off (`service.enabled`, `service.changelog`,
+`service.languages` or `service.reports` is false), or you lack `xhomes.changelog`,
+`xhomes.language` or `xhomes.report`.
+
+**Fix:** switch it on and run `/xh reload`, or grant the permission.
+
+### "Error: No error was recorded since the server started."
+
+**Cause:** `/xh report` sends the last error xHomes logged since the server started, and there was
+none, for example after a restart.
+
+**Fix:** wait until the error happens again, then run `/xh report` before restarting. Describe the
+problem in the notes either way.
+
 ### The plugin jar is damaged
 
 ```text
@@ -295,4 +322,7 @@ See [Storage and networks](/xhomes/storage#several-servers).
 ### Where do I report a bug?
 
 On the [issue tracker](https://github.com/pcxgg/xhomes/issues). Include the server version,
-`/xh info` and the console lines from xHomes (with `debug: true` if you can).
+`/xh info` and the console lines from xHomes (with `debug: true` if you can). After an error,
+`/xh report` prepares a report with the error and your stripped `config.yml`, shows it to you, and
+after `/xh report confirm` gives you a `paste.pcx.sh` link to add to the issue. See
+[Error reports](/xhomes/features/updates-and-reports#error-reports).

@@ -37,9 +37,20 @@ language: "en"
 |------|----------|------|
 | `en` | English | `messages.yml` |
 
-English is the only language bundled with xHomes, and `en` is the only value `language` accepts;
-any other code is reported and replaced by `en`. To change the wording, or to translate xHomes for
-your server, edit `messages.yml` itself. To have a translation bundled with xHomes,
+English is the only language bundled with xHomes. Translations made since are downloaded with
+`/xh language download <code>`, which saves `messages_<code>.yml` in the plugin folder:
+
+```text
+/xh language download de
+```
+
+Then set `language: "de"` and run `/xh reload`. A message missing from a translation is shown in
+English. A `language` with no messages file is reported in the console and replaced by `en`. The
+download is checked against its SHA-256 before it is saved, and a file you edited is kept as a
+backup before a later download replaces it. See
+[Updates and reports](/xhomes/features/updates-and-reports#language-downloads).
+
+To change the wording, edit the messages file itself. To have a translation added for everyone,
 [open an issue](https://github.com/pcxgg/xhomes/issues).
 
 ## Every message
@@ -66,6 +77,9 @@ your server, edit `messages.yml` itself. To have a translation bundled with xHom
 | `help-set` | | `Set a home where you stand, or move one here` |
 | `help-delete` | | `Delete one of your homes` |
 | `help-list` | | `List your homes` |
+| `help-changelog` | | `Show the recent xHomes releases` |
+| `help-language` | | `Download a translation of these messages` |
+| `help-report` | | `Send the last error to the xHomes author (you see it first)` |
 
 The `help-*` lines are also the descriptions of the short commands.
 
@@ -90,15 +104,63 @@ The `help-*` lines are also the descriptions of the short commands.
 | `info-state-failing` | | `failing, retrying` |
 | `info-data` | `<homes>`: homes in memory, `<pending>`: changes not yet saved | `<gray>Homes: <white><homes></white>, unsaved changes: <white><pending>` |
 | `info-error` | `<error>`: the last database error | `<red>Last error: <error>` |
-| `info-features` | `<updates>`, `<metrics>`, `<webhooks>`: `state-on` or `state-off` | `<gray>Update checker: <white><updates></white>, metrics: <white><metrics></white>, webhooks: <white><webhooks>` |
+| `info-features` | `<service>`, `<metrics>`, `<webhooks>`: `state-on` or `state-off` | `<gray>PCX service: <white><service></white>, metrics: <white><metrics></white>, webhooks: <white><webhooks>` |
 
-### Update checker
+### PCX service
+
+Sent on join to players with `xhomes.notify`, except `service-unreachable`, which answers an admin
+whose `/xh changelog` could not reach the service. See
+[Updates and reports](/xhomes/features/updates-and-reports).
 
 | Key | Placeholders | Default |
 |-----|--------------|---------|
 | `update-available` | `<latest>`: the newer release, `<version>`: the running one, `<url>`: where to download it | `<gold>xHomes <white><latest></white> is available; this server runs <version>. <gray><url>` |
+| `service-announcement` | `<text>`: the announcement (in English), `<url>`: where to read more | `<gold>xHomes news:</gold> <white><text></white> <gray><url>` |
+| `service-announcement-critical` | `<text>`, `<url>` | `<red><bold>xHomes warning:</bold></red> <white><text></white> <gray><url>` |
+| `service-incompatible` | `<version>`: the running one, `<minecraft>`: the server's Minecraft version, `<required>`: the first release that supports it, `<url>` | `<red>xHomes <version> does not support Minecraft <minecraft>; <required> or newer does. <gray><url>` |
+| `service-unsafe` | `<version>`, `<reason>`, `<fixed>`: the release with the fix, `<url>`: the documentation | `<red>xHomes <version> has a known problem: <reason>. Update to <fixed>. <gray><url>` |
+| `service-unsafe-unfixed` | `<version>`, `<reason>`, `<url>` | `<red>xHomes <version> has a known problem: <reason>. There is no fix yet. <gray><url>` |
+| `service-unreachable` | `<error>`: why | `<red>The PCX service could not be reached (<error>); try again later.` |
 
-Sent on join to players with `xhomes.notify`.
+### Changelog
+
+| Key | Placeholders | Default |
+|-----|--------------|---------|
+| `changelog-header` | `<version>`: the running one | `<gold><bold>xHomes</bold> releases</gold> <gray>(this server runs <version>)` |
+| `changelog-release` | `<version>`, `<date>`: when it was released | `<yellow><version></yellow> <gray><date>` |
+| `changelog-note` | `<note>`: one line of the release notes | `<gray> - <note>` |
+| `changelog-empty` | | `<gray>No releases are listed yet.` |
+
+### Language downloads
+
+| Key | Placeholders | Default |
+|-----|--------------|---------|
+| `language-downloading` | `<code>`: the language code | `<gray>Downloading the <white><code></white> messages...` |
+| `language-saved` | `<file>`: the messages file, `<code>` | `<green>Saved <white><file></white>. To use it, set <white>language: "<code>"</white> in config.yml and run <white>/xh reload</white>.` |
+| `language-saved-current` | `<file>` | `<green>Saved <white><file></white>. Run <white>/xh reload</white> to use it.` |
+| `language-backup` | `<backup>`: where the edited copy was kept | `<yellow>The file had been edited; your copy is kept as <white><backup></white>.` |
+| `language-unchanged` | `<file>` | `<gray><file> is already up to date.` |
+| `language-english` | | `<yellow>English is built in; there is nothing to download.` |
+| `language-failed` | `<code>`, `<error>`: why | `<red>The <white><code></white> messages could not be downloaded: <error>` |
+
+`language-saved-current` is used when `language` is already set to the downloaded code.
+
+### Error reports
+
+| Key | Placeholders | Default |
+|-----|--------------|---------|
+| `report-header` | | `<gold>This error report would be sent to the xHomes author:` |
+| `report-summary` | `<plugin>`, `<version>`, `<platform>`, `<minecraft>`, `<java>`: what the report says about the server | `<gray><plugin> <version> on <platform>, Minecraft <minecraft>, Java <java>` |
+| `report-error` | `<error>`: the first line of the last error, `<lines>`: how many lines it has | `<gray>Error: <white><error></white> (<lines> lines)` |
+| `report-config` | `<lines>`: how many lines of `config.yml` go with it | `<gray>config.yml: <white><lines></white> lines, with passwords, addresses and links stripped` |
+| `report-notes` | `<notes>`: what you added | `<gray>Your notes: <white><notes>` |
+| `report-file` | `<file>`: where the full text is | `<gray>Every line that would be sent is in <white><file></white>.` |
+| `report-confirm` | | `<yellow>Run <white>/xh report confirm</white> within 5 minutes to send it. Nothing is sent otherwise.` |
+| `report-nothing-pending` | | `<red>No report is waiting; run <white>/xh report [notes]</white> first.` |
+| `report-sending` | | `<gray>Sending the report...` |
+| `report-sent` | `<url>`: the report's private link | `<green>Report sent: <white><url></white> (kept 30 days; anyone with the link can read it).` |
+| `report-rate-limited` | `<seconds>`: how long to wait | `<red>Too many reports are being sent right now; try again in <seconds> seconds.` |
+| `report-failed` | `<error>`: why | `<red>The report could not be sent: <error>` |
 
 ### Homes
 
@@ -128,20 +190,12 @@ In all of these, `<home>` is the home's name, `<count>` how many homes the playe
 - `home-unavailable` is shown while the homes have not been read from the database yet (just after
   a start, or while the database is unreachable).
 
-### Units and states
+### States
 
 | Key | Default | Used for |
 |-----|---------|----------|
-| `unit-day` | `d` | Written after a number of days |
-| `unit-hour` | `h` | Hours |
-| `unit-minute` | `m` | Minutes |
-| `unit-second` | `s` | Seconds |
-| `duration-permanent` | `permanent` | A span that never ends |
 | `state-on` | `on` | A switch that is on, in `/xh info` |
 | `state-off` | `off` | A switch that is off, in `/xh info` |
-
-No xHomes message shows a length of time, so the `unit-*` and `duration-permanent` lines change
-nothing you can see.
 
 A key that is in neither your file nor xHomes's own shows as `[xHomes] missing message '<key>'` in
 red, which only happens if the plugin jar is damaged.

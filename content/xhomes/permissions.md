@@ -15,15 +15,23 @@ order: 30
 | `xhomes.list` | everyone | `/xh list` and `/homes` |
 | `xhomes.info` | op | `/xh info` |
 | `xhomes.reload` | op | `/xh reload` |
-| `xhomes.notify` | op | A message on join when a newer xHomes release is out |
+| `xhomes.changelog` | op | `/xh changelog` |
+| `xhomes.language` | op | `/xh language download` |
+| `xhomes.report` | op | `/xh report` |
+| `xhomes.notify` | op | Told on join about a newer xHomes release, announcements and known problems |
 | `xhomes.limit.<rank>` | nobody | The number of homes set for that rank under `homes.limits` |
 | `xhomes.bypass` | nobody | No limit on the number of homes |
 
 "op" means server operators have it unless a permissions plugin says otherwise; "everyone" means
 every player; "nobody" means no one, operators included, until you grant it.
 
-`xhomes.admin` has these children: `xhomes.reload`, `xhomes.info`, `xhomes.notify`, `xhomes.home`,
-`xhomes.set`, `xhomes.delete` and `xhomes.list`.
+`xhomes.admin` has these children: `xhomes.reload`, `xhomes.info`, `xhomes.notify`,
+`xhomes.changelog`, `xhomes.language`, `xhomes.report`, `xhomes.home`, `xhomes.set`,
+`xhomes.delete` and `xhomes.list`.
+
+The notices `xhomes.notify` shows, and the three service commands, are explained in
+[Updates and reports](/xhomes/features/updates-and-reports). A service command switched off under
+`service` in `config.yml` answers `You don't have permission to do that.` even with the permission.
 
 `/xh help` needs no permission and lists only the subcommands the player may use. A short command
 such as `/home` is not offered to a player who lacks its permission.
@@ -64,6 +72,7 @@ servers need no changes at all. With a permissions plugin, these sets are a good
 | Players | Nothing: `xhomes.home`, `xhomes.set`, `xhomes.delete` and `xhomes.list` are on by default |
 | Ranks with more homes | `xhomes.limit.<rank>` for their rank |
 | Staff | `xhomes.info`, so they can check the database state |
+| Server admins who handle updates | `xhomes.notify` and `xhomes.changelog` (operators have both already) |
 | Admins | `xhomes.admin`; add `xhomes.bypass` only if they should have unlimited homes |
 
 To take homes away from a group (a jail group, say), set `xhomes.home` and `xhomes.set` to false for

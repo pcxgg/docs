@@ -21,6 +21,9 @@ In the syntax, `<name>` must be given and `[name]` may be left out.
 | `/xh list` | `xhomes.list` | Lists your homes and your limit |
 | `/xh info` | `xhomes.info` | Version, platform and database state |
 | `/xh reload` | `xhomes.reload` | Reloads `config.yml` and the messages |
+| `/xh changelog` | `xhomes.changelog` | The recent releases and what changed |
+| `/xh language download <code>` | `xhomes.language` | Downloads a translation of the messages |
+| `/xh report [notes]` | `xhomes.report` | Prepares an error report; `/xh report confirm` sends it |
 | `/home [name]` | `xhomes.home` | Short for `/xh home` |
 | `/sethome [name]` | `xhomes.set` | Short for `/xh set` |
 | `/delhome <name>` | `xhomes.delete` | Short for `/xh delete` |
@@ -138,7 +141,7 @@ have.
 
 Shows the xHomes version and platform, the database and its state, how many homes are in memory,
 how many changes are waiting to be saved, the last database error if there is one, and whether the
-update checker, metrics and webhooks are on.
+PCX service check, metrics and webhooks are on.
 
 - Permission: `xhomes.info` (operators by default).
 - Works from the console.
@@ -147,7 +150,7 @@ update checker, metrics and webhooks are on.
 xHomes v1.0.0 on Paper
 Storage: MySQL/MariaDB (minecraft@db.example.net:3306/minecraft) (connected)
 Homes: 412, unsaved changes: 0
-Update checker: on, metrics: on, webhooks: off
+PCX service: on, metrics: on, webhooks: off
 ```
 
 The state after the storage is one of `connected`, `loading` (connected, homes not read yet),
@@ -174,3 +177,55 @@ The `storage` section is not applied by a reload. When it changed, `/xh reload` 
 
 If `config.yml` is not valid YAML, the reload fails with
 `Reload failed, the previous settings stay active: ...` and nothing changes.
+
+## /xh changelog
+
+```text
+/xh changelog
+```
+
+Lists the five most recent xHomes releases, each with its date and notes.
+
+- Permission: `xhomes.changelog` (operators by default).
+- Works from the console.
+- Off with `service.changelog: false`.
+
+More in [Updates and reports](/xhomes/features/updates-and-reports#xh-changelog).
+
+## /xh language
+
+```text
+/xh language download <code>
+```
+
+Downloads a translation of the messages, checks it, and saves it as `messages_<code>.yml` in the
+plugin folder. An edited copy of that file is kept as a backup first. Then set `language` to the
+code and run `/xh reload`.
+
+- Permission: `xhomes.language` (operators by default).
+- Works from the console.
+- Off with `service.languages: false`.
+- Example: `/xh language download de` answers `Saved messages_de.yml. To use it, set
+  language: "de" in config.yml and run /xh reload.`
+
+More in [Updates and reports](/xhomes/features/updates-and-reports#language-downloads).
+
+## /xh report
+
+```text
+/xh report [notes]
+/xh report confirm
+```
+
+Prepares an error report for the xHomes author: the last error xHomes logged, the server, Minecraft
+and Java versions, `config.yml` with passwords, addresses and links stripped, and your notes. You
+see a summary, every line is written to `plugins/xHomes/report-preview.txt`, and nothing is sent
+until you run `/xh report confirm` within 5 minutes. The answer is a link at `paste.pcx.sh` that
+you can pass on with a bug report; it expires after 30 days.
+
+- Permission: `xhomes.report` (operators by default).
+- Works from the console.
+- Off with `service.reports: false`.
+- Example: `/xh report happens after /xh reload`, then `/xh report confirm`.
+
+More in [Updates and reports](/xhomes/features/updates-and-reports#error-reports).

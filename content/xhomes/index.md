@@ -35,6 +35,9 @@ plugins that use the same command names.
   plugins.
 - **Your words**: every message is in `messages.yml`, in MiniMessage format.
 - **Safe reloads**: a broken `config.yml` never stops the plugin; the last working one is kept.
+- **Kept up to date**: admins hear about a newer release, a Minecraft version that needs one and
+  known problems, and can read the changelog, download a translation or send an error report from
+  the game. Each part can be switched off. See [Updates and reports](/xhomes/features/updates-and-reports).
 
 ## Platforms
 

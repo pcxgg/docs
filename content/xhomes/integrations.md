@@ -1,6 +1,6 @@
 ---
 title: Integrations
-description: xHomes's PlaceholderAPI placeholders, the Discord webhook, the update checker, bStats and the plugins it works with.
+description: xHomes's PlaceholderAPI placeholders, the Discord webhook, the PCX service, bStats and the plugins it works with.
 order: 60
 ---
 
@@ -80,17 +80,21 @@ Discord's own errors are logged, for example
 For running the Discord server itself, see [Kovu](/more/kovu), a Discord bot from the maker of
 the PCX plugins.
 
-## Update checker
+## PCX service
 
-When the server starts, xHomes reads one small file from GitHub
-(`https://raw.githubusercontent.com/pcxgg/xhomes/main/versions.json`) to see whether a newer
-release is out. Nothing is downloaded or installed. A newer release is:
+At start-up and every six hours xHomes asks the PCX service (`api.pcx.sh`) what is new for xHomes:
+a newer release, a Minecraft version that needs a newer xHomes, a known problem with the version
+you run, and announcements from the author. Nothing about your server is sent. What it says is
+logged in the console and told to players with `xhomes.notify` when they join:
 
-- logged in the console:
-  `xHomes 1.1.0 is available (this server runs 1.0.0): https://github.com/pcxgg/xhomes/releases/tag/v1.1.0`
-- told to players with `xhomes.notify` when they join (the `update-available` message).
+```text
+[xHomes] xHomes 1.2.0 is available (this server runs 1.1.0): https://get.pcx.sh/xhomes
+```
 
-Switch it off with `update-checker.enabled: false`.
+The same service answers `/xh changelog`, `/xh language download` and `/xh report`, an error
+report that is only sent after an admin has seen it and confirmed it. When the service cannot be
+reached, nothing changes. Each part can be switched off under `service` in `config.yml`; see
+[Updates and reports](/xhomes/features/updates-and-reports).
 
 ## bStats
 

@@ -35,20 +35,25 @@ Switches (`true`/`false`) also accept `yes`, `no`, `on` and `off`.
 
 | Key | Type | Default |
 |-----|------|---------|
-| `config-version` | number | `1` |
+| `config-version` | number | `2` |
 
 The layout of the file. Do not change it: xHomes updates the file itself when a new version moves
 settings, and keeps the old file as `config.v<N>-backup.yml`. A `config-version` higher than this
 xHomes knows (from a newer version) is reported, and settings it does not know are ignored.
 
+A `config.yml` with the old `update-checker` section is converted on start:
+`update-checker.enabled: false` becomes `service.enabled: false`, so a server that contacted
+nothing still contacts nothing.
+
 ## language
 
 | Key | Type | Default | Allowed |
 |-----|------|---------|---------|
-| `language` | text | `"en"` | `en` |
+| `language` | text | `"en"` | `en`, or a code whose messages file is in the plugin folder |
 
-The language of the messages. English uses `messages.yml`. English is the only bundled language;
-any other value is reported and replaced by `en`. See [Messages and languages](/xhomes/messages).
+The language of the messages. English uses `messages.yml`; another language uses
+`messages_<code>.yml`, which `/xh language download <code>` saves. A code with no messages file is
+reported and replaced by `en`. See [Messages and languages](/xhomes/messages).
 
 ## short-commands
 
@@ -111,18 +116,29 @@ keep the ones they have and cannot add more. More in
 | `debug` | switch | `false` |
 
 Logs extra detail about what xHomes does: each change the database saves, refreshes, update
-checks, webhooks sent. Useful when reporting a problem; leave it off otherwise.
+service checks, webhooks sent. Useful when reporting a problem; leave it off otherwise.
 
-## update-checker
+## service
 
-| Key | Type | Default |
-|-----|------|---------|
-| `update-checker.enabled` | switch | `true` |
+The PCX service (`api.pcx.sh`), which tells xHomes about new releases and known problems. At
+start-up and every six hours xHomes asks it what is new for xHomes. Nothing about the server is
+sent, nothing is downloaded or installed on its own, and when the service cannot be reached nothing
+changes. What it says is logged in the console, and players with `xhomes.notify` are told when they
+join.
 
-Looks for a newer xHomes release when the server starts. It reads one small file from GitHub
-(`raw.githubusercontent.com`); nothing is downloaded or installed. A newer release is logged in the
-console, and players with `xhomes.notify` are told when they join. See
-[Update checker](/xhomes/integrations#update-checker).
+| Key | Type | Default | What it does |
+|-----|------|---------|--------------|
+| `service.enabled` | switch | `true` | Off: xHomes never contacts the service, whatever the switches below say |
+| `service.updates` | switch | `true` | Tell admins about a newer release |
+| `service.announcements` | switch | `true` | Show the author's announcements (each one once; critical ones on every start) |
+| `service.compatibility` | switch | `true` | Warn when this Minecraft version needs a newer xHomes, or this xHomes version has a known problem |
+| `service.changelog` | switch | `true` | `/xh changelog`: the recent releases |
+| `service.languages` | switch | `true` | `/xh language download <code>`: get a translation of the messages |
+| `service.reports` | switch | `true` | `/xh report [notes]`: send the last error after you have seen it and confirmed |
+
+A part works only when `service.enabled` and its own switch are both on. A command switched off is
+left out of `/xh help` and answers `You don't have permission to do that.` Everything is explained
+in [Updates and reports](/xhomes/features/updates-and-reports).
 
 ## metrics
 
@@ -203,7 +219,7 @@ The whole section, and how to share a database between servers, is explained in
 The defaults, with a VIP and an MVP rank:
 
 ```yaml title="config.yml"
-config-version: 1
+config-version: 2
 language: "en"
 
 short-commands:
@@ -233,8 +249,14 @@ homes:
 
 debug: false
 
-update-checker:
+service:
   enabled: true
+  updates: true
+  announcements: true
+  compatibility: true
+  changelog: true
+  languages: true
+  reports: true
 
 metrics:
   enabled: true

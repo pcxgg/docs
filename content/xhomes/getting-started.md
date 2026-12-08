@@ -86,7 +86,7 @@ Run `/xh info` as an operator:
 xHomes v1.0.0 on Paper
 Storage: SQLite (data.db) (connected)
 Homes: 1, unsaved changes: 0
-Update checker: on, metrics: on, webhooks: off
+PCX service: on, metrics: on, webhooks: off
 ```
 
 `connected` and `unsaved changes: 0` mean the database is reached and has every home. Anything else
@@ -108,5 +108,6 @@ with `The database schema version ... is newer than this version of the plugin u
 a copy of `data.db` (or a dump of the MySQL tables) before updating if you may want to go back.
 :::
 
-xHomes tells you when a newer release is out: once in the console when the server starts, and on
-join to players with `xhomes.notify`. See [Update checker](/xhomes/integrations#update-checker).
+xHomes tells you when a newer release is out: in the console, and on join to players with
+`xhomes.notify`. `/xh changelog` lists what the recent releases changed. See
+[Updates and reports](/xhomes/features/updates-and-reports).
