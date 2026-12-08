@@ -77,6 +77,9 @@ database has the new home, so a home set while the database was down is posted w
 Discord's own errors are logged, for example
 `Discord answered the home-set webhook with HTTP 404; check webhooks.url in config.yml`.
 
+For running the Discord server itself, see [Kovu](/more/kovu), a Discord bot from the maker of
+the PCX plugins.
+
 ## Update checker
 
 When the server starts, xHomes reads one small file from GitHub

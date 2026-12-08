@@ -93,6 +93,9 @@ With several servers sharing a MySQL database, turn `webhooks.expire.enabled` of
 of them, so an expiry is posted once.
 :::
 
+For running the Discord server itself, see [Kovu](/more/kovu), a Discord bot from the maker of
+the PCX plugins.
+
 ## Command hooks
 
 Console commands that run on ban events, for example to change a permission group or give a

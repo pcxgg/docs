@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import viteReact from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
-import { readPages } from './build/content.ts';
+import { ROUTE_PAGES, readPages } from './build/content.ts';
 import { pcxContent } from './build/vite-plugin.ts';
 
 export default defineConfig({
@@ -22,8 +22,13 @@ export default defineConfig({
         autoSubfolderIndex: false,
         failOnError: true,
       },
-      // Every content page too, so a page no other page links to is still prerendered.
-      pages: [{ path: '/404' }, ...readPages().map((p) => ({ path: p.meta.path }))],
+      // Every content page and route page too, so a page no other page links to is still
+      // prerendered.
+      pages: [
+        { path: '/404' },
+        ...ROUTE_PAGES.map((path) => ({ path })),
+        ...readPages().map((p) => ({ path: p.meta.path })),
+      ],
       sitemap: { enabled: false },
     }),
     viteReact(),

@@ -131,6 +131,9 @@ are escaped so a player name cannot format a message, and mentions are off, so n
 The audit action names are listed on [Staff tools](./features/staff-tools.md#audit-log). A colour
 is `#RRGGBB`; an invalid one, action or severity is reported and replaced by the default.
 
+For running the Discord server itself, see [Kovu](/more/kovu), a Discord bot from the maker of
+the PCX plugins.
+
 ## Other plugins
 
 - **Multiverse-Core, MyWorlds and other world managers** work alongside xInventories: it only

@@ -201,7 +201,10 @@ export function buildSearchIndex(pages: SourcePage[]): SearchEntry[] {
   return out;
 }
 
+/** Pages that are routes of their own (src/routes), not Markdown under content/. */
+export const ROUTE_PAGES = ['/more/kovu'] as const;
+
 /** Every site path, for the sitemap. */
 export function sitePaths(pages: PageMeta[]): string[] {
-  return ['/', ...pages.map((p) => p.path)];
+  return ['/', ...ROUTE_PAGES, ...pages.map((p) => p.path)];
 }

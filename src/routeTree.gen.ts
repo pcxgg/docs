@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as R404RouteImport } from './routes/404'
 import { Route as PluginIndexRouteImport } from './routes/$plugin/index'
 import { Route as PluginSplatRouteImport } from './routes/$plugin/$'
+import { Route as MoreKovuRouteImport } from './routes/more/kovu'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,17 +35,24 @@ const PluginSplatRoute = PluginSplatRouteImport.update({
   path: '/$plugin/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MoreKovuRoute = MoreKovuRouteImport.update({
+  id: '/more/kovu',
+  path: '/more/kovu',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/$plugin/$': typeof PluginSplatRoute
+  '/more/kovu': typeof MoreKovuRoute
   '/$plugin/': typeof PluginIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/$plugin/$': typeof PluginSplatRoute
+  '/more/kovu': typeof MoreKovuRoute
   '/$plugin': typeof PluginIndexRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,22 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/$plugin/$': typeof PluginSplatRoute
+  '/more/kovu': typeof MoreKovuRoute
   '/$plugin/': typeof PluginIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/404' | '/$plugin/$' | '/$plugin/'
+  fullPaths: '/' | '/404' | '/$plugin/$' | '/more/kovu' | '/$plugin/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/404' | '/$plugin/$' | '/$plugin'
-  id: '__root__' | '/' | '/404' | '/$plugin/$' | '/$plugin/'
+  to: '/' | '/404' | '/$plugin/$' | '/more/kovu' | '/$plugin'
+  id: '__root__' | '/' | '/404' | '/$plugin/$' | '/more/kovu' | '/$plugin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   R404Route: typeof R404Route
   PluginSplatRoute: typeof PluginSplatRoute
+  MoreKovuRoute: typeof MoreKovuRoute
   PluginIndexRoute: typeof PluginIndexRoute
 }
 
@@ -99,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PluginSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/more/kovu': {
+      id: '/more/kovu'
+      path: '/more/kovu'
+      fullPath: '/more/kovu'
+      preLoaderRoute: typeof MoreKovuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -106,6 +123,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R404Route: R404Route,
   PluginSplatRoute: PluginSplatRoute,
+  MoreKovuRoute: MoreKovuRoute,
   PluginIndexRoute: PluginIndexRoute,
 }
 export const routeTree = rootRouteImport

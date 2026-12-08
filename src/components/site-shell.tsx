@@ -46,6 +46,7 @@ export function Footer({ plugin }: { plugin?: PluginInfo }) {
       ? [{ label: `${plugin.name} issues`, href: `${SITE.github}/${plugin.repo}/issues` }]
       : []),
     { label: 'Status', href: SITE.status },
+    { label: 'More from PCX', href: '/more/kovu' },
     { label: 'GitHub', href: SITE.github },
     { label: 'Donate', href: SITE.donate },
   ];
@@ -60,7 +61,7 @@ export function Footer({ plugin }: { plugin?: PluginInfo }) {
               <a
                 href={l.href}
                 className="text-fg-muted no-underline state-hover:text-fg-primary"
-                rel="noopener noreferrer"
+                rel={l.href.startsWith('/') ? undefined : 'noopener noreferrer'}
               >
                 {l.label}
               </a>

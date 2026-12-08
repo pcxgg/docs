@@ -81,6 +81,9 @@ every `per-event-seconds` (300); later ones are counted, and the count is added 
 At most `max-per-minute` (10) messages are sent in total. When Discord answers `429`, sending pauses
 for as long as Discord asks.
 
+For running the Discord server itself, see [Kovu](/more/kovu), a Discord bot from the maker of
+the PCX plugins.
+
 ## Plugins PackMerger works with
 
 | Plugin | What PackMerger does |
