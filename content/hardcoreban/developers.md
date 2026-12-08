@@ -10,7 +10,7 @@ cancelled to stop a ban or a revive.
 ## Depending on HardcoreBan
 
 HardcoreBan is not published to a Maven repository. Compile against the plugin jar from
-<https://get.pcx.gg/hardcoreban> or [GitHub Releases](https://github.com/pcxgg/hardcoreban/releases),
+<https://get.pcx.sh/hardcoreban> or [GitHub Releases](https://github.com/pcxgg/hardcoreban/releases),
 and do not shade it:
 
 ```kotlin title="build.gradle.kts"

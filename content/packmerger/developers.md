@@ -11,7 +11,7 @@ players, start a merge, and react to PackMerger's events. Everything lives in th
 ## Setting up
 
 PackMerger is not published to a Maven repository. Compile against the server jar from
-<https://get.pcx.gg/packmerger> or [GitHub Releases](https://github.com/pcxgg/packmerger/releases),
+<https://get.pcx.sh/packmerger> or [GitHub Releases](https://github.com/pcxgg/packmerger/releases),
 without shading it:
 
 ```groovy title="build.gradle"

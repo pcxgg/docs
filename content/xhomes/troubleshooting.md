@@ -265,7 +265,7 @@ an existing home, which posts nothing; or Discord refused the message
 The plugin jar is damaged: ... - xHomes is disabled until the jar is replaced
 ```
 
-**Fix:** download the jar again from <https://get.pcx.gg/xhomes> and replace it.
+**Fix:** download the jar again from <https://get.pcx.sh/xhomes> and replace it.
 
 ## FAQ
 

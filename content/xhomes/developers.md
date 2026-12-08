@@ -18,7 +18,7 @@ the events are lower case.
 
 ## Depending on xHomes
 
-xHomes is not published to a Maven repository. Compile against the plugin jar from <https://get.pcx.gg/xhomes>
+xHomes is not published to a Maven repository. Compile against the plugin jar from <https://get.pcx.sh/xhomes>
 or [GitHub Releases](https://github.com/pcxgg/xhomes/releases) as a `compileOnly` file, and do not
 shade it:
 

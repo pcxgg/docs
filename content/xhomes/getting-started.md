@@ -8,7 +8,7 @@ order: 10
 
 xHomes is free. Download it from either place:
 
-- <https://get.pcx.gg/xhomes>
+- <https://get.pcx.sh/xhomes>
 - [GitHub Releases](https://github.com/pcxgg/xhomes/releases), where every jar of every release is
   attached.
 

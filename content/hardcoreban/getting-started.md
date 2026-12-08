@@ -6,7 +6,7 @@ order: 10
 
 ## Download
 
-HardcoreBan is free. Get it from <https://get.pcx.gg/hardcoreban> or from
+HardcoreBan is free. Get it from <https://get.pcx.sh/hardcoreban> or from
 [GitHub Releases](https://github.com/pcxgg/hardcoreban/releases), where every release carries both
 jars.
 

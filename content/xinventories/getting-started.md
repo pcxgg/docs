@@ -6,7 +6,7 @@ order: 10
 
 ## Download
 
-xInventories is free. Get the latest release from <https://get.pcx.gg/xinventories> or from
+xInventories is free. Get the latest release from <https://get.pcx.sh/xinventories> or from
 [GitHub Releases](https://github.com/pcxgg/xinventories/releases), where every jar of every
 release is attached.
 

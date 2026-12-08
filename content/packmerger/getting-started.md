@@ -8,7 +8,7 @@ order: 10
 
 PackMerger is free. Download it from either place:
 
-- **<https://get.pcx.gg/packmerger>**, the latest release.
+- **<https://get.pcx.sh/packmerger>**, the latest release.
 - **[GitHub Releases](https://github.com/pcxgg/packmerger/releases)**, every release with all three
   jars.
 

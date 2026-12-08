@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://docs.pcx.gg/sitemap.xml
+Sitemap: https://docs.pcx.sh/sitemap.xml

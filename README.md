@@ -1,6 +1,6 @@
 # PCX Docs
 
-The documentation site for the PCX Minecraft plugins, served at <https://docs.pcx.gg>: xInventories,
+The documentation site for the PCX Minecraft plugins, served at <https://docs.pcx.sh>: xInventories,
 PackMerger, HardcoreBan, xHomes and xLifesteal.
 
 Every page is Markdown under `content/`. The site is TanStack Start (React 19, Vite, Tailwind 4) on
@@ -161,7 +161,7 @@ header changes `data-theme` and remembers it.
 
 ## Deployment
 
-`wrangler.jsonc` deploys to Cloudflare Workers on the custom domain `docs.pcx.gg` (no
+`wrangler.jsonc` deploys to Cloudflare Workers on the custom domain `docs.pcx.sh` (no
 `workers.dev` address, no preview URLs, observability on). `pnpm build` prerenders every page (the
 home page, every plugin's pages, found by crawling links and from the content list, and `404`) to
 HTML in `dist/client`, beside the search index and the sitemap, and writes the Worker to

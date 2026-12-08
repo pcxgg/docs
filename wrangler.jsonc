@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // docs.pcx.gg. `pnpm build` prerenders every page to HTML; the pages, the search index and the
+  // docs.pcx.sh. `pnpm build` prerenders every page to HTML; the pages, the search index and the
   // sitemap are served as Workers static assets. The Worker script (TanStack Start's server entry)
   // only answers requests no asset matches, with the 404 page.
   "name": "pcx-docs",
@@ -10,6 +10,6 @@
   "main": "@tanstack/react-start/server-entry",
   "workers_dev": false,
   "preview_urls": false,
-  "routes": [{ "pattern": "docs.pcx.gg", "custom_domain": true }],
+  "routes": [{ "pattern": "docs.pcx.sh", "custom_domain": true }],
   "observability": { "enabled": true }
 }

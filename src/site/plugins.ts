@@ -68,12 +68,12 @@ export const PLUGINS: PluginInfo[] = [
 
 export const SITE = {
   name: 'PCX Docs',
-  url: 'https://docs.pcx.gg',
+  url: 'https://docs.pcx.sh',
   docsRepo: 'https://github.com/pcxgg/docs',
   github: 'https://github.com/pcxgg',
-  status: 'https://status.pcx.gg',
-  /** Short download links: get.pcx.gg/<id> sends the latest release jar. */
-  get: 'https://get.pcx.gg',
+  status: 'https://status.pcx.sh',
+  /** Short download links: get.pcx.sh/<id> sends the latest release jar. */
+  get: 'https://get.pcx.sh',
   donate: 'https://www.paypal.com/donate/?hosted_button_id=LU5GCGRG985YY',
   branding: 'https://raw.githubusercontent.com/pcxgg/branding/main',
 } as const;
