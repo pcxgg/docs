@@ -74,7 +74,7 @@ export const SITE = {
   status: 'https://status.pcx.sh',
   /** Short download links: get.pcx.sh/<id> sends the latest release jar. */
   get: 'https://get.pcx.sh',
-  donate: 'https://www.paypal.com/donate/?hosted_button_id=LU5GCGRG985YY',
+  donate: 'https://donate.pcx.sh',
   branding: 'https://raw.githubusercontent.com/pcxgg/branding/main',
 } as const;
 

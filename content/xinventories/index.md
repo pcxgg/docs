@@ -99,5 +99,5 @@ Paper is recommended: Spigot has no click or hover actions in chat and lacks Pap
 
 Found a bug or want a feature? [Open an issue](https://github.com/pcxgg/xinventories/issues).
 xInventories is free and open source (MIT). If it is useful on your server, a
-[donation](https://www.paypal.com/donate/?hosted_button_id=LU5GCGRG985YY) helps keep it
+[donation](https://donate.pcx.sh) helps keep it
 maintained.
