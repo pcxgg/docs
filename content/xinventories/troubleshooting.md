@@ -59,6 +59,44 @@ first start, or a download was cut off.
 **Fix.** Allow outgoing HTTPS for the first start, or copy the `plugins/xInventories/libraries/`
 folder from a server where it worked. A file with the wrong checksum is downloaded again.
 
+## Updates and reports
+
+### "The PCX service could not be reached" or no update notices
+
+`/xinv changelog` answers `The PCX service could not be reached (no answer); try again later.`, or
+`/xinv language download` and `/xinv report confirm` say `the PCX service cannot be reached (...)`.
+Admins never get update notices.
+
+**Cause.** The server cannot open an HTTPS connection to `api.pcx.sh` (a firewall, a host that
+blocks outgoing traffic, a DNS problem), or the service is down. The startup and six-hourly checks
+fail quietly: with `debug: true` the console shows a `[DEBUG] PCX service unreachable: ...` line.
+
+**Fix.** Allow outgoing HTTPS to `api.pcx.sh`, or check `status.pcx.sh`. Nothing else is affected:
+xInventories works the same without the service. To stop it trying, set `service.enabled: false`.
+
+### /xinv changelog, language or report says "Unknown command: ..."
+
+**Cause.** The subcommand's switch under `service:` in config.yml is off (`changelog`, `languages`
+or `reports`), or `service.enabled` is false. A switched-off subcommand is treated as unknown.
+
+**Fix.** Turn the switch on and run `/xinv reload`.
+
+### The error report says "No error was recorded since the server started."
+
+**Cause.** `/xinv report` sends the last error xInventories logged (a severe message, or a warning
+with a stack trace) since the server started. There was none, or it came from another plugin.
+
+**Fix.** Reproduce the problem, then run `/xinv report` again. You can still send the report with
+your notes describing what goes wrong.
+
+### "Too many reports are being sent right now; try again in <n> seconds."
+
+**Cause.** The service accepts a few reports a minute from one network, and a limited number a day
+overall.
+
+**Fix.** Wait the seconds it names and run `/xinv report` and `/xinv report confirm` again; the
+report you prepared is used up by the first confirm.
+
 ## Inventories
 
 ### A player lost their inventory after a world change

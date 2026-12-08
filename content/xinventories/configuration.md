@@ -327,6 +327,35 @@ When a player's group is worked out again while they stay in one world.
 | `group-checks.region-debounce-ticks` | number | `10` | Ticks (20 = 1 second) a player must stay on the new side of a border before their group is checked, 1 to 200. |
 | `group-checks.condition-recheck-seconds` | number | `0` | Recheck every online player's conditional groups this often and switch them when the result changed. `0`: only on join and world change. |
 
+## service
+
+What xInventories asks the PCX service (`api.pcx.sh`) for: update notices, announcements and
+compatibility warnings at startup and every six hours, and the three admin commands that use it.
+Each part needs `service.enabled` as well as its own switch. Nothing about the server is sent with
+the checks, and when the service cannot be reached nothing changes. See
+[Updates and reports](./features/updates-and-reports.md).
+
+| Key | Type | Default | What it does |
+|-----|------|---------|--------------|
+| `service.enabled` | true/false | `true` | Off: xInventories never contacts the service, and `/xinv changelog`, `/xinv language` and `/xinv report` are unavailable. |
+| `service.updates` | true/false | `true` | Tell admins about a newer release, in the console and on join (`xinventories.notify`). |
+| `service.announcements` | true/false | `true` | Show the author's announcements: each one once, a critical one on every start. |
+| `service.compatibility` | true/false | `true` | Warn when this Minecraft version needs a newer xInventories, or this version has a known problem. |
+| `service.changelog` | true/false | `true` | Allow `/xinv changelog`: the recent releases. |
+| `service.languages` | true/false | `true` | Allow `/xinv language download <code>`: get a translation of the messages. |
+| `service.reports` | true/false | `true` | Allow `/xinv report [notes]`: send the last error, config.yml with passwords, addresses and links stripped, and your notes, after you have seen it and confirmed with `/xinv report confirm`. |
+
+```yaml title="config.yml"
+service:
+  enabled: true
+  updates: true
+  announcements: true
+  compatibility: true
+  changelog: true
+  languages: true
+  reports: true
+```
+
 ## startup, metrics, language and debug
 
 | Key | Type | Default | What it does |
@@ -334,7 +363,7 @@ When a player's group is worked out again while they stay in one world.
 | `startup.show-banner` | true/false | `true` | Print the ASCII banner at startup. |
 | `startup.show-stats` | true/false | `true` | Print storage type, group count and sync status at startup. |
 | `metrics` | true/false | `true` | Send anonymous usage statistics to [bStats](https://bstats.org/plugin/bukkit/xInventories). bStats' own `plugins/bStats/config.yml` can also turn it off for every plugin. |
-| `language` | text | `en` | Language of player messages: `en` (messages.yml) or the code of a `messages_<code>.yml` in the plugin folder: `de`, `es`, `fr` or one you add. See [Messages and languages](./messages.md). |
+| `language` | text | `en` | Language of player messages: `en` (messages.yml) or the code of a `messages_<code>.yml` in the plugin folder: `de`, `es`, `fr`, one you add or one downloaded with `/xinv language download`. See [Messages and languages](./messages.md). |
 | `per-player-language` | true/false | `false` | Show each player messages in their own client's language when there is a file for it (`de_de`, then `de`); others get `language`. |
 | `debug` | true/false | `false` | Verbose logging. |
 | `config-version` | number | `1` | Used to upgrade the file automatically. Do not change it. |

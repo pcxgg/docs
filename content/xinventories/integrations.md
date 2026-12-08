@@ -1,6 +1,6 @@
 ---
 title: Integrations
-description: PlaceholderAPI placeholders, per-group Vault economy, LuckPerms contexts, WorldGuard regions, Discord webhooks and bStats.
+description: PlaceholderAPI placeholders, per-group Vault economy, LuckPerms contexts, WorldGuard regions, Discord webhooks, the PCX service and bStats.
 order: 70
 ---
 
@@ -142,6 +142,15 @@ the PCX plugins.
   [Importing from other plugins](./features/importing.md).
 - **Velocity**: the optional companion plugin hands players over between servers. See
   [Storage and networks](./storage-and-networks.md#velocity-companion).
+
+## PCX service
+
+xInventories asks the PCX service (`api.pcx.sh`) at startup and every six hours whether there is
+a newer release, an announcement or a known problem, and tells admins in the console and on join.
+`/xinv changelog`, `/xinv language download` and `/xinv report` use the same service when an admin
+runs them. Nothing about the server is sent with the checks, an error report is only sent after you
+have seen it and confirmed, and every part can be switched off under `service:` in config.yml. See
+[Updates and reports](./features/updates-and-reports.md).
 
 ## bStats
 

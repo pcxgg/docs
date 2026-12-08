@@ -11,7 +11,7 @@ children grants them all.
 
 | Permission | Default | Grants |
 |------------|---------|--------|
-| `xinventories.admin` | op | `xinventories.command`, `xinventories.command.*`, `xinventories.admin.*` and `xinventories.gui`. Players with it also receive admin notices (errors, warnings, anti-dupe and restriction alerts). Does not include the bypass nodes. |
+| `xinventories.admin` | op | `xinventories.command`, `xinventories.command.*`, `xinventories.admin.*`, `xinventories.gui` and the four [updates and reports](#updates-and-reports) nodes. Players with it also receive admin notices (errors, warnings, anti-dupe and restriction alerts). Does not include the bypass nodes. |
 | `xinventories.command.*` | op | Every `/xinv` command node in the next table, including `.mine` and `.mine.death`, but not `xinventories.reset`. |
 | `xinventories.admin.*` | op | Every admin tool node: audit (and export), bulk, stats, import, export, merge, expiration, tempgroup and the menu sections. |
 
@@ -82,6 +82,18 @@ children grants them all.
 | `xinventories.admin.compare` | op | `/xinv gui compare` |
 | `xinventories.expiration.exempt` | op | The player's stored data never expires (checked while they are online; see [Staff tools](./features/staff-tools.md#data-expiration)). |
 
+## Updates and reports
+
+These are for the PCX service. Each also needs its switch under `service:` in config.yml. See
+[Updates and reports](./features/updates-and-reports.md).
+
+| Permission | Default | Grants |
+|------------|---------|--------|
+| `xinventories.notify` | op | Told on join about a newer xInventories release, announcements and known problems |
+| `xinventories.changelog` | op | `/xinv changelog` |
+| `xinventories.language` | op | `/xinv language download` (writes a messages file) |
+| `xinventories.report` | op | `/xinv report` (sends an error report after a confirm) |
+
 ## Bypass
 
 | Permission | Default | Grants |
@@ -135,7 +147,7 @@ xinventories.command.vault.others
 xinventories.admin.audit
 ```
 
-**Admins.** `xinventories.admin` gives every command and tool. Add `xinventories.lock.bypass` if
+**Admins.** `xinventories.admin` gives every command and tool, and the update notices on join. Add `xinventories.lock.bypass` if
 admins should ignore locks (ops have it already).
 
 With LuckPerms, for example:

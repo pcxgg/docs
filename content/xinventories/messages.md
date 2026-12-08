@@ -57,6 +57,14 @@ messages stay in English. Admin notices go to each admin in their own language.
 | `es` | Spanish (machine translation) | `messages_es.yml` |
 | `fr` | French (machine translation) | `messages_fr.yml` |
 
+### Downloading a translation
+
+`/xinv language download <code>` fetches a translation from the PCX service, checks its checksum
+and saves it as `messages_<code>.yml` in the plugin folder; a copy you edited is backed up first.
+Then set `language` to that code (or turn on `per-player-language`) and run `/xinv reload`. Keys
+the downloaded file lacks fall back to messages.yml. Needs `xinventories.language` and
+`service.languages`. See [Updates and reports](./features/updates-and-reports.md#xinv-language-download).
+
 ### Adding a language
 
 1. Copy `messages.yml` to `messages_<code>.yml`, for example `messages_pt_br.yml` or
@@ -404,6 +412,45 @@ by this version" is in the file but not sent by any command or event.
 | `economy-transfer-success` | not shown by this version |
 | `economy-transfer-failed` | not shown by this version |
 | `economy-insufficient-funds` | not shown by this version |
+
+### PCX service
+
+Sent on join to players with `xinventories.notify`, and the replies of `/xinv changelog`,
+`/xinv language download` and `/xinv report`. See
+[Updates and reports](./features/updates-and-reports.md).
+
+| Key | Placeholders |
+|-----|--------------|
+| `update-available` | `{latest}` (the newer release), `{version}` (the running one), `{url}` (where to download it) |
+| `service-announcement` | `{text}` (the announcement, in English), `{url}` (where to read more) |
+| `service-announcement-critical` | `{text}`, `{url}` |
+| `service-incompatible` | `{version}`, `{minecraft}` (the server's Minecraft version), `{required}` (the first release that supports it), `{url}` |
+| `service-unsafe` | `{version}`, `{reason}`, `{fixed}` (the release with the fix), `{url}` (the documentation) |
+| `service-unsafe-unfixed` | `{version}`, `{reason}`, `{url}` |
+| `service-unreachable` | `{error}` |
+| `changelog-header` | `{version}` (the running one) |
+| `changelog-release` | `{version}`, `{date}` |
+| `changelog-note` | `{note}` (one line of the release notes) |
+| `changelog-empty` | none |
+| `language-downloading` | `{code}` |
+| `language-saved` | `{file}`, `{code}` |
+| `language-saved-current` | `{file}`, `{code}` |
+| `language-backup` | `{backup}` (where the edited copy was kept) |
+| `language-unchanged` | `{file}` |
+| `language-english` | none |
+| `language-failed` | `{code}`, `{error}` |
+| `report-header` | none |
+| `report-summary` | `{plugin}`, `{version}`, `{platform}`, `{minecraft}`, `{java}` |
+| `report-error` | `{error}` (the first line of the last error), `{lines}` |
+| `report-config` | `{lines}` (lines of config.yml in the report) |
+| `report-notes` | `{notes}` |
+| `report-file` | `{file}` (where the full text is) |
+| `report-confirm` | none |
+| `report-nothing-pending` | none |
+| `report-sending` | none |
+| `report-sent` | `{url}` (the report's private link) |
+| `report-rate-limited` | `{seconds}` |
+| `report-failed` | `{error}` |
 
 ### Other
 

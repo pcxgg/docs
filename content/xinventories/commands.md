@@ -219,3 +219,24 @@ See [Staff tools](./features/staff-tools.md).
 
 See [Storage and networks](./storage-and-networks.md) and
 [Importing from other plugins](./features/importing.md).
+
+## Updates and reports
+
+These use the PCX service (`api.pcx.sh`). Each also needs its switch under `service:` in
+config.yml; with the switch off the subcommand is treated as unknown.
+
+| Command | What it does | Permission |
+|---------|--------------|------------|
+| `/xinv changelog` | Lists the five most recent xInventories releases with their notes. Needs `service.changelog`. | `xinventories.changelog` |
+| `/xinv language download <code>` | Downloads a translation of the messages, checks its checksum and saves it as `messages_<code>.yml`. An edited copy is backed up first. Needs `service.languages`. | `xinventories.language` |
+| `/xinv report [notes]` | Prepares an error report (the last error, config.yml with secrets stripped, your notes), shows what it holds and writes it to `report-preview.txt`. Sends nothing. Needs `service.reports`. | `xinventories.report` |
+| `/xinv report confirm` | Sends the report you prepared, within five minutes, and answers with its `paste.pcx.sh` link. | `xinventories.report` |
+
+```text
+/xinv changelog
+/xinv language download nl
+/xinv report Happens after /xinv reload
+/xinv report confirm
+```
+
+See [Updates and reports](./features/updates-and-reports.md).

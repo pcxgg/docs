@@ -51,6 +51,10 @@ xInventories handles every switch without losing or duplicating anything.
   MySQLPlayerDataBridge. See [Importing from other plugins](./features/importing.md).
 - **Integrations.** PlaceholderAPI, per-group Vault economy, LuckPerms contexts, Discord alerts.
   See [Integrations](./integrations.md).
+- **Update notices and error reports.** Admins hear about new releases, announcements and known
+  problems in the console and when they join, can list the changelog, download translations and
+  send an error report they have read first. Every part can be switched off. See
+  [Updates and reports](./features/updates-and-reports.md).
 - **Languages and API.** Messages in each player's own language, and an API with events for other
   plugins. See [Messages and languages](./messages.md) and [For developers](./developers.md).
 
