@@ -101,7 +101,8 @@ HardcoreBan releases (this server runs 2.1.0)
  - <one line of the release notes>
 ```
 
-When the service cannot be reached it answers
+It lists the last answer HardcoreBan has from the service. With none yet (the check at start-up
+failed), it asks right away, and when the service cannot be reached it answers
 `The PCX service could not be reached (no answer); try again later.`
 
 ## /hcb language download
@@ -205,7 +206,21 @@ example `service.languages`.
 
 Nothing changes. HardcoreBan bans, enforces and saves exactly as before; there is simply no notice.
 A failed check is one line at debug level (with `debug: true`) and the next check is six hours
-later. The commands tell the admin who ran them that the service could not be reached, and to try
-again later.
+later.
+
+Only the commands an admin runs report a failure, to that admin, each in its own words:
+
+- `/hcb changelog`, when it has no answer from the service yet:
+  `The PCX service could not be reached (no answer); try again later.` With an earlier answer it
+  lists that one and does not ask again.
+- `/hcb language download de`:
+  `The de messages could not be downloaded: the PCX service cannot be reached (...)`.
+- `/hcb report confirm`: `The report could not be sent: the PCX service cannot be reached (...)`.
+  `/hcb report` itself only prepares the report and never contacts the service.
+
+To see whether the server can reach the service, run `/hcb changelog` after a start whose check
+failed: it asks right away and either lists the releases or answers as above. With `debug: true`
+the console also gets one line saying why (`PCX service unreachable: ...`). `/hcb reload` asks
+the service only when it switches `updates`, `announcements` or `compatibility` on.
 
 The [Velocity plugin](./velocity.md) never contacts the service.

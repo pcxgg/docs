@@ -133,7 +133,7 @@ anything again.
    BungeeCord jar at the same time: the backends and the proxy plugin check each other's message
    protocol version and refuse messages from a different one, logging which side runs the older
    PackMerger.
-3. Restart. An older `config.yml` is updated on start-up: keys that moved are rewritten (the old
+3. Restart. An older `config.yml` is updated on start-up (and on `/pm reload`): keys that moved are rewritten (the old
    `update-check` section becomes `service`, see
    [Updates and reports](/packmerger/features/updates-and-reports)), `config-version` is set to the
    current version, every other line and comment stays, and the file as it was is saved as
@@ -141,7 +141,8 @@ anything again.
    console says so. To pick up the new options, compare your file with the
    [bundled config.yml](https://github.com/pcxgg/packmerger/blob/master/packmerger-plugin/src/main/resources/config.yml)
    and copy in what you want. The `config.yml reports version ...` notice only shows when the file
-   could not be updated; the line before it in the console says why.
+   could not be updated; the line before it in the console says why, including a file that is not
+   valid YAML (`config.yml is not valid YAML (...)`).
 4. `messages_en.yml` is not rewritten either. Messages your file does not have fall back to the
    bundled text.
 

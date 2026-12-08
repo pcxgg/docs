@@ -169,9 +169,12 @@ shown:
 - Check that `service.enabled` and `service.updates` are on in `config.yml`, and that the admin has
   `hardcoreban.notify`.
 - There may be nothing to say: the running version is the latest one.
-- The server may not reach `api.pcx.sh` (no outbound internet, a firewall). Set `debug: true` and
-  `/hcb reload`; a failed check is logged as one debug line. HardcoreBan works the same without
-  the service. Release status is also on [status.pcx.sh](https://status.pcx.sh/hardcoreban).
+- The server may not reach `api.pcx.sh` (no outbound internet, a firewall). Run `/hcb changelog`:
+  after a failed check it asks the service right away, and answers
+  `The PCX service could not be reached (no answer); try again later.` when it cannot. With
+  `debug: true` that attempt also logs one line saying why (`PCX service unreachable: ...`).
+  `/hcb reload` does not ask the service unless it switches a check on. HardcoreBan works the same
+  without the service. Release status is also on [status.pcx.sh](https://status.pcx.sh/hardcoreban).
 
 See [Updates and reports](./features/updates-and-reports.md).
 

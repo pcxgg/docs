@@ -230,8 +230,10 @@ stripped, and it is deleted after 30 days. Switch all of it off with `service.en
 
 **I don't see update notices.** They go to the console and, on join, to players with
 `packmerger.service`. Check that `service.enabled` and `service.updates` are `true`, and that the
-server can reach `https://api.pcx.sh` (a firewall that blocks it only costs the notices; set
-`log-level: debug` to see why a check failed).
+server can reach `https://api.pcx.sh` (a firewall that blocks it only costs the notices). To test
+it, run `/pm changelog`: after a failed check it asks the service right away and answers
+`The PCX service could not be reached (no answer); try again later.` when it cannot; with
+`log-level: debug` the console also says why. `/pm reload` only asks when it switches a check on.
 
 **Can I keep using my item plugin's own hosting?** You can, but players then get two packs and
 theirs may replace the merged one. Let PackMerger host the merged pack and turn the plugin's hosting

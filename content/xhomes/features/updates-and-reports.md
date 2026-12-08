@@ -182,8 +182,20 @@ check runs.
 xHomes works exactly the same. Each request waits at most a few seconds in the background and never
 holds up the server, a reload or a command. A failed check is one line in the console with
 `debug: true` and nothing otherwise; xHomes keeps what it knew and tries again at the next check.
-The commands tell the admin who ran them:
-`The PCX service could not be reached (...); try again later.`
+Only the commands an admin runs report a failure, to that admin, each in its own words:
+
+- `/xh changelog`, when it has no answer from the service yet:
+  `The PCX service could not be reached (no answer); try again later.` With an earlier answer it
+  lists that one and does not ask again.
+- `/xh language download de`:
+  `The de messages could not be downloaded: the PCX service cannot be reached (...)`.
+- `/xh report confirm`: `The report could not be sent: the PCX service cannot be reached (...)`.
+  `/xh report` itself only prepares the report and never contacts the service.
+
+To see whether the server can reach the service, run `/xh changelog` after a start whose check
+failed: it asks right away and either lists the releases or answers as above. With `debug: true`
+the console also gets one line saying why (`PCX service unreachable: ...`). `/xh reload` asks
+the service only when it switches `updates`, `announcements` or `compatibility` on.
 
 For the versions every plugin supports, current announcements and versions to avoid, see
 <https://status.pcx.sh/xhomes>.

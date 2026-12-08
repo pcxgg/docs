@@ -173,8 +173,23 @@ naming the switch to turn on. `/pm reload` applies a change.
 Every request runs in the background with a short timeout and never holds up the server, a reload
 or a command. When the service is down, blocked by a firewall or the server is offline, the check
 logs one line at `debug` level and shows nothing; the notices from the last good answer stay, and
-the next check tries again. The commands tell the admin who ran them, for example
-`The PCX service could not be reached (...); try again later.`
+the next check tries again.
+
+Only the commands an admin runs report a failure, to that admin, each in its own words:
+
+- `/pm changelog`, when it has no answer from the service yet:
+  `The PCX service could not be reached (no answer); try again later.` With an earlier answer it
+  lists that one and does not ask again.
+- `/pm language download de`:
+  `The de messages could not be downloaded: the PCX service cannot be reached (...)`.
+- `/pm report confirm`: `The report could not be sent: the PCX service cannot be reached (...)`.
+  `/pm report` itself only prepares the report and never contacts the service.
+
+To see whether the server can reach the service, run `/pm changelog` after a start whose check
+failed: it asks right away and either lists the releases or answers as above. With
+`log-level: debug` the console also gets one line saying why (`PCX service unreachable: ...`).
+`/pm reload` asks the service only when it switches `updates`, `announcements` or `compatibility`
+on.
 
 The current state of every PCX plugin, with versions to avoid and recent releases, is also on
 [status.pcx.sh](https://status.pcx.sh/packmerger).

@@ -262,11 +262,17 @@ an existing home, which posts nothing; or Discord refused the message
 
 ### No update notice, or "The PCX service could not be reached"
 
+`/xh changelog` answers `The PCX service could not be reached (no answer); try again later.`;
+`/xh language download` and `/xh report confirm` say `the PCX service cannot be reached (...)` after
+`could not be downloaded` or `could not be sent`.
+
 **Cause:** the server cannot reach `api.pcx.sh` (a firewall, no outbound internet, a DNS
 problem), or the notices are switched off under `service` in `config.yml`. A failed check is only
 logged with `debug: true` (`PCX service unreachable: ...`); xHomes works the same without it.
 
 **Fix:** allow outbound HTTPS to `api.pcx.sh`, or leave it: the check tries again every six hours.
+To test the connection, run `/xh changelog`: after a failed check it asks the service right away
+(`/xh reload` only asks when it switches a check on).
 The current release is always on <https://status.pcx.sh/xhomes>. See
 [Updates and reports](/xhomes/features/updates-and-reports).
 

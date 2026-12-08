@@ -22,14 +22,17 @@ with a comment above every option. Edit it, then run `/pm reload`.
 - **Missing keys use their default.** Every option on these pages has a default, and a file that
   lacks an option behaves as if the default were written there.
 - **Older files are updated.** A `config.yml` with an older `config-version` is updated on
-  start-up. Keys that moved are rewritten (the old `update-check` section becomes `service`, and
+  start-up and on `/pm reload`. Keys that moved are rewritten (the old `update-check` section becomes `service`, and
   `update-check.enabled: false` becomes `service.enabled: false`), and `config-version` is set to
   the current version, or added when the file has none. Every other line and comment stays as you
   wrote it, and the file as it was is kept as `config.v<version>-backup.yml`. Options the file does
   not list are not added; they use their defaults, and the console says so.
 - **`config-version`** is the config format version. Do not edit it by hand. The
   `config.yml reports version ...` notice only appears when the update above failed and the file
-  is read as it is; the console line before it says why.
+  is read as it is; the console line before it says why. A file that is not valid YAML is not
+  updated, and that line names the problem with its line and column:
+  `config.yml is not valid YAML (... at line 12, column 3), so it was not checked for an older
+  config-version and its settings cannot be read; fix the file and run /pm reload.`
 - **Environment variables.** Secrets can be read from the server process's environment instead of
   being written in the file: write `"${NAME}"`. This works in `upload.polymath.secret`, every
   `upload.s3` value that is a credential (`access-key`, `secret-key`), `distribution.proxy-secret`,
@@ -54,7 +57,7 @@ with a comment above every option. Edit it, then run `/pm reload`.
 
 | Key | Type | Default | What it does |
 |---|---|---|---|
-| `config-version` | number | `12` | The config format version. PackMerger updates an older file to the current one on start-up; do not edit. |
+| `config-version` | number | `12` | The config format version. PackMerger updates an older file to the current one on start-up and on `/pm reload`; do not edit. |
 | `server-name` | text | `""` | This server's name, used to find its entry in `server-packs`, to name its output file and its Polymath id, and to make its pack id. Empty reads `server-name` from `server.properties`, and uses `default` if that is missing or empty. |
 | `priority` | list of text | `["main-pack.zip", "ui-overhaul.zip", "custom-models.zip"]` in the bundled file, empty if the key is absent | The merge order, highest priority first. A zip pack is named with its `.zip`, an unzipped folder by its folder name, and a remote, plugin or API pack by its alias. Names that match no pack are ignored. |
 
