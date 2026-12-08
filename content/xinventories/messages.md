@@ -73,7 +73,9 @@ downloaded file lacks fall back to messages.yml. Needs `xinventories.language` a
    Write the code in lower case with an underscore (`messages_pt_br.yml`). A hyphen or capitals
    are read as the same language (`messages_pt-BR.yml` is `pt_br`), but keep one file per
    language: when two files name the same language, `messages_<code>.yml` in that standard form is
-   read and the console names the file it ignores.
+   read; when neither has that form, the first by name is (`messages_pt-BR.yml` before
+   `messages_pt-br.yml`). The console names the file it ignores, and
+   downloading that language with `/xinv language download <code>` removes it.
 2. Translate the values. Keep the keys and the `{placeholders}` as they are. Keys you do not
    translate fall back to English.
 3. Set `language: pt_br` in config.yml, or turn on `per-player-language`, and run `/xinv reload`.
@@ -509,6 +511,7 @@ Sent on join to players with `xinventories.notify`, and the replies of `/xinv ch
 | `service-unsafe` | `{version}`, `{reason}`, `{fixed}` (the release with the fix), `{url}` (the documentation) |
 | `service-unsafe-unfixed` | `{version}`, `{reason}`, `{url}` |
 | `service-unreachable` | `{error}` |
+| `service-off` | `{setting}` (the switch in config.yml that is off) |
 | `changelog-header` | `{version}` (the running one) |
 | `changelog-release` | `{version}`, `{date}` |
 | `changelog-note` | `{note}` (one line of the release notes) |
@@ -518,6 +521,7 @@ Sent on join to players with `xinventories.notify`, and the replies of `/xinv ch
 | `language-saved-current` | `{file}`, `{code}` |
 | `language-backup` | `{backup}` (where the edited copy was kept) |
 | `language-unchanged` | `{file}` |
+| `language-duplicate-removed` | `{file}` (the other file removed), `{kept}` (the file that holds the language) |
 | `language-english` | none |
 | `language-failed` | `{code}`, `{error}` |
 | `report-header` | none |

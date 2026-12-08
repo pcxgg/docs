@@ -223,7 +223,8 @@ See [Storage and networks](./storage-and-networks.md) and
 ## Updates and reports
 
 These use the PCX service (`api.pcx.sh`). Each also needs its switch under `service:` in
-config.yml; with the switch off the subcommand is treated as unknown.
+config.yml; with the switch off the subcommand is left out of the help and tab completion, and
+typing it names the switch to turn on.
 
 | Command | What it does | Permission |
 |---------|--------------|------------|

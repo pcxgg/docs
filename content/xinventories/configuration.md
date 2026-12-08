@@ -338,7 +338,7 @@ switches at once, and a check switched on asks right away. See
 
 | Key | Type | Default | What it does |
 |-----|------|---------|--------------|
-| `service.enabled` | true/false | `true` | Off: xInventories never contacts the service, and `/xinv changelog`, `/xinv language` and `/xinv report` are unavailable. |
+| `service.enabled` | true/false | `true` | Off: xInventories never contacts the service, and `/xinv changelog`, `/xinv language` and `/xinv report` say they are switched off. |
 | `service.updates` | true/false | `true` | Tell admins about a newer release, in the console and on join (`xinventories.notify`). |
 | `service.announcements` | true/false | `true` | Show the author's announcements: each one once, a critical one on every start. |
 | `service.compatibility` | true/false | `true` | Warn when this Minecraft version needs a newer xInventories, or this version has a known problem. |

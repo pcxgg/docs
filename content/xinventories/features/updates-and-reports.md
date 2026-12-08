@@ -111,9 +111,11 @@ How the file is handled:
   without that line (such as the `messages_de.yml` that ships with xInventories), is first copied to
   `messages_<code>.yml.backup-<date>-<time>`, and the reply names the backup.
 - Another file for the same language under a different spelling (`messages_pt-br.yml`) is removed
-  so only `messages_pt_br.yml` remains; when edited it is first copied to
+  so only `messages_pt_br.yml` remains, and the reply says `Removed messages_pt-br.yml, another file
+  for the same language; messages_pt_br.yml holds it now.` When edited, it is first copied to
   `messages_pt-br.yml.backup-<date>-<time>`, and the reply names each backup.
-- Downloading the same text again answers `messages_<code>.yml is already up to date.`
+- Downloading the same text again answers `messages_<code>.yml is already up to date.` It still
+  removes another spelling of the file, as above, and says so.
 - English is built in: `/xinv language download en` answers `English is built in; there is nothing
   to download.`
 - A translation can be older than the plugin. Any message it lacks is taken from messages.yml, as
@@ -201,12 +203,31 @@ service:
 | `service.reports` | `true` | Allow `/xinv report`. |
 
 With `updates`, `announcements` and `compatibility` all off, the startup and six-hourly check does
-not run at all. A command whose switch is off is treated as unknown: it is left out of the help and
-tab completion, and typing it answers like any unknown subcommand.
+not run at all. A command whose switch is off is left out of the help and tab completion. Typed by
+an admin who has its permission, it answers `This needs the PCX service, which is switched off in
+config.yml (service.reports).`, naming `service.enabled` when that is off, otherwise the command's
+own switch (message `service-off`). Without the permission the answer is `no-permission`, as for
+any command.
 
 ## When the service cannot be reached
 
 A timeout, a DNS or TLS error, a firewall or an answer xInventories does not understand all have the
 same effect: one line at debug level (visible with `debug: true`), no notice, and the next check six
-hours later. Nothing is shown to players, and the last good answer stays. Only the commands an admin
-runs report the failure, to that admin. Service status is at `status.pcx.sh`.
+hours later. Nothing is shown to players, and the last good answer stays.
+
+Only the commands an admin runs report a failure, to that admin, each in its own words:
+
+- `/xinv changelog`, when it has no answer from the service yet:
+  `The PCX service could not be reached (no answer); try again later.` With an earlier answer it
+  lists that one and does not ask again.
+- `/xinv language download de`:
+  `The de messages could not be downloaded: the PCX service cannot be reached (...)`.
+- `/xinv report confirm`: `The report could not be sent: the PCX service cannot be reached (...)`.
+  `/xinv report` itself only prepares the report and never contacts the service.
+
+To see whether the server can reach the service, run `/xinv changelog` after a start whose check
+failed: it asks right away and either lists the releases or answers as above. With `debug: true`
+the console also gets one line saying why (`PCX service unreachable: ...`). `/xinv reload` asks
+the service only when it switches `updates`, `announcements` or `compatibility` on.
+
+Service status is at `status.pcx.sh`.

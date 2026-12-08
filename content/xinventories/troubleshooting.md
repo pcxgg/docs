@@ -71,13 +71,19 @@ Admins never get update notices.
 blocks outgoing traffic, a DNS problem), or the service is down. The startup and six-hourly checks
 fail quietly: with `debug: true` the console shows a `[DEBUG] PCX service unreachable: ...` line.
 
-**Fix.** Allow outgoing HTTPS to `api.pcx.sh`, or check `status.pcx.sh`. Nothing else is affected:
-xInventories works the same without the service. To stop it trying, set `service.enabled: false`.
+**Fix.** Allow outgoing HTTPS to `api.pcx.sh`, or check `status.pcx.sh`. To test the connection,
+run `/xinv changelog`: after a failed check it asks the service right away (`/xinv reload` only
+asks when it switches a check on). Nothing else is affected: xInventories works the same without
+the service. To stop it trying, set `service.enabled: false`.
 
-### /xinv changelog, language or report says "Unknown command: ..."
+### /xinv changelog, language or report says "This needs the PCX service, which is switched off"
 
-**Cause.** The subcommand's switch under `service:` in config.yml is off (`changelog`, `languages`
-or `reports`), or `service.enabled` is false. A switched-off subcommand is treated as unknown.
+`This needs the PCX service, which is switched off in config.yml (service.languages).`
+
+**Cause.** The switch in brackets is off: `service.enabled`, or the command's own switch under
+`service:` (`changelog`, `languages` or `reports`). While it is off the command is also left out of
+the help and tab completion. A player without the command's permission gets `You don't have
+permission to do this.` instead.
 
 **Fix.** Turn the switch on and run `/xinv reload`.
 
