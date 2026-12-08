@@ -53,7 +53,8 @@ function useCurrentHeading(headings: Heading[]): string | undefined {
 
 function formatDate(iso: string): string {
   return new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(
-    new Date(iso),
+    // The commit's own calendar date, whatever the reader's or the build machine's time zone.
+    new Date(`${iso.slice(0, 10)}T00:00:00Z`),
   );
 }
 
