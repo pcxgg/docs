@@ -137,8 +137,12 @@ join.
 | `service.reports` | switch | `true` | `/xh report [notes]`: send the last error after you have seen it and confirmed |
 
 A part works only when `service.enabled` and its own switch are both on. A command switched off is
-left out of `/xh help` and answers `You don't have permission to do that.` Everything is explained
-in [Updates and reports](/xhomes/features/updates-and-reports).
+left out of `/xh help` and tab completion, and answers
+`This needs the PCX service, which is switched off in config.yml (service.<switch>).`
+(`service.enabled` when that is the one off). `/xh reload` applies these switches at once:
+switching `updates`, `announcements` or `compatibility` on asks the service right away, and with
+all three off the six-hourly check stops. Everything is explained in
+[Updates and reports](/xhomes/features/updates-and-reports).
 
 ## metrics
 

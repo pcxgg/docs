@@ -272,11 +272,16 @@ The current release is always on <https://status.pcx.sh/xhomes>. See
 
 ### /xh changelog, language or report answers "You don't have permission to do that."
 
-**Cause:** the command is switched off (`service.enabled`, `service.changelog`,
-`service.languages` or `service.reports` is false), or you lack `xhomes.changelog`,
-`xhomes.language` or `xhomes.report`.
+**Cause:** you lack `xhomes.changelog`, `xhomes.language` or `xhomes.report`.
 
-**Fix:** switch it on and run `/xh reload`, or grant the permission.
+**Fix:** grant the permission.
+
+### "This needs the PCX service, which is switched off in config.yml (...)"
+
+**Cause:** the switch named in the message (`service.enabled`, `service.changelog`,
+`service.languages` or `service.reports`) is `false` in `config.yml`.
+
+**Fix:** set it to `true` and run `/xh reload`. The command works at once, without a restart.
 
 ### "Error: No error was recorded since the server started."
 

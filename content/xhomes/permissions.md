@@ -31,7 +31,9 @@ every player; "nobody" means no one, operators included, until you grant it.
 
 The notices `xhomes.notify` shows, and the three service commands, are explained in
 [Updates and reports](/xhomes/features/updates-and-reports). A service command switched off under
-`service` in `config.yml` answers `You don't have permission to do that.` even with the permission.
+`service` in `config.yml` answers
+`This needs the PCX service, which is switched off in config.yml (<setting>).`, naming the switch
+that is off; a player without the permission still gets `You don't have permission to do that.`
 
 `/xh help` needs no permission and lists only the subcommands the player may use. A short command
 such as `/home` is not offered to a player who lacks its permission.

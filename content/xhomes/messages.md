@@ -109,7 +109,8 @@ The `help-*` lines are also the descriptions of the short commands.
 ### PCX service
 
 Sent on join to players with `xhomes.notify`, except `service-unreachable`, which answers an admin
-whose `/xh changelog` could not reach the service. See
+whose `/xh changelog` could not reach the service, and `service-off`, which answers an admin whose
+`/xh changelog`, `/xh language` or `/xh report` is switched off in `config.yml`. See
 [Updates and reports](/xhomes/features/updates-and-reports).
 
 | Key | Placeholders | Default |
@@ -121,6 +122,7 @@ whose `/xh changelog` could not reach the service. See
 | `service-unsafe` | `<version>`, `<reason>`, `<fixed>`: the release with the fix, `<url>`: the documentation | `<red>xHomes <version> has a known problem: <reason>. Update to <fixed>. <gray><url>` |
 | `service-unsafe-unfixed` | `<version>`, `<reason>`, `<url>` | `<red>xHomes <version> has a known problem: <reason>. There is no fix yet. <gray><url>` |
 | `service-unreachable` | `<error>`: why | `<red>The PCX service could not be reached (<error>); try again later.` |
+| `service-off` | `<setting>`: the `config.yml` switch that is off (`service.enabled`, `service.changelog`, `service.languages` or `service.reports`) | `<red>This needs the PCX service, which is switched off in config.yml (<setting>).` |
 
 ### Changelog
 

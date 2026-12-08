@@ -60,7 +60,9 @@ Lists the subcommands you have permission for, each with its syntax and a one-li
 `/xh` with nothing after it does the same. Needs no permission.
 
 A subcommand that does not exist answers `Unknown subcommand. Use /xh help.`, and one you lack the
-permission for answers `You don't have permission to do that.`
+permission for answers `You don't have permission to do that.` A service command (`changelog`,
+`language`, `report`) switched off under `service` in `config.yml` is left out of the list and
+answers `This needs the PCX service, which is switched off in config.yml (<setting>).` instead.
 
 ## /xh home
 

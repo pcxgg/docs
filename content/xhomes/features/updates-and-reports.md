@@ -158,7 +158,7 @@ service:
 
 | Key | Default | What it does |
 |-----|---------|--------------|
-| `service.enabled` | `true` | Off: xHomes never contacts the service, and the three commands are gone |
+| `service.enabled` | `true` | Off: xHomes never contacts the service, and the three commands are left out of help and say the service is switched off |
 | `service.updates` | `true` | Tell admins about a newer release |
 | `service.announcements` | `true` | Show the author's announcements |
 | `service.compatibility` | `true` | Warn when this Minecraft version needs a newer xHomes, or this xHomes version has a known problem |
@@ -168,8 +168,14 @@ service:
 
 With `updates`, `announcements` and `compatibility` all off, xHomes does not ask the service at
 start-up or every six hours. A command whose switch is off is left out of `/xh help` and tab
-completion, and answers `You don't have permission to do that.` Changes take effect with
-`/xh reload`. `/xh info` shows `PCX service: on` while the start-up check runs.
+completion, and answers
+`This needs the PCX service, which is switched off in config.yml (<setting>).`, where `<setting>`
+is `service.enabled` or the command's own switch.
+
+Changes take effect with `/xh reload`, at once: switching `updates`, `announcements` or
+`compatibility` on asks the service right away instead of at the next six-hourly check, and
+switching all three off stops the six-hourly check. `/xh info` shows `PCX service: on` while the
+check runs.
 
 ## When the service cannot be reached
 
