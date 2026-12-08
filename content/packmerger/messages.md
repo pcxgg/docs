@@ -27,12 +27,28 @@ delete it and run `/pm reload`.
 
 ## Languages
 
-PackMerger ships English only, in `messages_en.yml`, and there is no language setting. To use
-another language, translate the texts in `messages_en.yml` itself.
+PackMerger ships English, in `messages_en.yml`. The `language` setting in `config.yml` picks
+another file:
+
+```yaml title="config.yml"
+language: "de"   # reads messages_de.yml
+```
+
+1. Get a published translation with `/pm language download <code>` (for example
+   `/pm language download de`). It is checked against its SHA-256 and saved as
+   `plugins/PackMerger/messages_<code>.yml`. See
+   [Updates and reports](/packmerger/features/updates-and-reports#downloading-a-translation).
+2. Set `language` to the code and run `/pm reload`.
+
+You can also write `messages_<code>.yml` yourself. Any message a translation lacks is taken from
+`messages_en.yml`, and from the bundled English after that. A `language` whose file does not exist
+logs a warning and English is used. Downloading again replaces a file nobody edited; one you edited
+is first copied to `messages_<code>.yml.backup-<time>`. To change the English wording, edit
+`messages_en.yml`.
 
 Some output is not in the messages file and is always English: the `/pm inspect`, `/pm priority`,
-`/pm profile` and `/pm fetch` replies, the update notice and hosting alerts admins see on join, the
-console log, and the `/pmproxy` replies on the proxy.
+`/pm profile` and `/pm fetch` replies, the hosting alerts admins see on join, the text of the
+author's announcements, the console log, and the `/pmproxy` replies on the proxy.
 
 ## Messages in config.yml
 
@@ -152,6 +168,7 @@ The proxy plugin's `prompt=` in `config.properties` is plain text.
 | `status.delivery` | `{state}` |
 | `status.proxy` | `{state}` |
 | `status.logging` | `{level}`, `{verbose}` |
+| `status.service` | `{state}`: `on` or `off` (on while `service.enabled` and at least one of `updates`, `announcements` and `compatibility` are on) |
 
 ### Verbose
 
@@ -185,3 +202,42 @@ The proxy plugin's `prompt=` in `config.properties` is plain text.
 | `apply.sent-player` | `{player}` | `/pm apply <player>`, once per player |
 | `apply.no-match` | | No player matched |
 | `apply.player-error` | `{error}` | The player argument could not be read (also used by `/pm preview`) |
+
+### PCX service
+
+Sent on join to players with `packmerger.service`, and as the replies to `/pm changelog`,
+`/pm language download` and `/pm report`. See [Updates and reports](/packmerger/features/updates-and-reports).
+
+| Key | Placeholders | When |
+|---|---|---|
+| `update-available` | `{latest}`, `{version}`, `{url}` | On join: a newer release is out |
+| `service-announcement` | `{text}`, `{url}` | On join: an announcement from the author |
+| `service-announcement-critical` | `{text}`, `{url}` | On join: a critical announcement |
+| `service-incompatible` | `{version}`, `{minecraft}`, `{required}`, `{url}` | On join: this Minecraft version needs a newer PackMerger |
+| `service-unsafe` | `{version}`, `{reason}`, `{fixed}`, `{url}` | On join: this version has a known problem, fixed in `{fixed}` |
+| `service-unsafe-unfixed` | `{version}`, `{reason}`, `{url}` | On join: this version has a known problem with no fix yet |
+| `service-unreachable` | `{error}` | `/pm changelog` could not reach the service |
+| `service-off` | `{setting}` | A command whose switch under `service` is off |
+| `changelog-header` | `{version}` | `/pm changelog`, first line |
+| `changelog-release` | `{version}`, `{date}` | One release |
+| `changelog-note` | `{note}` | One line of a release's notes |
+| `changelog-empty` | | No releases are listed |
+| `language-downloading` | `{code}` | `/pm language download` starts |
+| `language-saved` | `{file}`, `{code}` | Saved; `language` is set to another code |
+| `language-saved-current` | `{file}`, `{code}` | Saved; it is the language in use |
+| `language-backup` | `{backup}` | The old file had been edited and was kept |
+| `language-unchanged` | `{file}` | The file already held this text |
+| `language-english` | | `/pm language download en` |
+| `language-failed` | `{code}`, `{error}` | The download failed |
+| `report-header` | | `/pm report`, first line |
+| `report-summary` | `{plugin}`, `{version}`, `{platform}`, `{minecraft}`, `{java}` | What the report says about the server |
+| `report-error` | `{error}`, `{lines}` | The first line of the last error and its length |
+| `report-config` | `{lines}` | How many lines of `config.yml` go with it |
+| `report-notes` | `{notes}` | Your notes, when there are any |
+| `report-file` | `{file}` | Where the full report is |
+| `report-confirm` | | How to send it |
+| `report-nothing-pending` | | `/pm report confirm` with no report waiting |
+| `report-sending` | | Sending |
+| `report-sent` | `{url}` | Sent, with the report's link |
+| `report-rate-limited` | `{seconds}` | Too many reports right now |
+| `report-failed` | `{error}` | The report could not be prepared or sent |

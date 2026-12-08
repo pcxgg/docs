@@ -20,7 +20,7 @@ A pack name with a space in it goes in double quotes: `/pm inspect "my pack.zip"
 
 | Command | What it does |
 |---|---|
-| `/pm reload` | Reloads `config.yml` and `messages_en.yml`, then merges and uploads |
+| `/pm reload` | Reloads `config.yml` and the messages, then merges and uploads |
 | `/pm merge` | Merges and uploads without reloading the config |
 | `/pm status` | Shows the state of merging, hosting and delivery |
 | `/pm apply [player]` | Sends the current pack again |
@@ -34,6 +34,9 @@ A pack name with a space in it goes in double quotes: `/pm inspect "my pack.zip"
 | `/pm fetch [alias]` | Downloads remote packs again |
 | `/pm fixup ...` | Turns off other plugins' own pack hosting |
 | `/pm verbose [on\|off]` | Shows or switches debug logging |
+| `/pm changelog` | Lists the recent PackMerger releases |
+| `/pm language download <code>` | Downloads a translation of the messages |
+| `/pm report [notes]` | Prepares an error report and shows it; `/pm report confirm` sends it |
 
 The proxy plugins have their own command, `/pmproxy`; see [Proxy commands](#proxy-commands).
 
@@ -41,7 +44,7 @@ The proxy plugins have their own command, `/pmproxy`; see [Proxy commands](#prox
 
 ### /pm reload
 
-Reloads `config.yml` and `messages_en.yml` off the main thread, restarts the upload provider (the
+Reloads `config.yml` and the messages file off the main thread, restarts the upload provider (the
 built-in web server keeps running when its port is unchanged), restarts the file watchers,
 downloads remote packs whose `refresh` is `on-startup` or `on-reload`, then starts a merge and
 upload. The pack that is already published keeps being offered while this happens.
@@ -76,7 +79,7 @@ and whether it is listening, the host in the URL and where it came from, the las
 check, the last upload result, the SHA-1, the pack size, whether a merge is running, the number of
 packs in `packs/`, the plugin packs merged and each detected plugin's state, packs registered
 through the API, other plugins that host their own pack, Bedrock and Floodgate state, the delivery
-path, the proxy link, and the log level.
+path, the proxy link, the log level, and whether the PCX service check is on.
 
 ```text
 /pm status
@@ -279,6 +282,46 @@ to `info`, and the choice is saved to `config.yml`.
 | `/pm verbose` | Shows whether debug logging is on |
 | `/pm verbose on` | Switches to `debug` |
 | `/pm verbose off` | Switches to `info` |
+
+## PCX service
+
+These three ask the PCX service (`api.pcx.sh`) and only when you run them. Each one answers
+`This needs the PCX service, which is switched off in config.yml (...)` while its switch under
+`service` is off. [Updates and reports](/packmerger/features/updates-and-reports) explains them in
+full.
+
+### /pm changelog
+
+Lists the last five PackMerger releases, newest first, with their dates and release notes, and the
+version this server runs.
+
+```text
+/pm changelog
+```
+
+### /pm language download
+
+Downloads a translation of the messages, checks it against its SHA-256 and saves it as
+`messages_<code>.yml`. A copy you edited is kept as a backup first. Set `language` in `config.yml`
+and run `/pm reload` to use it.
+
+```text
+/pm language download de
+```
+
+### /pm report
+
+Prepares an error report (the last error PackMerger logged, the server and Java versions,
+`config.yml` with passwords, keys, addresses and links stripped, and your notes), shows a summary
+and writes every line to `plugins/PackMerger/report-preview.txt`. Nothing is sent until you run
+`/pm report confirm` within five minutes; you then get a private `paste.pcx.sh` link, kept for 30
+days.
+
+| Syntax | Effect |
+|---|---|
+| `/pm report` | Prepares a report |
+| `/pm report <notes>` | Prepares a report with your notes, such as `/pm report fails after /pm fetch` |
+| `/pm report confirm` | Sends the report you prepared |
 
 ## Proxy commands
 

@@ -13,6 +13,7 @@ with a comment above every option. Edit it, then run `/pm reload`.
 |---|---|
 | `plugins/PackMerger/config.yml` | Every setting, described on these pages |
 | `plugins/PackMerger/messages_en.yml` | The text of the command replies; see [Messages](/packmerger/messages) |
+| `plugins/PackMerger/messages_<code>.yml` | A translation of the messages, used when `language` is `<code>` |
 | `plugins/PackMerger/dismissed-warnings.yml` | Warnings hidden with `/pm fixup dismiss`; written by PackMerger |
 | `config.properties` in the proxy plugin's folder | The Velocity and BungeeCord plugin's settings; see [Proxies](/packmerger/features/proxies#proxy-configuration) |
 
@@ -20,7 +21,10 @@ with a comment above every option. Edit it, then run `/pm reload`.
 
 - **Missing keys use their default.** Every option on these pages has a default, and a file that
   lacks an option behaves as if the default were written there. Upgrades never need the file to be
-  rewritten, and PackMerger never rewrites it on its own.
+  rewritten. The one time PackMerger rewrites it on its own is a file that still has the old
+  `update-check` section: on start-up that section is replaced by `service` (an
+  `update-check.enabled: false` becomes `service.enabled: false`), every other line stays as you
+  wrote it, and the file as it was is kept as `config.v<version>-backup.yml`.
 - **`config-version`** records which release the file was written for. When it is older than the
   plugin expects, the console says so once on startup, as a reminder to look at the newest
   `config.yml` for options you do not have yet. Do not edit it by hand.
@@ -36,7 +40,7 @@ with a comment above every option. Edit it, then run `/pm reload`.
 
 | Section | Page |
 |---|---|
-| `config-version`, `server-name`, `priority`, `server-packs`, `active-profile`, `profiles`, `log-level`, `notifications`, `update-check` | This page |
+| `config-version`, `server-name`, `priority`, `server-packs`, `active-profile`, `profiles`, `language`, `log-level`, `notifications`, `service` | This page |
 | `remote-packs`, `plugin-packs` | [Pack sources](/packmerger/configuration/sources) |
 | `merge` | [Merge settings](/packmerger/configuration/merge) |
 | `upload` | [Upload settings](/packmerger/configuration/upload) |
@@ -48,7 +52,7 @@ with a comment above every option. Edit it, then run `/pm reload`.
 
 | Key | Type | Default | What it does |
 |---|---|---|---|
-| `config-version` | number | `11` | The release the file was written for. Informational; do not edit. |
+| `config-version` | number | `12` | The release the file was written for. Informational; do not edit. |
 | `server-name` | text | `""` | This server's name, used to find its entry in `server-packs`, to name its output file and its Polymath id, and to make its pack id. Empty reads `server-name` from `server.properties`, and uses `default` if that is missing or empty. |
 | `priority` | list of text | `["main-pack.zip", "ui-overhaul.zip", "custom-models.zip"]` in the bundled file, empty if the key is absent | The merge order, highest priority first. A zip pack is named with its `.zip`, an unzipped folder by its folder name, and a remote, plugin or API pack by its alias. Names that match no pack are ignored. |
 
@@ -106,6 +110,12 @@ profile, its lists replace the top-level `priority` and `server-packs`. Switch w
 | `profiles.<name>.priority` | list of text | `[]` | The profile's merge order |
 | `profiles.<name>.server-packs` | section | `{}` | The profile's per-server packs, written like the top-level `server-packs` |
 
+## Language
+
+| Key | Type | Default | What it does |
+|---|---|---|---|
+| `language` | text | `"en"` | The language of the messages. `en` uses `messages_en.yml`; another code, such as `de` or `pt_br`, uses `messages_<code>.yml` in the plugin folder, and any message it lacks is shown in English. Get a published translation with `/pm language download <code>`. A file that does not exist logs a warning and English is used; a value that is not a language code is read as `en`. |
+
 ## Logging
 
 | Key | Type | Default | Allowed | What it does |
@@ -132,17 +142,36 @@ and the template placeholders.
 | `notifications.discord.rate-limit.max-per-minute` | number | `10` | At most this many messages a minute in total |
 | `notifications.discord.templates.<name>` | text | built in | Replaces one message. Names: `rollback`, `upload-failure`, `hosting-problem`, `hosting-recovered`, `publish`. |
 
-## Update check
+## PCX service
 
-On startup PackMerger reads a small `versions.json` from GitHub and, when a newer release exists,
-logs it and tells players with `packmerger.admin` when they join. Nothing is downloaded. The
-request goes to `raw.githubusercontent.com`, which sees your server's IP address; nothing else is
-sent.
+At start-up and every six hours PackMerger asks the PCX service (`api.pcx.sh`) what is new for
+PackMerger: a newer release, announcements from the author, and whether this Minecraft version or
+this PackMerger version has a known problem. Nothing about your server is sent with the check;
+the request only carries the PackMerger version. The answer is logged and told on join to players
+with `packmerger.service`; it never changes anything on its own, and when the service cannot be
+reached PackMerger works exactly the same. The same section switches the three commands that use
+the service. See [Updates and reports](/packmerger/features/updates-and-reports).
 
 | Key | Type | Default | What it does |
 |---|---|---|---|
-| `update-check.enabled` | true/false | `true` | Turns the check on or off |
-| `update-check.url` | text | `"https://raw.githubusercontent.com/pcxgg/packmerger/master/versions.json"` | Where the release information is read from |
+| `service.enabled` | true/false | `true` | Off: PackMerger never contacts the service, and every switch below is off too |
+| `service.updates` | true/false | `true` | Tell admins about a newer release |
+| `service.announcements` | true/false | `true` | Show the author's announcements, each once (`critical` ones on every start) |
+| `service.compatibility` | true/false | `true` | Warn when this Minecraft version needs a newer PackMerger, or this version has a known problem |
+| `service.changelog` | true/false | `true` | Allow `/pm changelog` |
+| `service.languages` | true/false | `true` | Allow `/pm language download <code>` |
+| `service.reports` | true/false | `true` | Allow `/pm report`, which sends nothing until an admin confirms |
+
+```yaml title="config.yml"
+service:
+  enabled: true
+  updates: true
+  announcements: true
+  compatibility: true
+  changelog: true
+  languages: true
+  reports: true
+```
 
 ## Example setups
 

@@ -12,6 +12,10 @@ nothing to set up for MySQL, MariaDB or SQLite, and nothing to share between ser
 | Path | What it is |
 |---|---|
 | `config.yml`, `messages_en.yml` | Your settings and messages |
+| `messages_<code>.yml` | A translation downloaded with `/pm language download` (and `.backup-<time>` copies of one you edited) |
+| `announcements-shown.txt` | The ids of PCX service announcements already shown, so each is shown once; see [Updates and reports](/packmerger/features/updates-and-reports#announcements) |
+| `report-preview.txt` | The last error report `/pm report` prepared, exactly as it would be sent |
+| `config.v<version>-backup.yml` | Your `config.yml` as it was before PackMerger moved an old setting, see [Upgrading](/packmerger/getting-started#upgrading) |
 | `dismissed-warnings.yml` | Warnings hidden with `/pm fixup dismiss` |
 | `packs/` | Your packs, plus `pack.mcmeta` and `pack.png` overrides |
 | `packs/.plugin-packs/` | Other plugins' packs, staged before each merge |
@@ -29,7 +33,7 @@ nothing to set up for MySQL, MariaDB or SQLite, and nothing to share between ser
 | `cache/s3-uploads.json` | The objects this server uploaded to S3, for retention |
 | `libraries/` | The S3 client library, downloaded the first time S3 is used; on Spigot, also the bundled Adventure library |
 
-Back up `config.yml`, `messages_en.yml` and `packs/` (without the dot-folders). Everything else is
+Back up `config.yml`, `messages_en.yml` (and any `messages_<code>.yml`) and `packs/` (without the dot-folders). Everything else is
 rebuilt by the next merge.
 
 :::danger

@@ -222,6 +222,17 @@ the merge`. The pack could not be read (a broken zip), or it broke a
 **Does PackMerger need a database?** No. Everything is files in `plugins/PackMerger/`; see
 [Networks and stored files](/packmerger/networks#storage).
 
+**Does PackMerger send anything about my server?** The update check sends nothing about your
+server; the request only carries the PackMerger version. An error report is sent only when an
+admin runs `/pm report` and then `/pm report confirm`, with passwords, keys, addresses and links
+stripped, and it is deleted after 30 days. Switch all of it off with `service.enabled: false`. See
+[Updates and reports](/packmerger/features/updates-and-reports).
+
+**I don't see update notices.** They go to the console and, on join, to players with
+`packmerger.service`. Check that `service.enabled` and `service.updates` are `true`, and that the
+server can reach `https://api.pcx.sh` (a firewall that blocks it only costs the notices; set
+`log-level: debug` to see why a check failed).
+
 **Can I keep using my item plugin's own hosting?** You can, but players then get two packs and
 theirs may replace the merged one. Let PackMerger host the merged pack and turn the plugin's hosting
 off with `/pm fixup`.

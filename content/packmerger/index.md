@@ -49,6 +49,11 @@ plugin that generates its own pack, is where it helps.
   the 3D models Bedrock can show the same way. See [Bedrock and Geyser](/packmerger/features/bedrock).
 - **Stays current.** Merges again when a pack file changes, re-downloads remote packs on a schedule,
   switches between whole pack sets with profiles, and posts to Discord when something fails.
+- **Keeps you informed.** Admins hear about new releases, the author's announcements and known
+  problems in the console and when they join; `/pm changelog` lists recent releases,
+  `/pm language download` fetches a translation of the messages, and `/pm report` sends an error
+  report only after you have read it and confirmed. Nothing about your server is sent with the
+  checks, and every part can be switched off. See [Updates and reports](/packmerger/features/updates-and-reports).
 - **Has an API.** Other plugins can add their pack to the merge and react to merges with Bukkit
   events. See [For developers](/packmerger/developers).
 
