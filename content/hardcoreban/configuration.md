@@ -258,7 +258,9 @@ Console commands run on ban events. Each entry is one command, without a leading
 
 The PCX service at `api.pcx.sh`: update notices, announcements and compatibility warnings for
 admins, and the commands that use it. Needs HardcoreBan 2.1.0 or later. Nothing about the server
-is sent, and an unreachable service changes nothing. See
+is sent, and an unreachable service changes nothing. `/hcb reload` applies these switches at once:
+switching `updates`, `announcements` or `compatibility` on asks the service right away, and with
+all three off the six-hourly check stops. See
 [Updates and reports](./features/updates-and-reports.md).
 
 | Key | Type | Default | What it does |

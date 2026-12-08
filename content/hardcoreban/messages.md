@@ -198,6 +198,7 @@ later. The join notices go to players with `hardcoreban.notify`.
 | `service-unsafe` | `<version>`, `<reason>`, `<fixed>`: the release with the fix, `<url>`: the documentation |
 | `service-unsafe-unfixed` | `<version>`, `<reason>`, `<url>` |
 | `service-unreachable` | `<error>`: why |
+| `service-off` | `<setting>`: the switch to turn on in config.yml (`service.enabled`, `service.changelog`, `service.languages` or `service.reports`) |
 | `changelog-header` | `<version>`: the running one |
 | `changelog-release` | `<version>`, `<date>` |
 | `changelog-note` | `<note>`: one line of the release notes |

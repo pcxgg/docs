@@ -30,8 +30,11 @@ the ones marked "players only".
 | `/hcb language download <code>` | `hardcoreban.language` | Download a translation of the messages (2.1.0 or later) |
 | `/hcb report [notes]` | `hardcoreban.report` | Show an error report; `/hcb report confirm` sends it (2.1.0 or later) |
 
-Some subcommands only exist while their feature is on. They are hidden from help and tab
-completion, and answer "You don't have permission", otherwise:
+Some subcommands only exist while their feature is on. Otherwise they are hidden from help and tab
+completion, and answer "You don't have permission". `changelog`, `language` and `report` are the
+exception: an admin with their permission gets "This needs the PCX service, which is switched off
+in config.yml (`<setting>`)", naming `service.enabled` when that is off and otherwise the
+command's own switch. A sender without the permission still gets "You don't have permission".
 
 - `gui` needs `admin-gui.enabled: true` (on by default).
 - `stats` and `top` need `stats.enabled: true` (on by default).

@@ -119,9 +119,9 @@ Downloads a translation of the messages, for example `/hcb language download pt_
   [`language`](../messages.md#the-language-setting) setting reads. Set `language: "<code>"` in
   `config.yml` and run `/hcb reload` to use it (when it is already the language in use, a reload is
   enough).
-- If a file of that name exists and is not the one last downloaded unchanged (you edited it, or it
-  is the bundled copy), it is first kept as `messages_<code>.yml.backup-<date>-<time>`. An unchanged
-  download replaces it without a backup, and a file that is already current is left alone.
+- If a file of that name exists and you edited it or wrote it yourself, it is first kept as
+  `messages_<code>.yml.backup-<date>-<time>`. HardcoreBan's own bundled copy and the last download,
+  both unchanged, are replaced without a backup, and a file that is already current is left alone.
 - English is built in: `/hcb language download en` answers that there is nothing to download.
 - A message missing from the downloaded file falls back to English.
 
@@ -192,9 +192,14 @@ service:
 | `service.languages` | `true` | `/hcb language download`. |
 | `service.reports` | `true` | `/hcb report`. |
 
-With `updates`, `announcements` and `compatibility` all off, HardcoreBan makes no check at all. A
-command whose switch is off is hidden from help and tab completion and answers
-"You don't have permission to do that."
+With `updates`, `announcements` and `compatibility` all off, HardcoreBan makes no check at all.
+`/hcb reload` applies the switches at once: switching one of those three on asks the service right
+away, without waiting for the six-hourly check, and switching all three off stops that check.
+
+A command whose switch is off is hidden from help and tab completion. When an admin runs it anyway,
+it answers "This needs the PCX service, which is switched off in config.yml (`<setting>`)",
+naming `service.enabled` when the main switch is off and otherwise the command's own switch, for
+example `service.languages`.
 
 ## When the service cannot be reached
 
