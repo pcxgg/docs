@@ -1,0 +1,154 @@
+@import "@fontsource/unbounded/600.css";
+@import "@fontsource/instrument-sans/400.css";
+@import "@fontsource/instrument-sans/500.css";
+@import "@fontsource/instrument-sans/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+/* Every Evergreen token, the themes (PCX among them), the motion utilities, the shadcn mapping and
+   the Tailwind @theme. Vendored by pnpm evergreen:sync; never redefine tokens here. */
+@import "./evergreen/tokens/css/index.css";
+
+/* Class names also live in the vendored components and in the build-time Markdown pipeline. */
+@source "./evergreen";
+@source "../build";
+
+@layer base {
+  * {
+    border-color: var(--eg-border-subtle);
+  }
+  html {
+    background: var(--eg-surface-canvas);
+    scroll-padding-top: var(--eg-scroll-offset);
+  }
+  body {
+    margin: 0;
+    background: var(--eg-surface-canvas);
+    color: var(--eg-text-primary);
+    font-family: var(--eg-font-sans);
+    font-size: var(--eg-type-base);
+    line-height: var(--eg-type-base-line);
+    -webkit-font-smoothing: antialiased;
+  }
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--eg-font-mono);
+    font-feature-settings: "zero" 1;
+  }
+}
+
+/* A plugin's brand color, set as --pcx-section on a plugin page: a small marker only. */
+.section-marker {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: var(--eg-radius-xs);
+  background: var(--pcx-section, var(--eg-action-accent));
+}
+
+/*
+ * Markdown the Article does not style itself (Evergreen's Article covers h1 to h3, p, ul and inline
+ * code). Everything here uses role tokens. To offer back to Evergreen as part of Prose.
+ */
+.doc-body a:not(.heading-anchor) {
+  color: var(--eg-action-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.doc-body a:not(.heading-anchor):hover {
+  text-decoration-thickness: 2px;
+}
+.doc-body h2,
+.doc-body h3,
+.doc-body h4 {
+  position: relative;
+  scroll-margin-top: var(--eg-scroll-offset);
+}
+.doc-body h4 {
+  margin: 4px 0 0;
+  font-size: var(--eg-type-md);
+  line-height: var(--eg-type-md-line);
+  font-weight: 600;
+  color: var(--eg-text-primary);
+}
+.doc-body .heading-anchor {
+  margin-left: 8px;
+  color: var(--eg-text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity var(--eg-duration-fast) var(--eg-ease-standard);
+}
+.doc-body .heading-anchor:focus-visible,
+.doc-body :is(h2, h3, h4):hover .heading-anchor {
+  opacity: 1;
+}
+@media (pointer: coarse) {
+  .doc-body .heading-anchor {
+    opacity: 1;
+  }
+}
+.doc-body ol {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  padding-left: 22px;
+  list-style: decimal;
+}
+.doc-body li > ul,
+.doc-body li > ol {
+  margin-top: 4px;
+}
+.doc-body li::marker {
+  color: var(--eg-text-muted);
+}
+.doc-body ul.contains-task-list {
+  list-style: none;
+  padding-left: 0;
+}
+.doc-body .task-list-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.doc-body .task-list-item input[type="checkbox"] {
+  accent-color: var(--eg-action-accent);
+  translate: 0 2px;
+}
+.doc-body blockquote {
+  margin: 0;
+  padding: 2px 0 2px 16px;
+  border-left: 3px solid var(--eg-border-strong);
+  color: var(--eg-text-secondary);
+}
+.doc-body hr {
+  width: 100%;
+  margin: 8px 0;
+  border: 0;
+  border-top: 1px solid var(--eg-divider-default);
+}
+.doc-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--eg-radius-panel);
+}
+.doc-body strong {
+  color: var(--eg-text-primary);
+  font-weight: 600;
+}
+.doc-body [data-slot="table-container"] td,
+.doc-body [data-slot="table-container"] th {
+  vertical-align: top;
+}
+.doc-body [data-slot="table-cell"] {
+  white-space: normal;
+}
+.doc-body td code,
+.doc-body th code {
+  white-space: nowrap;
+}
