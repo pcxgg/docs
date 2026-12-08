@@ -85,8 +85,8 @@ Set `ban-duration` back to the length you want afterwards.
 
 ## Upgrading from 1.1.x
 
-HardcoreBan 1.1.x was called `HardcoreBan-Paper` and only used MySQL. Your config and bans are
-carried over on the first start; these are the steps and what changes.
+HardcoreBan 1.1.x was called `HardcoreBan-Paper` and used MySQL only. The first start of the
+current version carries your config and bans over.
 
 1. Stop the server. Remove the old `HardcoreBan-Paper` jar from `plugins`.
 2. Put `HardcoreBan-<version>.jar` in `plugins` and start the server.
@@ -98,25 +98,23 @@ carried over on the first start; these are the steps and what changes.
 5. `storage.type` is set to `mysql` with your old database settings, so the plugin keeps using the
    same database. On first connect the 1.1.x table `hardcoreban_bans` is imported (active bans stay
    active, every row goes into the history) and renamed to `hardcoreban_bans_v1_backup`.
-6. Read the console, check `config.yml`, then `/hcb reload` if you changed anything.
-
-Things that behave differently afterwards:
-
-- **Nether and End count.** `worlds.include-dimensions` is `true`, so deaths in
-  `<world>_nether` and `<world>_the_end` ban too. Set it to `false` for the old behaviour.
-- **Operators are not exempt.** `hardcoreban.bypass` is no longer given to operators; grant it
-  explicitly to anyone who should never be banned.
-- **Commands.** `clearall`, `debug`, `sql` and `directban` are gone, as are the permissions
-  `hardcoreban.sql`, `hardcoreban.clearall`, `hardcoreban.debug` and `hardcoreban.reset`. `reset`
-  still works as another name for `unban`. Each command has its own permission now; see
-  [Permissions](./permissions.md).
-- **Placeholders in messages.** The old `{time}` style still works; the current form is `<time>`.
-- **Velocity.** The proxy plugin keeps its folder `plugins/hardcoreban-velocity` and upgrades its
-  config the same way (with a `config.1.1.x-backup.yml`). `hardcore-server` becomes the list
-  `hardcore-servers`, `check-interval` becomes `storage.refresh-interval-seconds`, and
-  `/vhardcoreban refresh` is now `/vhardcoreban reload`. Backend and proxy no longer talk over a
-  plugin-messaging channel: both read the shared MySQL or MariaDB database. See
-  [Velocity](./features/velocity.md).
+6. Check these settings:
+   - **Nether and End.** `worlds.include-dimensions` is `true`, so deaths in `<world>_nether` and
+     `<world>_the_end` ban too. Set it to `false` to ban deaths in the listed worlds only.
+   - **Operators.** Operators do not get `hardcoreban.bypass`. Grant it explicitly to anyone who
+     should never be banned.
+   - **Permissions.** Each command has its own permission; see [Permissions](./permissions.md).
+     Remove `hardcoreban.sql`, `hardcoreban.clearall`, `hardcoreban.debug` and `hardcoreban.reset`
+     from your groups: they have no effect. The 1.1.x commands `clearall`, `debug`, `sql` and
+     `directban` do not exist; `reset` works as another name for `unban`.
+   - **Placeholders in messages.** The form is `<time>`; the 1.1.x form `{time}` also works.
+7. On a network, replace the Velocity jar as well. It keeps its folder
+   `plugins/hardcoreban-velocity` and converts its config the same way (with a
+   `config.1.1.x-backup.yml`): `hardcore-server` becomes the list `hardcore-servers` and
+   `check-interval` becomes `storage.refresh-interval-seconds`. Reload it with
+   `/vhardcoreban reload`. Backend and proxy both read the shared MySQL or MariaDB database; there
+   is no plugin-messaging channel between them. See [Velocity](./features/velocity.md).
+8. Read the console, check `config.yml`, then run `/hcb reload` if you changed anything.
 
 :::caution[Keep the backups until you have checked]
 The upgrade keeps `config.1.1.x-backup.yml` and the `hardcoreban_bans_v1_backup` table. Do not

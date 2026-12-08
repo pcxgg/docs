@@ -45,8 +45,8 @@ plugin that generates its own pack, is where it helps.
   get a pack built for their format. See [Per-client-version packs](/packmerger/features/client-versions).
 - **Works on networks.** Velocity and BungeeCord plugins offer the pack at the proxy so players are
   not asked twice, and each backend can still have its own pack. See [Proxies](/packmerger/features/proxies).
-- **Converts custom items for Bedrock players** (experimental) through Geyser. See
-  [Bedrock and Geyser](/packmerger/features/bedrock).
+- **Converts custom items for Bedrock players** through Geyser: item definitions, item models and
+  the 3D models Bedrock can show the same way. See [Bedrock and Geyser](/packmerger/features/bedrock).
 - **Stays current.** Merges again when a pack file changes, re-downloads remote packs on a schedule,
   switches between whole pack sets with profiles, and posts to Discord when something fails.
 - **Has an API.** Other plugins can add their pack to the merge and react to merges with Bukkit

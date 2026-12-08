@@ -12,7 +12,9 @@ PackMerger does two things for servers that let Bedrock players in through
   Geyser API, or both.
 - It can convert the merged pack's custom items into a Bedrock resource pack and a Geyser custom
   item mappings file, so Bedrock players see the same custom items as Java players. This
-  conversion is experimental and off by default.
+  conversion is off by default. It converts item definitions, item models and 3D models that
+  Bedrock can show the same way; anything else is skipped (see
+  [What is converted](#what-is-converted)).
 
 ## Turning conversion on
 
@@ -37,9 +39,8 @@ Geyser's folder is found on its own: the data folder of an installed `Geyser-*` 
 `plugins/Geyser-Spigot`, otherwise `plugins/Geyser-Paper`. Set `bedrock.geyser-folder` to override
 it.
 
-:::caution
-Check the result with a real Bedrock client before relying on it. Run with `bedrock.debug: true`
-once to see which items and models were skipped and why.
+:::tip
+Run with `bedrock.debug: true` once to see which items and models were skipped and why.
 :::
 
 ## What is converted

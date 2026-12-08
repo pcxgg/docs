@@ -30,8 +30,7 @@ server jar.
    - `config.last-good.yml`, a copy of the last `config.yml` that loaded, used if `config.yml` is
      ever broken;
    - `data.db`, the SQLite database with the homes.
-4. Adjust `config.yml` if you like. The defaults work as they are.
-5. Run `/xh reload`.
+4. The defaults work as they are. If you change `config.yml`, run `/xh reload` to apply it.
 
 The console shows one line when xHomes is ready:
 
