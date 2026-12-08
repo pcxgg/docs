@@ -21,6 +21,7 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+      { rel: 'alternate icon', href: '/favicon.ico', sizes: '48x48' },
       { rel: 'icon', href: '/pcx-icon.png', type: 'image/png', sizes: '512x512' },
       { rel: 'apple-touch-icon', href: '/pcx-icon.png' },
       { rel: 'sitemap', href: '/sitemap.xml', type: 'application/xml' },
