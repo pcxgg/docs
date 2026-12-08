@@ -10,7 +10,8 @@ templates and balances, and listen to Bukkit events for every switch, load and s
 ## Adding the dependency
 
 The API is in the plugin jar; it is not published to a Maven repository. Put
-`xInventories-<version>.jar` from [GitHub Releases](https://github.com/pcxgg/xinventories/releases)
+`xInventories-<version>.jar` from <https://get.pcx.gg/xinventories> or
+[GitHub Releases](https://github.com/pcxgg/xinventories/releases)
 in your project (for example `libs/`) and compile against it:
 
 ```kotlin title="build.gradle.kts"

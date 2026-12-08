@@ -10,7 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from '~/evergreen/components/ui/card';
-import { bannerUrl, PLUGINS, SITE } from '~/site/plugins';
+import { bannerUrl, downloadUrl, PLUGINS, SITE } from '~/site/plugins';
 
 export const Route = createFileRoute('/')({
   head: () => ({
@@ -66,7 +66,7 @@ function Home() {
                       <p className="m-0 text-sm text-fg-muted">{p.platforms}</p>
                     ) : null}
                   </CardContent>
-                  <CardFooter>
+                  <CardFooter className="gap-x-4">
                     <Link
                       to="/$plugin"
                       params={{ plugin: p.id }}
@@ -75,6 +75,15 @@ function Home() {
                     >
                       {p.released ? 'Read the docs' : 'What it will be'}
                     </Link>
+                    {p.released ? (
+                      <a
+                        href={downloadUrl(p)}
+                        className="font-medium text-action-text no-underline state-hover:underline"
+                        aria-label={`Download ${p.name}`}
+                      >
+                        Download
+                      </a>
+                    ) : null}
                   </CardFooter>
                 </div>
               </Card>

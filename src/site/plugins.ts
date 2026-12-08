@@ -72,6 +72,8 @@ export const SITE = {
   docsRepo: 'https://github.com/pcxgg/docs',
   github: 'https://github.com/pcxgg',
   status: 'https://status.pcx.gg',
+  /** Short download links: get.pcx.gg/<id> sends the latest release jar. */
+  get: 'https://get.pcx.gg',
   donate: 'https://www.paypal.com/donate/?hosted_button_id=LU5GCGRG985YY',
   branding: 'https://raw.githubusercontent.com/pcxgg/branding/main',
 } as const;
@@ -86,6 +88,11 @@ export function bannerUrl(id: string): string {
 
 export function repoUrl(plugin: PluginInfo): string {
   return `${SITE.github}/${plugin.repo}`;
+}
+
+/** The latest release download, for released plugins. */
+export function downloadUrl(plugin: PluginInfo): string {
+  return `${SITE.get}/${plugin.id}`;
 }
 
 export function issuesUrl(plugin: PluginInfo): string {
