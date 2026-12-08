@@ -160,12 +160,6 @@ Online players with `xinventories.expiration.exempt` (or the permission set in
 `expiration.exclude-permission`) and players added with `exclude` are never expired. With
 `backup-before-delete` a backup is made before anything is deleted.
 
-:::note
-The bundled messages.yml has no entries for `/xinv expiration` and `/xinv tempgroup`, so their
-replies show `Missing message: <key>`. The commands work; add the keys to messages.yml to give them
-text. See [Messages and languages](../messages.md#messages-not-in-the-bundled-file).
-:::
-
 ## Temporary groups
 
 `/xinv tempgroup` puts a player in a group for a while. See

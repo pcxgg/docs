@@ -93,7 +93,8 @@ or asks the service when there is none yet.
 
 Downloads a translation of the messages from the service and saves it as
 `plugins/xInventories/messages_<code>.yml`. Codes are two or three letters, optionally followed by
-`_` and a region: `de`, `nl`, `pt_br`.
+`_` and a region: `de`, `nl`, `pt_br`. Case and hyphens do not matter: `pt-BR` is saved as
+`messages_pt_br.yml`, and the reply says `language: "pt_br"`.
 
 - Permission: `xinventories.language` (operators by default).
 - Works from the console.
@@ -109,6 +110,9 @@ How the file is handled:
   download can tell whether you edited it. An unedited file is replaced. An edited one, or one
   without that line (such as the `messages_de.yml` that ships with xInventories), is first copied to
   `messages_<code>.yml.backup-<date>-<time>`, and the reply names the backup.
+- Another file for the same language under a different spelling (`messages_pt-br.yml`) is removed
+  so only `messages_pt_br.yml` remains; when edited it is first copied to
+  `messages_pt-br.yml.backup-<date>-<time>`, and the reply names each backup.
 - Downloading the same text again answers `messages_<code>.yml is already up to date.`
 - English is built in: `/xinv language download en` answers `English is built in; there is nothing
   to download.`
@@ -171,8 +175,9 @@ seconds to wait; xInventories never retries on its own.
 ## Switching it off
 
 Each part has its own switch under `service:` in config.yml. `service.enabled: false` turns every
-part off, whatever its own switch says, and xInventories then never contacts the service. Changes
-apply with `/xinv reload`.
+part off, whatever its own switch says, and xInventories then never contacts the service.
+`/xinv reload` applies changes at once: switching `updates`, `announcements` or `compatibility` on
+asks the service right away, and with all three off the six-hourly check stops.
 
 ```yaml title="config.yml"
 service:

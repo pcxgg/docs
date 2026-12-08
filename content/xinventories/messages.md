@@ -60,15 +60,20 @@ messages stay in English. Admin notices go to each admin in their own language.
 ### Downloading a translation
 
 `/xinv language download <code>` fetches a translation from the PCX service, checks its checksum
-and saves it as `messages_<code>.yml` in the plugin folder; a copy you edited is backed up first.
-Then set `language` to that code (or turn on `per-player-language`) and run `/xinv reload`. Keys
-the downloaded file lacks fall back to messages.yml. Needs `xinventories.language` and
+and saves it as `messages_<code>.yml` in the plugin folder, the code in lower case with an
+underscore (`pt-BR` gives `messages_pt_br.yml`); a copy you edited is backed up first. Then set
+`language` to that code (or turn on `per-player-language`) and run `/xinv reload`. Keys the
+downloaded file lacks fall back to messages.yml. Needs `xinventories.language` and
 `service.languages`. See [Updates and reports](./features/updates-and-reports.md#xinv-language-download).
 
 ### Adding a language
 
 1. Copy `messages.yml` to `messages_<code>.yml`, for example `messages_pt_br.yml` or
    `messages_nl.yml`. Codes are two or three letters, optionally followed by `_` and a region.
+   Write the code in lower case with an underscore (`messages_pt_br.yml`). A hyphen or capitals
+   are read as the same language (`messages_pt-BR.yml` is `pt_br`), but keep one file per
+   language: when two files name the same language, `messages_<code>.yml` in that standard form is
+   read and the console names the file it ignores.
 2. Translate the values. Keep the keys and the `{placeholders}` as they are. Keys you do not
    translate fall back to English.
 3. Set `language: pt_br` in config.yml, or turn on `per-player-language`, and run `/xinv reload`.
@@ -413,6 +418,82 @@ by this version" is in the file but not sent by any command or event.
 | `economy-transfer-failed` | not shown by this version |
 | `economy-insufficient-funds` | not shown by this version |
 
+### Data expiration
+
+Replies of `/xinv expiration`. See
+[Staff tools](./features/staff-tools.md#data-expiration).
+
+| Key | Placeholders |
+|-----|--------------|
+| `expiration-status-header` | none |
+| `expiration-status-enabled` | `{enabled}` |
+| `expiration-status-days` | `{days}` |
+| `expiration-status-permission` | `{permission}` |
+| `expiration-status-backup` | `{backup}` |
+| `expiration-status-schedule` | `{schedule}` |
+| `expiration-status-excluded` | `{count}` |
+| `expiration-status-next-run` | `{time}` |
+| `expiration-preview-scanning` | none |
+| `expiration-preview-none` | none |
+| `expiration-preview-header` | `{count}`, `{days}` |
+| `expiration-preview-entry` | `{days}`, `{groups}`, `{name}`, `{uuid}` |
+| `expiration-preview-more` | `{count}` |
+| `expiration-preview-summary` | `{entries}`, `{players}` |
+| `expiration-run-confirm` | `{entries}`, `{players}` |
+| `expiration-run-start` | none |
+| `expiration-run-dryrun-start` | none |
+| `expiration-run-complete` | `{duration}`, `{entries}`, `{players}` |
+| `expiration-run-dryrun-complete` | `{duration}`, `{entries}`, `{players}` |
+| `expiration-run-backup` | `{name}` |
+| `expiration-run-errors` | `{count}` |
+| `expiration-run-error-entry` | `{error}` |
+| `expiration-excluded` | `{player}` |
+| `expiration-already-excluded` | `{player}` |
+| `expiration-unexcluded` | `{player}` |
+| `expiration-not-excluded` | `{player}` |
+| `expiration-excluded-none` | none |
+| `expiration-excluded-header` | `{count}` |
+| `expiration-excluded-entry` | `{name}`, `{uuid}` |
+
+### Temporary groups
+
+Replies of `/xinv tempgroup`, and what the player in a temporary group is told. See
+[Staff tools](./features/staff-tools.md#temporary-groups).
+
+| Key | Placeholders |
+|-----|--------------|
+| `tempgroup-assigned` | `{duration}`, `{group}` |
+| `tempgroup-extended` | `{duration}`, `{group}` |
+| `tempgroup-removed` | `{group}` |
+| `tempgroup-active` | `{group}`, `{remaining}` |
+| `tempgroup-invalid-duration` | `{input}` |
+| `tempgroup-assign-success` | `{duration}`, `{group}`, `{player}` |
+| `tempgroup-assign-failed` | `{error}` |
+| `tempgroup-not-assigned` | `{player}` |
+| `tempgroup-remove-success` | `{group}`, `{player}` |
+| `tempgroup-remove-failed` | `{player}` |
+| `tempgroup-list-empty` | none |
+| `tempgroup-list-header` | `{count}` |
+| `tempgroup-list-entry` | `{group}`, `{player}`, `{remaining}` |
+| `tempgroup-extend-success` | `{extension}`, `{player}`, `{remaining}` |
+| `tempgroup-extend-failed` | `{error}` |
+| `tempgroup-info-header` | `{player}` |
+| `tempgroup-info-group` | `{group}` |
+| `tempgroup-info-original` | `{group}` |
+| `tempgroup-info-remaining` | `{time}` |
+| `tempgroup-info-assigned-by` | `{by}` |
+| `tempgroup-info-assigned-at` | `{time}` |
+| `tempgroup-info-expires-at` | `{time}` |
+| `tempgroup-info-reason` | `{reason}` |
+
+### Item filter
+
+Told to a player when a group's item filter takes items out of their inventory.
+
+| Key | Placeholders |
+|-----|--------------|
+| `nbt-filter-removed` | `{count}`, `{group}` |
+
 ### PCX service
 
 Sent on join to players with `xinventories.notify`, and the replies of `/xinv changelog`,
@@ -457,72 +538,3 @@ Sent on join to players with `xinventories.notify`, and the replies of `/xinv ch
 | Key | Placeholders |
 |-----|--------------|
 | `feature-not-implemented` | not shown by this version |
-
-## Messages not in the bundled file
-
-These keys are used by `/xinv expiration`, `/xinv tempgroup` and the NBT filter API but have no
-text in messages.yml or the built-in defaults, so they show `Missing message: <key>`. Add them under
-`messages:` in messages.yml to give them text:
-
-```yaml title="messages.yml"
-messages:
-  tempgroup-assign-success: "<green>{player} is in <aqua>{group}</aqua> for {duration}."
-  tempgroup-list-header: "<gold><bold>Temporary groups</bold></gold> <gray>({count})"
-  tempgroup-list-entry: "<gray>• <aqua>{player}</aqua> → <green>{group}</green> <gray>({remaining})"
-```
-
-| Key | Placeholders |
-|-----|--------------|
-| `expiration-already-excluded` | `{player}` |
-| `expiration-excluded-entry` | `{name}`, `{uuid}` |
-| `expiration-excluded-header` | `{count}` |
-| `expiration-excluded-none` | none |
-| `expiration-excluded` | `{player}` |
-| `expiration-not-excluded` | `{player}` |
-| `expiration-preview-entry` | `{days}`, `{groups}`, `{name}`, `{uuid}` |
-| `expiration-preview-header` | `{count}`, `{days}` |
-| `expiration-preview-more` | `{count}` |
-| `expiration-preview-none` | none |
-| `expiration-preview-scanning` | none |
-| `expiration-preview-summary` | `{entries}`, `{players}` |
-| `expiration-run-backup` | `{name}` |
-| `expiration-run-complete` | `{duration}`, `{entries}`, `{players}` |
-| `expiration-run-confirm` | `{entries}`, `{players}` |
-| `expiration-run-dryrun-complete` | `{duration}`, `{entries}`, `{players}` |
-| `expiration-run-dryrun-start` | none |
-| `expiration-run-error-entry` | `{error}` |
-| `expiration-run-errors` | `{count}` |
-| `expiration-run-start` | none |
-| `expiration-status-backup` | `{backup}` |
-| `expiration-status-days` | `{days}` |
-| `expiration-status-enabled` | `{enabled}` |
-| `expiration-status-excluded` | `{count}` |
-| `expiration-status-header` | none |
-| `expiration-status-next-run` | `{time}` |
-| `expiration-status-permission` | `{permission}` |
-| `expiration-status-schedule` | `{schedule}` |
-| `expiration-unexcluded` | `{player}` |
-| `nbt-filter-removed` | `{count}`, `{group}` |
-| `tempgroup-active` | `{group}`, `{remaining}` |
-| `tempgroup-assign-failed` | `{error}` |
-| `tempgroup-assign-success` | `{duration}`, `{group}`, `{player}` |
-| `tempgroup-assigned` | `{duration}`, `{group}` |
-| `tempgroup-extend-failed` | `{error}` |
-| `tempgroup-extend-success` | `{extension}`, `{player}`, `{remaining}` |
-| `tempgroup-extended` | `{duration}`, `{group}` |
-| `tempgroup-info-assigned-at` | `{time}` |
-| `tempgroup-info-assigned-by` | `{by}` |
-| `tempgroup-info-expires-at` | `{time}` |
-| `tempgroup-info-group` | `{group}` |
-| `tempgroup-info-header` | `{player}` |
-| `tempgroup-info-original` | `{group}` |
-| `tempgroup-info-reason` | `{reason}` |
-| `tempgroup-info-remaining` | `{time}` |
-| `tempgroup-invalid-duration` | `{input}` |
-| `tempgroup-list-empty` | none |
-| `tempgroup-list-entry` | `{group}`, `{player}`, `{remaining}` |
-| `tempgroup-list-header` | `{count}` |
-| `tempgroup-not-assigned` | `{player}` |
-| `tempgroup-remove-failed` | `{player}` |
-| `tempgroup-remove-success` | `{group}`, `{player}` |
-| `tempgroup-removed` | `{group}` |

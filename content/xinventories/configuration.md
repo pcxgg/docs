@@ -332,7 +332,8 @@ When a player's group is worked out again while they stay in one world.
 What xInventories asks the PCX service (`api.pcx.sh`) for: update notices, announcements and
 compatibility warnings at startup and every six hours, and the three admin commands that use it.
 Each part needs `service.enabled` as well as its own switch. Nothing about the server is sent with
-the checks, and when the service cannot be reached nothing changes. See
+the checks, and when the service cannot be reached nothing changes. `/xinv reload` applies the
+switches at once, and a check switched on asks right away. See
 [Updates and reports](./features/updates-and-reports.md).
 
 | Key | Type | Default | What it does |

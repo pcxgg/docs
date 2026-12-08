@@ -175,13 +175,6 @@ highest priority wins.
 
 **Fix.** Test on a player who is not an op, or set `locking.allow-admin-bypass: false`.
 
-### Replies show "Missing message: expiration-..." or "Missing message: tempgroup-..."
-
-**Cause.** These messages are not in the bundled messages.yml.
-
-**Fix.** Add the keys to messages.yml; the list is on
-[Messages and languages](./messages.md#messages-not-in-the-bundled-file).
-
 ## Economy
 
 ### Every player's balance is 0

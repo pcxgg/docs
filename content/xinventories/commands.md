@@ -228,7 +228,7 @@ config.yml; with the switch off the subcommand is treated as unknown.
 | Command | What it does | Permission |
 |---------|--------------|------------|
 | `/xinv changelog` | Lists the five most recent xInventories releases with their notes. Needs `service.changelog`. | `xinventories.changelog` |
-| `/xinv language download <code>` | Downloads a translation of the messages, checks its checksum and saves it as `messages_<code>.yml`. An edited copy is backed up first. Needs `service.languages`. | `xinventories.language` |
+| `/xinv language download <code>` | Downloads a translation of the messages, checks its checksum and saves it as `messages_<code>.yml`, the code in lower case with an underscore (`pt-BR` gives `messages_pt_br.yml`). An edited copy is backed up first. Needs `service.languages`. | `xinventories.language` |
 | `/xinv report [notes]` | Prepares an error report (the last error, config.yml with secrets stripped, your notes), shows what it holds and writes it to `report-preview.txt`. Sends nothing. Needs `service.reports`. | `xinventories.report` |
 | `/xinv report confirm` | Sends the report you prepared, within five minutes, and answers with its `paste.pcx.sh` link. | `xinventories.report` |
 
