@@ -121,6 +121,8 @@ meet the conditions still get it.
 `/xinv conditions <group>` shows a group's conditions, and `/xinv whoami` shows which of yours
 pass and fail.
 
+![The menu titled Conditions: winter_event with the schedule button hovered; its tooltip reads Schedule Conditions, Time ranges when this group is active, 2026-12-20 18:00 to 2027-01-06 23:59, Left-click: Add schedule, Right-click: Clear all schedules.](/screenshots/xinventories/xinventories-group-conditions.png "A group's conditions menu, here with its schedule: every time range the group is active, to add to or clear.")
+
 ## Temporary groups
 
 Staff can put an online player in a group for a time, for an event or a minigame:
@@ -152,3 +154,6 @@ Stored inventories are filed under the group's name and the gamemode. When you:
   `/xinv bulk export` to keep a copy.
 
 Group changes made by command or in the menus are written to groups.yml immediately.
+
+![The Inventory Groups menu with three groups; the tooltip of survival reads Worlds: 3, Patterns: 2, Priority: 10, Default group, Click to edit this group.](/screenshots/xinventories/xinventories-group-list.png "Manage Groups shows each group with its worlds, patterns and priority; click one to edit it.")
+![The menu titled Edit Group: survival, with buttons such as a grass block, a paper, a repeater, an anvil and a name tag, an arrow at the bottom left and a barrier at the bottom right.](/screenshots/xinventories/xinventories-group-editor.png "The group editor manages a group's worlds, patterns, settings, priority, conditions and restrictions.")

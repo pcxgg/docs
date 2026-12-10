@@ -44,6 +44,9 @@ than `retention-days` (7), checked once a day.
 The version browser (`/xinv gui versions <player> [group]`, permission `xinventories.admin.versions`)
 shows the same versions with their items, and can restore and snapshot from the menu.
 
+![The menu titled Versions: Alex with version #1 hovered; its tooltip reads Time: 2026-12-09 22:32:13, Trigger: Manual Snapshot, Group: survival, GameMode: SURVIVAL, Contents: 11 items, 4 armor, Reason: Before the arena event, Left-click: Preview, Right-click: Restore, Shift-right: Delete.](/screenshots/xinventories/xinventories-version-browser.png "Each version shows its time, trigger, group and contents; preview, restore or delete it.")
+![A preview of an older version of an inventory, titled Preview: 2026-12-09 22:28:30, with items and armor, and red panes on the slots that differ.](/screenshots/xinventories/xinventories-version-preview.png "A version preview marks the slots that differ from the player's current inventory.")
+
 ## Death recovery
 
 With `death-recovery.enabled` (on by default) xInventories records a player's inventory, armor,
@@ -59,6 +62,9 @@ off hand and experience each time they die, with the location (`store-location`)
 
 Restoring needs `xinventories.command.deaths.restore` as well as `xinventories.command.deaths`.
 `/xinv gui deaths <player>` (permission `xinventories.admin.deaths`) shows the records in a menu.
+
+![The menu titled Deaths: Alex with death #1 hovered; its tooltip reads Time: 2026-12-09 22:28:32, Cause: Lava, Location: world (300, -60, 300), Group: survival, Contents: 11 items, 4 armor, Left-click: Preview inventory, Right-click: Restore to player, Shift-right: Delete record.](/screenshots/xinventories/xinventories-death-recovery.png "Each death record shows the time, cause, location and contents, ready to preview or restore.")
+![The Death Preview menu for Alex's lava death, with the diamond tools, blocks, food and armor Alex carried.](/screenshots/xinventories/xinventories-death-preview.png "Everything Alex carried at that death, to check before giving it back.")
 
 :::caution
 A staff restore gives the player the whole inventory they died with. Items they dropped may still
@@ -78,6 +84,8 @@ opens a read-only copy of what the player has stored in another group, for their
 gamemode. Every click, drag, shift-click, number-key swap, drop, double-click and middle-click in it
 is cancelled, and it is refused in creative mode, so nothing can be taken out or copied.
 `/xinv mine` alone lists the player's other groups.
+
+![A read-only menu titled Your creative inventory, with stacks of building blocks in the top rows and a barrier at the bottom.](/screenshots/xinventories/xinventories-self-view.png "Players can look at what they keep in another group, without taking anything out.")
 
 ### Restore your last death
 

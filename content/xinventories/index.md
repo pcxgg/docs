@@ -13,6 +13,8 @@ It is built for servers with more than one kind of world: survival next to creat
 lobby, a skyblock network. You decide which worlds share an inventory and which stand alone, and
 xInventories handles every switch without losing or duplicating anything.
 
+![The xInventories admin menu, titled xInventories Admin: a grid of buttons such as a chest, a grass block, a player head, a bookshelf, a compass, a gold ingot and a book, with a barrier at the bottom.](/screenshots/xinventories/xinventories-admin-menu.png "The admin menu (/xinv gui) opens every group, world, player and staff tool from one place.")
+
 ## Who it is for
 
 - **Server owners** with several kinds of world who want each kind to keep its own items.

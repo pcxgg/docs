@@ -56,6 +56,9 @@ groups.
 - Importers bring balances over where the source has them (`importBalances` in
   import-mapping.yml).
 
+![The Economy Overview menu with one icon per group; the survival group is hovered and its tooltip reads Total: $6,050.50, Click to view leaderboard.](/screenshots/xinventories/xinventories-economy.png "The economy overview, in the admin menu, shows the total balance in each group.")
+![The menu titled Economy: survival with the first place hovered; its tooltip reads #1 Steve, $3,400.00.](/screenshots/xinventories/xinventories-economy-group.png "A group's leaderboard ranks players by their balance in that group.")
+
 To keep one balance everywhere with your existing economy plugin, set either:
 
 ```yaml title="config.yml"
