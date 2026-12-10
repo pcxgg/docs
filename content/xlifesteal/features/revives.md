@@ -10,8 +10,16 @@ spectator gets `elimination.return-game-mode` back.
 
 ## The revive item
 
-A beacon by default, named **Revive Beacon**. Right-click it and a chest menu opens with every
-eliminated player, a page at a time, each as their head with how long ago they were eliminated.
+A beacon by default, named **Revive Beacon**.
+
+![The player's inventory with a beacon in the first hotbar slot, its tooltip reading Revive Beacon, Right-click to bring an eliminated player back.](/screenshots/xlifesteal/xlifesteal-revive-item.png "The revive item: a beacon named Revive Beacon.")
+
+Right-click it and a chest menu opens with every eliminated player, a page at a time, each as their
+head with how long ago they were eliminated.
+
+![The revive menu, titled Revive a player (1/1), with six eliminated players as heads in the top row.](/screenshots/xlifesteal/xlifesteal-revive-menu.png "Right-click the Revive Beacon to open the menu of eliminated players.")
+![The revive menu with the tooltip of Alex: Eliminated 2h 1m 42s ago, Click to revive.](/screenshots/xlifesteal/xlifesteal-revive-menu-entry.png "Click a player to bring them back; one revive item is used.")
+
 Click a player to revive them: one revive item is taken at once and held until the database
 answers. It is spent once the database has revived them, and handed back when it did not (the
 player was revived in the meantime, on this server or another, or the database cannot be

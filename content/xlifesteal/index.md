@@ -12,6 +12,8 @@ It works on a single server out of the box, with no database to set up. Every nu
 set, and on a network one shared database and a proxy plugin carry hearts and eliminations across
 every server.
 
+![The xLifesteal revive menu, titled Revive a player (1/1), with six eliminated players as heads. The tooltip of Alex reads: Eliminated 2h 1m 42s ago, Click to revive.](/screenshots/xlifesteal/xlifesteal-revive-menu-entry.png "Right-click a revive item to open the menu of eliminated players, and click one to bring them back.")
+
 ## Who it is for
 
 - **Lifesteal SMP servers** that want the classic rules working on the first start, and every

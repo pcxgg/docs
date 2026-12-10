@@ -10,6 +10,8 @@ Above the hotbar, every player sees their hearts and the maximum: `9 ❤ / 20`. 
 `actionbar-hearts` in `messages.yml` (placeholders `<hearts>` and `<maximum>`). Switch it off for
 everyone with `displays.action-bar.enabled: false`.
 
+![The bottom of the game screen: the text 12 ❤ / 20 above twelve health hearts, the hunger bar and the hotbar.](/screenshots/xlifesteal/xlifesteal-action-bar.png "The hearts counter above the hotbar shows your hearts and the maximum.")
+
 ## Boss bars
 
 | Bar | Shown | Text | Settings |
@@ -21,6 +23,8 @@ Each bar has `enabled`, `color` (`PINK`, `BLUE`, `RED`, `GREEN`, `YELLOW`, `PURP
 `style` (`SOLID`, `SEGMENTED_6`, `SEGMENTED_10`, `SEGMENTED_12`, `SEGMENTED_20`). The combat bar is
 red and segmented by default, the grace bar green and solid. `displays.boss-bar.enabled: false`
 switches both off.
+
+![A green boss bar, mostly full, titled New player protection: 24m 6s.](/screenshots/xlifesteal/xlifesteal-grace-boss-bar.png "With the grace period on, new players see a green boss bar counting down their protection.")
 
 ```yaml title="config.yml"
 displays:

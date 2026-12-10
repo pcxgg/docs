@@ -7,6 +7,8 @@ order: 20
 A heart item is a heart in item form: something to keep for later, trade, give to a friend or put
 in a shop. A nether star by default, named **Heart**.
 
+![The player's inventory with a stack of three nether stars in the hotbar, its tooltip reading Heart, Right-click to gain a heart.](/screenshots/xlifesteal/xlifesteal-heart-item.png "A heart item: a nether star named Heart; right-click it to gain a heart.")
+
 ## Getting heart items
 
 - **`/withdraw [amount]`** (or `/ls withdraw`) turns that many of your hearts into heart items,

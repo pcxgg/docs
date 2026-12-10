@@ -51,6 +51,14 @@ how long ago they were eliminated, a page at a time. With `xlifesteal.revive`, a
 player; without it the menu is only a list. The title is `admin-menu-title` in `messages.yml`; the
 buttons are `menu-previous`, `menu-next` and `menu-close`.
 
+![The staff menu, titled Eliminated players (1/1), with six eliminated players as heads in the top row and a barrier in the middle of the bottom row.](/screenshots/xlifesteal/xlifesteal-staff-menu.png "The staff menu lists every eliminated player as their head.")
+![The staff menu with the tooltip of Alex: Eliminated 2h 1m 38s ago, Click to revive.](/screenshots/xlifesteal/xlifesteal-staff-menu-entry.png "Each head shows how long ago the player was eliminated; staff with xlifesteal.revive click it to revive them.")
+
+![Page 1 of 2 of the staff menu, all 45 slots filled with heads, with the Next page arrow at the bottom right hovered.](/screenshots/xlifesteal/xlifesteal-staff-menu-page-1.png "With more than 45 eliminated players the menu has pages; the arrow opens the next one.")
+![Page 2 of 2 of the staff menu with seven heads, and the Previous page arrow at the bottom left hovered.](/screenshots/xlifesteal/xlifesteal-staff-menu-page-2.png "The last page, with the arrow back to the previous one.")
+
+![The staff menu with no heads, only a green pane in the middle whose tooltip reads Nobody is eliminated.](/screenshots/xlifesteal/xlifesteal-staff-menu-empty.png "When nobody is eliminated, the menu says so.")
+
 ## Giving items
 
 `/ls giveitem <heart|revive> <player> [amount]` (`xlifesteal.giveitem`) gives a player online on
