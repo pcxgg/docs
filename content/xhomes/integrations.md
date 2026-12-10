@@ -98,7 +98,7 @@ reached, nothing changes. Each part can be switched off under `service` in `conf
 
 ## bStats
 
-xHomes sends anonymous usage statistics to [bStats](https://bstats.org/plugin/bukkit/xHomes/35937):
+xHomes sends anonymous usage statistics to [bStats](https://bstats.org/plugin/bukkit/xHomes/35962):
 how many servers run xHomes, on which versions, and so on. No personal or
 server-identifying data is collected. Opt out with `metrics.enabled: false` in xHomes's
 `config.yml`, or for every plugin at once with `enabled: false` in `plugins/bStats/config.yml`.

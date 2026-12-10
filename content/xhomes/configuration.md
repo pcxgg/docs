@@ -150,7 +150,7 @@ all three off the six-hourly check stops. Everything is explained in
 |-----|------|---------|
 | `metrics.enabled` | switch | `true` |
 
-Anonymous usage statistics on [bStats](https://bstats.org/plugin/bukkit/xHomes/35937): how many
+Anonymous usage statistics on [bStats](https://bstats.org/plugin/bukkit/xHomes/35962): how many
 servers run xHomes, on which versions. Switch it off here, or for every plugin at once in
 `plugins/bStats/config.yml`. Read when the server starts.
 
