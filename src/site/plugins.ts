@@ -16,6 +16,8 @@ export interface PluginInfo {
   repo: string;
   /** False while the plugin is not released (no downloads, no issue tracker link). */
   released: boolean;
+  /** A paid plugin: its repository is private, so no issue tracker or GitHub download links. */
+  premium?: boolean;
 }
 
 export const PLUGINS: PluginInfo[] = [
@@ -58,11 +60,12 @@ export const PLUGINS: PluginInfo[] = [
   {
     id: 'xlifesteal',
     name: 'xLifesteal',
-    tagline: 'Every kill costs a heart.',
-    platforms: '',
+    tagline: 'A Lifesteal SMP: every kill costs a heart.',
+    platforms: 'Spigot, Paper and Folia 1.21.1+, with Velocity and BungeeCord plugins',
     accent: '#DC2626',
     repo: 'xlifesteal',
-    released: false,
+    released: true,
+    premium: true,
   },
 ];
 

@@ -75,7 +75,7 @@ function Home() {
                     >
                       {p.released ? 'Read the docs' : 'What it will be'}
                     </Link>
-                    {p.released ? (
+                    {p.released && !p.premium ? (
                       <a
                         href={downloadUrl(p)}
                         className="font-medium text-action-text no-underline state-hover:underline"

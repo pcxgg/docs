@@ -42,7 +42,7 @@ function Place({ plugin }: { plugin?: PluginInfo }) {
 
 export function Footer({ plugin }: { plugin?: PluginInfo }) {
   const links = [
-    ...(plugin?.released
+    ...(plugin?.released && !plugin.premium
       ? [{ label: `${plugin.name} issues`, href: `${SITE.github}/${plugin.repo}/issues` }]
       : []),
     { label: 'Status', href: SITE.status },
