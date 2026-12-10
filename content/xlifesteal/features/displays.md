@@ -6,11 +6,11 @@ order: 60
 
 ## The hearts counter
 
-Above the hotbar, every player sees their hearts and the maximum: `9 ❤ / 20`. The text is
-`actionbar-hearts` in `messages.yml` (placeholders `<hearts>` and `<maximum>`). Switch it off for
+Above the hotbar, every player sees their hearts and the maximum: `9 / 20 ❤` (`9 ❤ / 20` in
+1.0.0). The text is `actionbar-hearts` in `messages.yml` (placeholders `<hearts>` and `<maximum>`). Switch it off for
 everyone with `displays.action-bar.enabled: false`.
 
-![The bottom of the game screen: the text 12 ❤ / 20 above twelve health hearts, the hunger bar and the hotbar.](/screenshots/xlifesteal/xlifesteal-action-bar.png "The hearts counter above the hotbar shows your hearts and the maximum.")
+![The bottom of the game screen: the text 12 / 20 ❤ above twelve health hearts, the hunger bar and the hotbar.](/screenshots/xlifesteal/xlifesteal-action-bar.png "The hearts counter above the hotbar shows your hearts and the maximum.")
 
 ## Boss bars
 
@@ -24,7 +24,8 @@ Each bar has `enabled`, `color` (`PINK`, `BLUE`, `RED`, `GREEN`, `YELLOW`, `PURP
 red and segmented by default, the grace bar green and solid. `displays.boss-bar.enabled: false`
 switches both off.
 
-![A green boss bar, mostly full, titled New player protection: 24m 6s.](/screenshots/xlifesteal/xlifesteal-grace-boss-bar.png "With the grace period on, new players see a green boss bar counting down their protection.")
+![A red boss bar in ten segments, almost full, titled In combat with Rival: 14s.](/screenshots/xlifesteal/xlifesteal-combat-boss-bar.png "In a fight, both players see a red boss bar counting down the combat tag.")
+![A green boss bar, three quarters full, titled New player protection: 22m 27s.](/screenshots/xlifesteal/xlifesteal-grace-boss-bar.png "With the grace period on, new players see a green boss bar counting down their protection.")
 
 ```yaml title="config.yml"
 displays:

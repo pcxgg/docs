@@ -129,10 +129,10 @@ The `-timed` forms are used when `elimination.duration` is not permanent.
 | `top-empty` | none |
 | `history-header`, `history-empty` | `<player>` |
 | `history-entry` | `<time>`: how long ago, `<change>`: `+1` or `-1`, `<hearts>`: afterwards, `<reason>`: a `cause-*` line, `<world>` (`-` for none) |
-| `revive-menu-title`, `admin-menu-title` | `<page>`, `<pages>`, `<count>`: eliminated players |
-| `revive-menu-empty`, `admin-menu-empty` | none |
+| `revive-menu-title`, `admin-menu-title` (several pages), `revive-menu-title-one-page`, `admin-menu-title-one-page` (one page, 1.0.1 or later) | `<page>`, `<pages>`, `<count>`: eliminated players |
+| `revive-menu-empty`, `admin-menu-empty` and their `-lore` (1.0.1 or later) | none |
 | `revive-menu-entry` | `<player>` |
-| `revive-menu-entry-lore` | `<player>`, `<time>`: how long ago they were eliminated |
+| `revive-menu-entry-lore`, `admin-menu-entry-lore-view-only` (staff without `xlifesteal.revive`, 1.0.1 or later) | `<player>`, `<time>`: how long ago they were eliminated |
 | `menu-previous`, `menu-next`, `menu-close` | none |
 
 ### Displays

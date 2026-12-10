@@ -48,16 +48,20 @@ can cancel the change, and the command then says it could not be made.
 
 `/ls gui` (`xlifesteal.gui`) opens a chest menu with every eliminated player as their head, with
 how long ago they were eliminated, a page at a time. With `xlifesteal.revive`, a click revives the
-player; without it the menu is only a list. The title is `admin-menu-title` in `messages.yml`; the
-buttons are `menu-previous`, `menu-next` and `menu-close`.
+player; without it the menu is only a list, and its entries say so. The title is
+`admin-menu-title` in `messages.yml` (`admin-menu-title-one-page` when everyone fits on one page);
+the buttons are `menu-previous`, `menu-next` and `menu-close`. The one-page title, the view-only
+entries and the explanation in the empty menu are xLifesteal 1.0.1 or later; 1.0.0 always shows
+the page numbers.
 
-![The staff menu, titled Eliminated players (1/1), with six eliminated players as heads in the top row and a barrier in the middle of the bottom row.](/screenshots/xlifesteal/xlifesteal-staff-menu.png "The staff menu lists every eliminated player as their head.")
-![The staff menu with the tooltip of Alex: Eliminated 2h 1m 38s ago, Click to revive.](/screenshots/xlifesteal/xlifesteal-staff-menu-entry.png "Each head shows how long ago the player was eliminated; staff with xlifesteal.revive click it to revive them.")
+![The staff menu, titled Eliminated players, with six eliminated players as heads in the top row and a barrier in the middle of the bottom row.](/screenshots/xlifesteal/xlifesteal-staff-menu.png "The staff menu lists every eliminated player as their head.")
+![The staff menu with the tooltip of Alex: Eliminated 2d 3h 22m ago, Click to revive.](/screenshots/xlifesteal/xlifesteal-staff-menu-entry.png "Each head shows how long ago the player was eliminated; staff with xlifesteal.revive click it to revive them.")
+![The staff menu as staff without xlifesteal.revive see it, with the tooltip of Alex: Eliminated 23s ago, You cannot revive players.](/screenshots/xlifesteal/xlifesteal-staff-menu-view-only.png "Staff without xlifesteal.revive can look but not revive; the entries say so.")
 
 ![Page 1 of 2 of the staff menu, all 45 slots filled with heads, with the Next page arrow at the bottom right hovered.](/screenshots/xlifesteal/xlifesteal-staff-menu-page-1.png "With more than 45 eliminated players the menu has pages; the arrow opens the next one.")
 ![Page 2 of 2 of the staff menu with seven heads, and the Previous page arrow at the bottom left hovered.](/screenshots/xlifesteal/xlifesteal-staff-menu-page-2.png "The last page, with the arrow back to the previous one.")
 
-![The staff menu with no heads, only a green pane in the middle whose tooltip reads Nobody is eliminated.](/screenshots/xlifesteal/xlifesteal-staff-menu-empty.png "When nobody is eliminated, the menu says so.")
+![The staff menu with no heads, only a totem of undying in the middle whose tooltip reads Nobody is eliminated, Players who lose their last heart are listed here.](/screenshots/xlifesteal/xlifesteal-staff-menu-empty.png "When nobody is eliminated, the menu says so.")
 
 ## Giving items
 
