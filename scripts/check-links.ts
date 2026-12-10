@@ -4,11 +4,15 @@
  * Reads the prerendered HTML in dist/client (run `pnpm build` first). For each <a href> that stays
  * on the site it checks that the page or file exists and, when the link has a #fragment, that the
  * target page has an element with that id.
+ *
+ * Images too: every <img src> on the site points at a file in the build, and every file under
+ * public/screenshots/ is shown on at least one page (a screenshot nobody shows is left over).
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const OUT = join(import.meta.dirname, '..', 'dist', 'client');
+const SCREENSHOTS = join(import.meta.dirname, '..', 'public', 'screenshots');
 if (!existsSync(OUT)) {
   console.error('check:links: no dist/client. Run pnpm build first.');
   process.exit(1);
@@ -55,6 +59,8 @@ function idsOf(file: string): Set<string> {
 const pages = walk(OUT).filter((f) => f.endsWith('.html'));
 const problems: string[] = [];
 let checked = 0;
+let images = 0;
+const shown = new Set<string>();
 for (const file of pages) {
   const html = readFileSync(file, 'utf8');
   const from = `/${relative(OUT, file)
@@ -74,11 +80,32 @@ for (const file of pages) {
       problems.push(`${from}: links to ${href}, but that page has no #${hash}`);
     }
   }
+  for (const m of html.matchAll(/<img\s[^>]*?src="([^"]*)"/g)) {
+    const src = decode(m[1] ?? '');
+    if (/^[a-z][a-z0-9+.-]*:/i.test(src) || src.startsWith('//')) continue;
+    images++;
+    const path = decodeURIComponent(src.split(/[?#]/)[0] ?? '');
+    if (!path.startsWith('/') || !fileFor(path)) {
+      problems.push(`${from}: shows ${src}, which does not exist`);
+      continue;
+    }
+    shown.add(path);
+  }
+}
+
+const screenshots = existsSync(SCREENSHOTS)
+  ? walk(SCREENSHOTS).map((f) => `/screenshots/${relative(SCREENSHOTS, f).split('\\').join('/')}`)
+  : [];
+for (const file of screenshots) {
+  if (!shown.has(file)) problems.push(`public${file} is not shown on any page`);
 }
 
 if (problems.length) {
-  console.error(`check:links: ${problems.length} broken link(s)`);
+  console.error(`check:links: ${problems.length} problem(s)`);
   for (const p of [...new Set(problems)]) console.error(`  ${p}`);
   process.exit(1);
 }
-console.log(`check:links: ${checked} internal links in ${pages.length} pages resolve`);
+console.log(
+  `check:links: ${checked} internal links and ${images} images in ${pages.length} pages resolve; ` +
+    `all ${screenshots.length} screenshots are shown`,
+);
