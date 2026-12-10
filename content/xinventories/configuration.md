@@ -263,7 +263,7 @@ import is started. See [Importing from other plugins](./features/importing.md).
 | `audit.enabled` | true/false | `true` | Log inventory changes to `data/audit.db` for `/xinv audit` and the audit menu. |
 | `audit.retention-days` | number | `30` | Entries older than this are deleted (checked daily). |
 | `audit.log-views` | true/false | `false` | Also log when staff view a player's inventory. Can produce many entries. |
-| `audit.log-saves` | true/false | `true` | Log automatic inventory saves. |
+| `audit.log-saves` | true/false | `false` | Log every inventory save and load (joins, quits, world and gamemode changes). Off by default: on a busy server they would be most of the log. Config version 3 (xInventories 1.3.1 or later) adds the key as `false` to a config.yml without it. |
 
 ## anti-dupe
 

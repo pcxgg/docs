@@ -121,7 +121,7 @@ meet the conditions still get it.
 `/xinv conditions <group>` shows a group's conditions, and `/xinv whoami` shows which of yours
 pass and fail.
 
-![The menu titled Conditions: winter_event with the schedule button hovered; its tooltip reads Schedule Conditions, Time ranges when this group is active, 2026-12-20 18:00 to 2027-01-06 23:59, Left-click: Add schedule, Right-click: Clear all schedules.](/screenshots/xinventories/xinventories-group-conditions.png "A group's conditions menu, here with its schedule: every time range the group is active, to add to or clear.")
+![The menu titled Conditions: winter_event with the schedule button hovered; its tooltip reads Schedule Conditions, Time ranges when this group is active, 2026-12-20 18:00:00 CET to 2027-01-06 23:59:00 CET, Left-click: Add schedule, Right-click: Clear all schedules.](/screenshots/xinventories/xinventories-group-conditions.png "A group's conditions menu, here with its schedule: every time range the group is active, to add to or clear.")
 
 ## Temporary groups
 

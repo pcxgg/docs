@@ -6,7 +6,10 @@ order: 80
 
 ## The admin menu
 
-`/xinv gui` (permission `xinventories.command.gui`) opens the admin menu:
+`/xinv gui` (permission `xinventories.command.gui`) opens the admin menu. The menus on this page
+are shown as in xInventories 1.3.1 or later, which shows dates with the time zone and plain names
+(Staff edit, Every group, Stone Bricks) where 1.3.0 shows internal ones (ADMIN_EDIT, ALL,
+STONE_BRICKS).
 
 | Button | Opens |
 |--------|-------|
@@ -36,7 +39,7 @@ language.
 ![The Player Lookup menu with a name tag, a clock and two player heads, and an arrow, a book and a barrier in the bottom row.](/screenshots/xinventories/xinventories-player-lookup.png "Player lookup finds a player by name and opens their stored data.")
 
 ![The Inventory Search menu with three buttons: a diamond, an enchanted book and a name tag, for searching by material, enchantment or name.](/screenshots/xinventories/xinventories-inventory-search.png "Search every stored inventory by material, enchantment or item name.")
-![The Search Results menu with the first torch result hovered; its tooltip reads Player: Steve, Group: survival, Location: Inventory slot 5, Quantity: 32, Click to view player inventory.](/screenshots/xinventories/xinventories-search-results.png "Each result shows the player, group, slot and amount; click to open that inventory.")
+![The Search Results menu with the first torch result hovered; its tooltip reads Torch, Search Result, Player: Steve, Group: survival, Location: Inventory slot 6, Quantity: 32, Click to view player inventory.](/screenshots/xinventories/xinventories-search-results.png "Each result shows the player, group, slot and amount; click to open that inventory.")
 
 ### Editing a stored inventory
 
@@ -76,7 +79,7 @@ Players with `xinventories.lock.bypass` (ops by default) ignore locks while
 `locking.allow-admin-bypass` is true. Other plugins can lock through the API and listen for
 `InventoryLockEvent` and `InventoryUnlockEvent`.
 
-![The Lock Manager menu with Steve's lock hovered; its tooltip reads Locked by: SYSTEM, Locked at: 2026-12-09 22:32:30, Expires: 23h 54m, Reason: checking a dupe report, Scope: ALL, Left-click: Unlock player, Right-click: View player inventory.](/screenshots/xinventories/xinventories-lock-manager.png "The lock manager, in the admin menu, lists locked players with the reason, who locked them and when the lock ends.")
+![The Lock Manager menu with Steve's lock hovered; its tooltip reads Locked by: Console or a plugin, Locked at: a date and time with the time zone, Expires: 21h 35m, Reason: checking a dupe report, Scope: Every group, Left-click: Unlock player, Right-click: View player inventory.](/screenshots/xinventories/xinventories-lock-manager.png "The lock manager, in the admin menu, lists locked players with the reason, who locked them and when the lock ends.")
 
 ## Merging two groups
 
@@ -99,7 +102,7 @@ Without `--preview` (and without conflicts to resolve by hand) the merge runs at
 `--preview` it waits for `/xinv merge confirm` or `/xinv merge cancel`. Items that do not fit are
 reported. A record that cannot be read is never merged over.
 
-![The menu titled Merge: creative -> survival with the source and target items in rows; a hovered conflict reads Slot 0: Unresolved, Source: STONE_BRICKS x64, Target: DIAMOND_SWORD x1, Click to cycle resolution.](/screenshots/xinventories/xinventories-merge.png "With the manual strategy, resolve each conflicting slot of a merge one by one.")
+![The menu titled Merge: creative -> survival with the source and target items in rows; a hovered conflict reads Slot 1: Unresolved, Source: Stone Bricks x64, Target: Diamond Sword x1, Click to cycle resolution.](/screenshots/xinventories/xinventories-merge.png "With the manual strategy, resolve each conflicting slot of a merge one by one.")
 
 ## Bulk operations
 
@@ -143,10 +146,12 @@ group recorded in the file is used.
 
 ## Audit log
 
-With `audit.enabled` (on by default) xInventories logs inventory changes to
-`plugins/xInventories/data/audit.db` for `audit.retention-days` (30): saves (`audit.log-saves`),
-loads, clears, staff edits, restores, template applications, bulk operations, locks and group
-changes; staff views too with `audit.log-views`.
+With `audit.enabled` (on by default) xInventories logs to `plugins/xInventories/data/audit.db`
+for `audit.retention-days` (30): staff edits, version and death restores, template applications,
+bulk operations, clears (clear-on-death, data expiration, the API), locks and unlocks (also a lock
+that ran out) and group changes. Inventory saves and loads (`audit.log-saves`) and staff views
+(`audit.log-views`) are off by default. From 1.3.1; 1.3.0 logged only staff edits, menu restores
+and bulk operations.
 
 ```text
 /xinv audit Steve --limit 20
@@ -162,7 +167,7 @@ Exports are CSV files in `exports/` and need `xinventories.admin.audit.export`. 
 `GROUP_CHANGE`. Destructive entries can also be posted to Discord; see
 [Integrations](../integrations.md#discord-webhooks).
 
-![The Audit Log menu with entries as items; the hovered one reads ADMIN_EDIT, 12/09 22:33:37, Actor: Mira, Target: Alex, Click for details.](/screenshots/xinventories/xinventories-audit-log.png "The audit log, opened from the statistics dashboard, lists entries with the action, time, actor and target.")
+![The Audit Log menu with entries as items; the hovered one reads Staff edit, a date and time with the time zone, Actor: Mira, Target: Alex, Click for details.](/screenshots/xinventories/xinventories-audit-log.png "The audit log, opened from the statistics dashboard, lists entries with the action, time, actor and target.")
 
 ## Statistics
 

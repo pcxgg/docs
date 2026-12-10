@@ -22,7 +22,7 @@ Templates are stored as YAML files in `plugins/xInventories/templates/<name>.yml
 `/xinv template edit <name>` (a menu) or edit the file and run `/xinv template reload`. The
 template manager menu (`/xinv gui templates`) lists, previews and deletes them.
 
-![The Template Manager menu with the arena_kit template hovered; its tooltip reads ID: arena_kit, Items: 10, Created: 2026-12-09 22:30, By: Jonas, Left-click: View/Edit, Right-click: Quick actions.](/screenshots/xinventories/xinventories-template-manager.png "The template manager lists every template with its item count, creator and date.")
+![The Template Manager menu with the arena_kit template hovered; its tooltip reads arena_kit, Items: 10, Created: a date and time with the time zone, By: Jonas, Left-click: View/Edit, Right-click: Quick actions.](/screenshots/xinventories/xinventories-template-manager.png "The template manager lists every template with its item count, creator and date.")
 ![The menu titled Template: starter, with stone tools, bread, torches, planks and a bed at the top, leather armor and a shield below, and an experience bottle, a golden apple and a potion in the bottom row.](/screenshots/xinventories/xinventories-template-editor.png "The template editor shows a template's items, armor, off hand, experience and effects.")
 
 ### Using a template in a group
@@ -94,7 +94,7 @@ groups:
         - "SPAWN_EGG:*"
 ```
 
-![The menu titled Item Restrictions: minigames with the elytra hovered; its tooltip reads ELYTRA, Restricted, Left-click: Remove restriction, Right-click: Toggle strip-on-exit.](/screenshots/xinventories/xinventories-group-restrictions.png "The restrictions menu, opened from the group editor, lists a group's blocked items; click to remove one or toggle strip-on-exit.")
+![The menu titled Item Restrictions: minigames with the elytra hovered; its tooltip reads Elytra, [Restricted], Pattern: ELYTRA, Left-click: Remove restriction, Right-click: Toggle strip-on-exit.](/screenshots/xinventories/xinventories-group-restrictions.png "The restrictions menu, opened from the group editor, lists a group's blocked items; click to remove one or toggle strip-on-exit.")
 
 ### Item patterns
 
@@ -145,7 +145,7 @@ with `/xinv vault` and take items back, or claim everything with `/xinv vault cl
 Staff with `xinventories.command.vault.others` open, count and claim other players' vaults:
 `/xinv vault Steve`, `/xinv vault count Steve`, `/xinv vault claim Steve`.
 
-![The menu titled Vault: Steve with three confiscated items; the ender pearl's tooltip reads Reason: Restricted item: ENDER_PEARL, Group: minigames, World: world_arena_1, Date: 2026-12-09 22:31, Left-click to claim, Right-click to delete.](/screenshots/xinventories/xinventories-vault.png "The vault keeps confiscated items with the reason, group and date until they are claimed.")
+![The menu titled Vault: Steve with three confiscated items; the ender pearl's tooltip reads Confiscation Info, Reason: Not allowed in this group, Group: minigames, World: world_arena_1, Date: a date and time with the time zone, Left-click to claim, Right-click to delete.](/screenshots/xinventories/xinventories-vault.png "The vault keeps confiscated items with the reason, group and date until they are claimed.")
 
 ## Shared slots
 
@@ -179,4 +179,4 @@ chestplate, `39` helmet, `40` off hand. An entry with an `item` puts that item i
 player joins or switches group; `display-name` and `lore` use `&` colour codes. Shared slots are
 kept out of each group's stored inventory, so the item is never duplicated into it.
 
-![The Shared Slots Editor menu with the last hotbar slot hovered; its tooltip reads Hotbar 9, Status: SHARED (LOCK), Left-click: Toggle shared, Right-click: Cycle mode.](/screenshots/xinventories/xinventories-shared-slots.png "The shared slots editor, in the admin menu, marks the slots that stay the same in every group, with their mode.")
+![The Shared Slots Editor menu with the last hotbar slot hovered; its tooltip reads Hotbar 9, Status: Shared (Locked), Left-click: Toggle shared, Right-click: Cycle mode.](/screenshots/xinventories/xinventories-shared-slots.png "The shared slots editor, in the admin menu, marks the slots that stay the same in every group, with their mode.")

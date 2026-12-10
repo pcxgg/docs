@@ -55,7 +55,7 @@ On Spigot, Multiverse-Inventories items stored in Paper's byte format are skippe
 
    Lists each source that has data, with its player and group counts and any warnings.
 
-   ![The menu titled Import Wizard - Step 1: Detect Sources, with a tooltip reading No Sources Found, No compatible inventory plugins detected, and the supported plugins PerWorldInventory, MultiVerse-Inventories and MyWorlds.](/screenshots/xinventories/xinventories-import-wizard.png "The import wizard in the admin menu looks for other plugins' data too; here it found none.")
+   ![The menu titled Import 1/6: Detect Sources, with a tooltip reading No Sources Found, No compatible inventory plugins detected, and the supported plugins PerWorldInventory, Multiverse-Inventories, MyWorlds, HuskSync and MySQLPlayerDataBridge.](/screenshots/xinventories/xinventories-import-wizard.png "The import wizard in the admin menu looks for other plugins' data too; here it found none.")
 
 2. **Map the groups** (optional). See how the source's groups map to yours, and write a mapping
    file you can edit:

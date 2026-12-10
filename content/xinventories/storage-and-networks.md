@@ -122,7 +122,7 @@ A backup is one file with every stored inventory, in `plugins/xInventories/backu
 /xinv backup delete a1b2c3d4
 ```
 
-![The Backup Manager menu with a backup hovered; its tooltip reads auto, Date: 2026-12-09 22:37, Size: 1.74 KB, Players: Unknown, Compressed: Yes, Left-click: Restore, Right-click: Delete.](/screenshots/xinventories/xinventories-backup-manager.png "The backup manager, in the admin menu, lists backups with their date and size, to restore or delete.")
+![The Backup Manager menu with a backup hovered; its tooltip reads before-reset, Date: a date and time with the time zone, Size: 1.66 KB, Players: 4, Compressed: Yes, Left-click: Restore, Right-click: Delete.](/screenshots/xinventories/xinventories-backup-manager.png "The backup manager, in the admin menu, lists backups with their date and size, to restore or delete.")
 
 :::danger
 `/xinv backup restore <id> confirm` writes the backup over the current data. Without `confirm` the
