@@ -13,7 +13,7 @@ From there you decide how harsh your server is: several lives before a ban, bans
 every death, spectating instead of being kicked, revives, combat logging that counts as a death,
 ranks with their own rules, statistics, Discord messages and a Velocity plugin for networks.
 
-![The HardcoreBan ban menu, titled Hardcore bans (1/1), with banned players as heads. The tooltip of the player Jonas reads: Dynamic, time left 1d 23h 59m, source admin, banned by Alex, reason Griefing the spawn, click for actions.](/screenshots/hardcoreban/hardcoreban-ban-list-tooltip.png "The ban menu (/hcb gui) lists every banned player; hover a head for the time left, what started the ban, who issued it and the reason.")
+![The HardcoreBan ban menu, titled Hardcore bans (1/1), with banned players as heads. The tooltip of the player Jonas reads: time left 1d 21h 49m, source admin, banned by Alex, reason Griefing the spawn, click for actions.](/screenshots/hardcoreban/hardcoreban-ban-list-tooltip.png "The ban menu (/hcb gui) lists every banned player; hover a head for the time left, what started the ban, who issued it and the reason.")
 
 ## Who it is for
 

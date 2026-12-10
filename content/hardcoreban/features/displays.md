@@ -23,6 +23,9 @@ It shows `actionbar-lives` (`❤ 2/3 lives`), or `actionbar-last-life` (`❤ Las
 life is left. It is not shown to banned players, outside hardcore worlds or to players with
 `hardcoreban.bypass`.
 
+![The action bar reading a red heart, 3/3 lives.](/screenshots/hardcoreban/hardcoreban-hud-actionbar-lives.png "The lives counter above the hotbar.")
+![The action bar reading a dark red heart and Last life! in bold.](/screenshots/hardcoreban/hardcoreban-hud-actionbar-last-life.png "With one life left it warns instead.")
+
 ## Boss bar countdowns
 
 One boss bar counts down whichever of these applies, in this order:
@@ -32,6 +35,12 @@ One boss bar counts down whichever of these applies, in this order:
 | `spectator` | The player serves a [spectator-mode](./spectator-mode.md) ban | `bossbar-spectator` | `WHITE`, `SOLID` |
 | `combat` | The player is [in combat](./combat-logging.md#combat-logging) (needs `combat-log.enabled`) | `bossbar-combat` | `RED`, `SEGMENTED_10` |
 | `grace` | The player is in their [grace period](./combat-logging.md#grace-period) | `bossbar-grace` | `GREEN`, `SOLID` |
+
+![A white boss bar titled Spectating: 23h 59m 56s left.](/screenshots/hardcoreban/hardcoreban-hud-bossbar-spectator.png "The spectator countdown of a spectator-mode ban.")
+![A red segmented boss bar titled In combat: 13s left, partly empty.](/screenshots/hardcoreban/hardcoreban-hud-bossbar-combat.png "The combat countdown empties as the tag runs out.")
+![A green boss bar titled New player protection: 6d 23h 59m left.](/screenshots/hardcoreban/hardcoreban-hud-bossbar-grace.png "The grace-period countdown for new players.")
+
+The combat countdown reads `In combat: 13s left` from 2.1.1; 2.1.0 leaves out `left`.
 
 ```yaml title="config.yml"
 displays:

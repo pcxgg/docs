@@ -61,7 +61,7 @@ Duration units and other plain words are plain text: no colours there.
 |-----|------------|--------------|
 | `death-ban` | A death in a hardcore world bans | `<time>`: ban length |
 | `kick-message` | Kick screen after a death ban | `<time>`: time left, `<reason>`, `<by>`, `<source>` |
-| `join-banned` | Login refused while banned | `<time>`: time left, `<reason>` (`-` if none), `<by>`, `<source>` |
+| `join-banned` | Login refused while banned | `<time>`: time left, `<reason>`, `<by>`, `<source>` |
 | `spectator-death` | A death starts spectator time | `<time>`: its length |
 | `spectator-join` | A player joins (or is moved into spectator) during spectator time | `<time>`: time left, `<reason>`, `<by>`, `<source>` |
 | `gamemode-reset` | A player is back after their ban | `<gamemode>`: the game mode they got back |
@@ -73,7 +73,7 @@ Duration units and other plain words are plain text: no colours there.
 | `actionbar-lives` | Action bar lives counter | `<lives>`, `<max>` |
 | `actionbar-last-life` | The same with one life left | `<lives>`, `<max>` |
 | `bossbar-spectator` | Spectator countdown | `<time>`: time left |
-| `bossbar-combat` | Combat countdown | `<time>`: time left |
+| `bossbar-combat` | Combat countdown (`In combat: <time> left` by default from 2.1.1; `In combat: <time>` before) | `<time>`: time left |
 | `bossbar-grace` | Grace-period countdown | `<time>`: time left |
 | `lives-prefix` | In front of each name in the player list; the name follows it | `<lives>`, `<max>` |
 | `lives-prefix-spectator` | The same while the player is a spectator | `<lives>`, `<max>` |
@@ -98,6 +98,7 @@ Duration units and other plain words are plain text: no colours there.
 | `reload-problem` | `<problem>` |
 | `banned` | `<player>`, `<time>` |
 | `check-banned` | `<player>`, `<time>`: time left, `<source>`, `<by>`, `<reason>` |
+| `check-banned-auto` | `<player>`, `<time>`, `<source>` (a death or combat-log ban; 2.1.1 or later) |
 | `list-header` | `<count>`, `<page>`, `<pages>` |
 | `list-entry` | `<player>`, `<time>`: time left, `<source>` |
 | `history-entry` | `<date>`, `<source>`, `<duration>`, `<status>` |
@@ -118,19 +119,29 @@ Duration units and other plain words are plain text: no colours there.
 | `lives-changed` | `<player>`, `<lives>`, `<max>` |
 
 `<source>` is one of the `source-*` words (see below). Where a reason or the issuer is missing,
-`<reason>` and `<by>` are `-`.
+`<reason>` and `<by>` are `reason-none` (`none given`) and `by-unknown` (`unknown`) from 2.1.1, and
+`-` before. Webhooks and command hooks still get `-`.
+
+| Key | Placeholders |
+|-----|--------------|
+| `reason-none`, `by-unknown` | none (stand in for a missing reason or issuer) |
 
 ### Ban menu
 
 Menu titles take colours but no hover or click events. Lore lines are separated by `<newline>`.
+New in 2.1.1: `gui-ban-lore-auto`, `gui-ban-details-auto`, `gui-reason-more`, `gui-empty-lore`,
+`gui-history-lore`, `gui-extend-lore`, `gui-shorten-lore`, `gui-shorten-ends`,
+`gui-shorten-ends-lore`, `gui-permanent` and `gui-permanent-lore`.
 
 | Key | Placeholders |
 |-----|--------------|
 | `gui-title` | `<count>`, `<page>`, `<pages>` |
 | `gui-ban-title` | `<player>` |
-| `gui-ban-name`, `gui-ban-lore`, `gui-ban-details` | `<player>`, `<time>`: time left, `<duration>`: ban length, `<source>`, `<by>`, `<reason>` |
-| `gui-empty`, `gui-previous`, `gui-next`, `gui-close`, `gui-back`, `gui-pardon`, `gui-pardon-lore`, `gui-history` | none |
-| `gui-extend`, `gui-shorten` | `<step>`: how much one click changes |
+| `gui-ban-name`, `gui-ban-lore`, `gui-ban-details` | `<player>`, `<time>`: time left (in the menu: whole minutes, rounded up), `<duration>`: ban length, `<source>`, `<by>`, `<reason>` |
+| `gui-ban-lore-auto`, `gui-ban-details-auto` | `<player>`, `<time>`, `<duration>`, `<source>` (death and combat-log bans) |
+| `gui-reason-more` | `<reason>`: one more line of a long reason |
+| `gui-empty`, `gui-empty-lore`, `gui-previous`, `gui-next`, `gui-close`, `gui-back`, `gui-pardon`, `gui-pardon-lore`, `gui-history`, `gui-history-lore`, `gui-permanent`, `gui-permanent-lore`, `gui-shorten-ends-lore` | none |
+| `gui-extend`, `gui-shorten`, `gui-shorten-ends`, `gui-extend-lore`, `gui-shorten-lore` | `<step>`: how much one click changes, `<after>`: when the ban would then end |
 | `gui-ban-changed` | `<player>` |
 | `gui-expiry-changed` | `<player>`, `<time>`: time left now |
 
