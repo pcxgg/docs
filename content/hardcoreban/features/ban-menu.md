@@ -17,8 +17,15 @@ admin-gui:
 ```
 
 **The list** shows each banned player as a head, 45 to a page, with the time left, what started
-the ban, who issued it and the reason (`gui-ban-lore`). Arrows at the bottom turn the page; the
-barrier closes the menu. Click a head to open that ban.
+the ban, who issued it and the reason (`gui-ban-lore`). Click a head to open that ban.
+
+![The ban menu, titled Hardcore bans (1/1), showing four banned players as heads in the top row and a barrier in the middle of the bottom row.](/screenshots/hardcoreban/hardcoreban-ban-list.png "The ban menu lists every banned player as a head; the barrier closes it.")
+![The ban menu with the tooltip of Jonas's head: Dynamic, time left 1d 23h 59m, source admin, banned by Alex, reason Griefing the spawn, and Click for actions.](/screenshots/hardcoreban/hardcoreban-ban-list-tooltip.png "Hover a head to see the time left, what started the ban, who issued it and the reason.")
+
+Arrows at the bottom turn the page; the barrier closes the menu.
+
+![Page 1 of 2 of the ban menu, every one of the 45 slots filled with a head, with the Next page arrow at the bottom right hovered.](/screenshots/hardcoreban/hardcoreban-ban-list-page-1.png "The list holds 45 bans per page; the arrow at the bottom right turns to the next page.")
+![Page 2 of 2 of the ban menu with three heads, and the Previous page arrow at the bottom left hovered.](/screenshots/hardcoreban/hardcoreban-ban-list-page-2.png "The arrow at the bottom left goes back to the previous page.")
 
 **A ban** shows its details (`gui-ban-details`: time left, length, source, banned by, reason) and
 these buttons:
@@ -31,9 +38,15 @@ these buttons:
 | Book: Show the history | Closes the menu and runs `/hcb history` for the player | `hardcoreban.history` |
 | Arrow: Back to the list | Returns to the page you came from | |
 
+![The menu of one ban, titled Ban of Steve: Steve's head at the top, a milk bucket below it with two green panes on the left and two red panes on the right, a book below the bucket and an arrow at the bottom left.](/screenshots/hardcoreban/hardcoreban-ban-actions.png "Click a head to open that ban: pardon it, shorten or extend it, show its history or go back to the list.")
+![The Ban of Steve menu with the tooltip of Steve's head: Dynamic, time left 20h 59m 22s, length 1d, source death, banned by death, no reason.](/screenshots/hardcoreban/hardcoreban-ban-details-tooltip.png "The head at the top shows the ban's details, including its full length.")
+
 There is one shorten and one extend button per entry in `admin-gui.steps`, up to three, largest
 step on the outside. Permanent bans have no extend or shorten buttons. Shortening a ban to the
 present ends it.
+
+![The Ban of Steve menu with the outer red pane hovered, its tooltip reading Extend by 1d.](/screenshots/hardcoreban/hardcoreban-ban-extend-tooltip.png "One shorten and one extend button per step in admin-gui.steps, with the largest step on the outside.")
+![The menu of a permanent ban, titled Ban of Lena: her head, the milk bucket, the book and the back arrow, with no green or red panes.](/screenshots/hardcoreban/hardcoreban-ban-permanent.png "A permanent ban has no shorten or extend buttons.")
 
 If the ban ended or was replaced while the menu was open, a click tells you so
 (`gui-ban-changed`) and redraws the list, so you never change the wrong ban.
