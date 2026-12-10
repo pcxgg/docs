@@ -8,13 +8,17 @@
  * - fenced code becomes a `pcx-code` element with the code highlighted here by refractor and
  *   colored with Evergreen's --eg-code-* classes, rendered inside Evergreen's CodeBlockFrame;
  * - h2 to h4 get an anchor link;
- * - links to other Markdown files (`./commands.md`, `../features/groups.md#tags`) become site paths.
+ * - links to other Markdown files (`./commands.md`, `../features/groups.md#tags`) become site paths;
+ * - images get their width and height from the PNG in public/ (so the page does not jump), lazy
+ *   loading, and a paragraph holding only images becomes figures with the title as the caption
+ *   (two or more side by side, see `figures`).
  *
  * What this adds to Evergreen (to offer back): admonition syntax, build-time highlighting with the
  * same token classes as CodeBlock, the languages properties, toml, diff and ini, heading anchors,
  * task-list styling and GFM tables through Evergreen's Table.
  */
-import { posix } from 'node:path';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { join, posix, resolve } from 'node:path';
 import type { Element, ElementContent, Root as HastRoot, Properties, Text } from 'hast';
 import { toString as hastToString } from 'hast-util-to-string';
 import type { Root as MdastRoot, Paragraph, PhrasingContent } from 'mdast';
@@ -198,9 +202,107 @@ export function fileToPath(file: string): string {
   return `/${trimmed}`;
 }
 
+/** Static files, served from the site root. */
+export const PUBLIC = resolve(import.meta.dirname, '..', 'public');
+
+/**
+ * Screenshots are taken in the Minecraft client at GUI scale 3 and shown at two thirds of their
+ * size: GUI scale 2, every GUI pixel two screen pixels, small enough for two side by side.
+ */
+export const SCREENSHOTS = '/screenshots/';
+const SCREENSHOT_SCALE = 2 / 3;
+
+const sizeCache = new Map<string, { width: number; height: number } | null>();
+/** A PNG's size from its header, or null when the file is missing or not a PNG. */
+function pngSize(file: string): { width: number; height: number } | null {
+  if (sizeCache.has(file)) return sizeCache.get(file) ?? null;
+  let size: { width: number; height: number } | null = null;
+  if (existsSync(file) && statSync(file).isFile()) {
+    const head = readFileSync(file).subarray(0, 24);
+    if (head.length === 24 && head.toString('latin1', 12, 16) === 'IHDR')
+      size = { width: head.readUInt32BE(16), height: head.readUInt32BE(20) };
+  }
+  sizeCache.set(file, size);
+  return size;
+}
+
+/** Fills in an image's size and loading, and checks it. Returns the caption (its title). */
+function prepareImage(img: Element, problems: string[]): string | undefined {
+  const src = String(img.properties.src ?? '');
+  const alt = String(img.properties.alt ?? '').trim();
+  if (!alt) problems.push(`image ${src} has no alt text (![what it shows](${src}))`);
+  if (!src.startsWith('/') || src.startsWith('//')) {
+    problems.push(`image ${src}: put images in public/ and link them from the root (/name.png)`);
+    return undefined;
+  }
+  const size = pngSize(join(PUBLIC, decodeURIComponent(src.split(/[?#]/)[0] ?? '')));
+  if (!size) {
+    problems.push(`image ${src} is not a PNG in public/`);
+  } else {
+    const scale = src.startsWith(SCREENSHOTS) ? SCREENSHOT_SCALE : 1;
+    img.properties.width = Math.round(size.width * scale);
+    img.properties.height = Math.round(size.height * scale);
+  }
+  img.properties.loading = 'lazy';
+  img.properties.decoding = 'async';
+  const caption = typeof img.properties.title === 'string' ? img.properties.title : undefined;
+  delete img.properties.title;
+  return caption;
+}
+
+/** `<figure>` with the image and, when there is one, its caption. */
+function figure(img: Element, caption: string | undefined): Element {
+  const children: ElementContent[] = [img];
+  if (caption)
+    children.push({
+      type: 'element',
+      tagName: 'figcaption',
+      properties: {},
+      children: [{ type: 'text', value: caption }],
+    });
+  return { type: 'element', tagName: 'figure', properties: { className: ['figure'] }, children };
+}
+
+const isBlank = (n: ElementContent) =>
+  (n.type === 'text' && !n.value.trim()) || (n.type === 'element' && n.tagName === 'br');
+
 function rehypePcx(fromFile: string, problems: string[], headings: Heading[]) {
   return (tree: HastRoot) => {
     visit(tree, 'element', (node: Element, index, parent) => {
+      // A paragraph of images only: figures with captions, side by side when there are several.
+      if (node.tagName === 'p' && parent && index !== undefined) {
+        const content = node.children.filter((c) => !isBlank(c));
+        const imgs = content.filter(
+          (c): c is Element => c.type === 'element' && c.tagName === 'img',
+        );
+        if (imgs.length && imgs.length === content.length) {
+          const figures = imgs.map((img) => figure(img, prepareImage(img, problems)));
+          for (const f of figures) {
+            if (f.children.length < 2)
+              problems.push(
+                `image ${String((f.children[0] as Element).properties.src)} has no caption (![alt](/file.png "Caption"))`,
+              );
+          }
+          parent.children.splice(
+            index,
+            1,
+            figures.length === 1
+              ? (figures[0] as Element)
+              : {
+                  type: 'element',
+                  tagName: 'div',
+                  properties: { className: ['figures'] },
+                  children: figures,
+                },
+          );
+          return SKIP;
+        }
+      }
+      if (node.tagName === 'img') {
+        const caption = prepareImage(node, problems);
+        if (caption) node.properties.title = caption;
+        return undefined;
+      }
       // Fenced code.
       if (node.tagName === 'pre' && parent && index !== undefined) {
         const code = node.children.find(

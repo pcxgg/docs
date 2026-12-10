@@ -15,7 +15,7 @@ Node 22 or later and pnpm 11.
 pnpm install
 pnpm dev        # http://localhost:3410, reloads when content changes
 pnpm build      # prerenders every page into dist/client
-pnpm check      # Biome, TypeScript, frontmatter, the Evergreen lock, then links (needs a build)
+pnpm check      # Biome, TypeScript, frontmatter, the Evergreen lock, then links and images (needs a build)
 ```
 
 ## Add or edit a page
@@ -106,6 +106,29 @@ Standard Markdown plus GitHub's extensions:
 
 Raw HTML is not rendered. Images go in `public/` and are linked as `/name.png`.
 
+### Screenshots and figures
+
+Screenshots of plugin menus live in `public/screenshots/<plugin>/`, named `<plugin>-<what>.png`.
+They are real screenshots from the Minecraft client at GUI scale 3, only cropped; never draw or
+edit one. Optimise a new one losslessly (`oxipng -o max -Z --strip safe file.png`), never with a
+lossy tool.
+
+An image alone in its paragraph becomes a figure; its title is the caption:
+
+```markdown
+![The ban menu, titled Hardcore bans (1/1), with four heads and a barrier.](/screenshots/hardcoreban/hardcoreban-ban-list.png "The ban menu lists every banned player as a head.")
+```
+
+Several images in one paragraph (one per line, no blank line between them) sit side by side while
+they fit. The alt text says what the menu is and what it shows, for screen readers; the caption
+says what the reader should take from it. At build time each image gets its width and height from
+the PNG (screenshots are shown at two thirds of their size, GUI scale 2, so every GUI pixel is two
+screen pixels), lazy loading, and pixelated scaling so the pixel art stays sharp.
+`pnpm check:content` fails on an image that is missing, is not a PNG, or has no alt text, and on a
+figure with no caption; `pnpm check:links` fails when a page shows a file that is not in the build
+or a file in `public/screenshots/` is shown on no page. Put secondary screenshots on the feature
+pages, next to the text about that menu, and at most one overview image on a plugin's landing page.
+
 ## How it works
 
 - `build/markdown.ts` turns Markdown into HTML syntax trees at build time (unified: remark-parse,
@@ -120,7 +143,7 @@ Raw HTML is not rendered. Images go in `public/` and are linked as `/name.png`.
   Evergreen's reading layout: contents sidebar (a drawer on phones), breadcrumbs, on-this-page,
   previous and next, "Edit this page", the last-updated date and the plugin's issue tracker in the
   footer. `src/components/doc-body.tsx` maps the tree onto Evergreen's Callout, code block frame
-  and table.
+  and table. Images and figures are plain `<figure>` elements styled in `src/styles.css`.
 - Search is the JSON index and a small matcher in the browser, in Evergreen's command palette.
   Open it with the search box, `/`, or Ctrl+K (⌘K).
 - Plugins (names, one-line descriptions, platforms, accent colors, repositories) are listed in

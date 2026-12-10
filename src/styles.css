@@ -137,6 +137,38 @@
   height: auto;
   border-radius: var(--eg-radius-panel);
 }
+/* Figures: an image with its caption (build/markdown.ts). Screenshots are pixel art, so they are
+   scaled without smoothing; two or more in one paragraph sit side by side while they fit. */
+.doc-body .figure {
+  margin: 0;
+  display: grid;
+  gap: var(--eg-space-2);
+  width: fit-content;
+  max-width: 100%;
+}
+.doc-body .figure img {
+  display: block;
+  border-radius: var(--eg-radius-control);
+  /* A ring, not a border, so the image keeps its exact size. */
+  box-shadow: 0 0 0 1px var(--eg-border-subtle);
+  image-rendering: pixelated;
+}
+.doc-body .figure figcaption {
+  /* As wide as the image, never wider. */
+  contain: inline-size;
+  font-size: var(--eg-type-sm);
+  line-height: var(--eg-type-sm-line);
+  color: var(--eg-text-muted);
+}
+.doc-body .figures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--eg-space-6);
+}
+.doc-body .figures .figure {
+  flex: 0 1 auto;
+}
 .doc-body strong {
   color: var(--eg-text-primary);
   font-weight: 600;
