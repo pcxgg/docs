@@ -36,15 +36,17 @@ storage:
     username: "xinv"
     password: "change-me"
     use-ssl: true
-    properties: ""            # e.g. "sslMode=verify-full" to also check the certificate
+    ssl-verify: true          # check the server's certificate and host name (the default)
+    properties: ""            # e.g. "serverSslCert=/path/to/ca.pem" for your own certificate (MariaDB)
     pool:
       maximum-pool-size: 10
       minimum-idle: 2
 ```
 
-- `use-ssl` encrypts the connection without checking the certificate (MySQL `sslMode=REQUIRED`,
-  MariaDB `sslMode=trust`, PostgreSQL `sslmode=require`). `properties` adds or overrides JDBC
-  parameters, for example to verify the certificate.
+- `use-ssl` encrypts the connection, and `ssl-verify` (on by default) also checks the database
+  server's certificate and that it is for `host`. See
+  [Encrypted connections](#encrypted-connections). `properties` adds or overrides JDBC
+  parameters.
 - `table-prefix` is put in front of every table name, so several servers or plugin copies can keep
   separate data in one database. Letters, digits and `_` only. Changing it on an existing database
   starts with new, empty tables; the old ones are not renamed.
@@ -53,6 +55,161 @@ storage:
   start and nothing is changed.
 
 Every key is on [config.yml](./configuration.md#storage).
+
+## Encrypted connections
+
+For a database on another machine, encrypt the connection. Two settings in each database section
+(`storage.mysql`, `storage.postgresql`, and the import sources `import-sources.husksync` and
+`import-sources.mpdb`) decide how:
+
+| Setting | What it does |
+|---------|--------------|
+| `use-ssl` | `true` encrypts the connection to the database. Default `false`. |
+| `ssl-verify` | With `use-ssl` on, also checks the database server's certificate: that it comes from an authority Java trusts (or one you give it) and that it was issued for the name in `host`. Default `true`. |
+
+Without the check the connection is still encrypted, but a machine between the server and the
+database could pose as the database and read the password and every inventory. So keep
+`ssl-verify: true`, and set `host` to the name in the certificate (`db.example.net`), not an IP
+address the certificate does not list.
+
+`ssl-verify` is in xInventories 1.3.1 or later. Up to 1.3.0, `use-ssl: true` encrypted without
+checking the certificate.
+
+| `storage.type` | `ssl-verify: true` | `ssl-verify: false` |
+|----------------|--------------------|---------------------|
+| `mysql` | `sslMode=VERIFY_IDENTITY` | `sslMode=REQUIRED` |
+| `mariadb` | `sslMode=verify-full` | `sslMode=trust` |
+| `postgresql` | `sslmode=verify-full` | `sslmode=require` |
+
+### Your own certificate
+
+A certificate from a public authority (a hosted database's usually is) works as it is. A
+self-signed certificate, or one from your own authority, has to be given to the driver in the
+section's `properties`, with an absolute path. Each driver takes its own parameter:
+
+| `storage.type` | Driver | In `properties` |
+|----------------|--------|-----------------|
+| `mysql` | MySQL Connector/J, which the server ships | `trustCertificateKeyStoreUrl=file:/path/to/trust.p12&trustCertificateKeyStoreType=PKCS12&trustCertificateKeyStorePassword=...`: a trust store holding the certificate |
+| `mariadb` | MariaDB Connector/J, downloaded by xInventories | `serverSslCert=/path/to/ca.pem`: the certificate's PEM file |
+| `postgresql` | PostgreSQL JDBC, downloaded by xInventories | `sslrootcert=/path/to/ca.pem`: the certificate's PEM file |
+
+The import sources take the same parameters, by their `type` (`MYSQL`, `MARIADB`, `POSTGRESQL`).
+
+### Example: MariaDB with your own authority
+
+This sets up a MariaDB server at `db.example.net` with a certificate from an authority you make,
+and xInventories trusting it.
+
+1. On the database machine, make the authority and a certificate for the name the game servers
+   connect to:
+
+   ```bash
+   # The authority. Keep ca-key.pem safe: it can sign certificates.
+   openssl req -x509 -newkey rsa:4096 -nodes -days 3650 \
+     -keyout ca-key.pem -out ca.pem -subj "/CN=Game database CA"
+   # The database's certificate, for db.example.net
+   openssl req -newkey rsa:2048 -nodes -keyout server-key.pem -out server.csr -subj "/CN=db.example.net"
+   printf "subjectAltName=DNS:db.example.net\n" > san.ext
+   openssl x509 -req -in server.csr -CA ca.pem -CAkey ca-key.pem -CAcreateserial \
+     -days 825 -extfile san.ext -out server-cert.pem
+   ```
+
+2. Give MariaDB its certificate, in its server config (for example
+   `/etc/mysql/mariadb.conf.d/50-server.cnf`), and restart MariaDB. The files must be readable by
+   the user MariaDB runs as.
+
+   ```ini title="50-server.cnf"
+   [mariadb]
+   ssl_ca = /etc/mysql/ssl/ca.pem
+   ssl_cert = /etc/mysql/ssl/server-cert.pem
+   ssl_key = /etc/mysql/ssl/server-key.pem
+   ```
+
+3. Copy only `ca.pem` to each game server, for example to `/opt/minecraft/db-ca.pem`.
+4. Set the connection in `config.yml`:
+
+   ```yaml title="config.yml"
+   storage:
+     type: mariadb
+     mysql:
+       host: "db.example.net"
+       port: 3306
+       database: "xinventories"
+       username: "xinv"
+       password: "change-me"
+       use-ssl: true
+       ssl-verify: true
+       properties: "serverSslCert=/opt/minecraft/db-ca.pem"
+   ```
+
+   With `type: mysql` instead, put `ca.pem` in a trust store with `keytool`, which comes with Java,
+   and name that:
+
+   ```bash
+   keytool -importcert -noprompt -alias db-ca -file ca.pem \
+     -keystore /opt/minecraft/db-trust.p12 -storetype PKCS12 -storepass a-store-password
+   ```
+
+   ```yaml title="config.yml"
+       properties: "trustCertificateKeyStoreUrl=file:/opt/minecraft/db-trust.p12&trustCertificateKeyStoreType=PKCS12&trustCertificateKeyStorePassword=a-store-password"
+   ```
+
+5. Run `/xinv reload` (or restart), then `/xinv status`: storage is reachable.
+
+If your database already has a certificate from your own authority, start at step 3 with that
+authority's certificate. If it has a self-signed certificate and no authority, use the
+certificate itself as `ca.pem`.
+
+### Upgrading from 1.3.0 or older
+
+Your connections keep working as they did. On the first start of 1.3.1, xInventories updates
+`config.yml` to `config-version: 4`, with a copy of the old file in
+`plugins/xInventories/config-backups/`. In each of the four database sections:
+
+- With `use-ssl: true`, it writes `ssl-verify: false`, so the connection stays encrypted without
+  the check, as before. The console warns once per section:
+
+  ```text
+  config.yml: storage.mysql.ssl-verify was written as false, so the encrypted database connection keeps working as before. The database server's certificate is NOT checked: ...
+  ```
+
+- With `use-ssl: false`, it writes `ssl-verify: true`, which matters only once you switch
+  `use-ssl` on.
+- An `ssl-verify` you already wrote is kept.
+
+The update never switches the check on by itself. When `config.yml` cannot be rewritten, or
+xInventories starts from `config.last-good.yml` (still the old version), a section with
+`use-ssl: true` and no `ssl-verify` keeps connecting without the check, and the console says so:
+
+```text
+config.yml is from before config version 4 and could not be migrated (...), so storage.mysql keeps encrypting without checking the database server's certificate, as before. ...
+```
+
+To switch the check on: make sure the certificate is trusted (a public authority, or your own
+authority given as in the example above), set `ssl-verify: true`, and run `/xinv reload`. If the
+certificate is refused, the console says so (see below); set `ssl-verify: false` and reload to
+connect as before while you fix it.
+
+### When the certificate is refused
+
+```text
+The MariaDB server's TLS certificate did not verify, so the connection was refused. With use-ssl and ssl-verify on, the certificate must be signed by an authority Java trusts and be issued for the host 'db.example.net'. ... The driver said: ...
+```
+
+xInventories did not connect, because `ssl-verify` is on and the certificate did not pass the
+check. For storage, xInventories keeps running in protected mode and tries again (see
+`/xinv status`); an import stops with this message. The usual causes:
+
+- **The certificate is self-signed or from your own authority**, and the driver was not given it.
+  Add it to `properties`, as in the [example](#example-mariadb-with-your-own-authority).
+- **The path or the trust store password is wrong.** Paths are absolute; the trust store's starts
+  with `file:`.
+- **`host` is not a name in the certificate**, for example an IP address while the certificate is for
+  `db.example.net`. Use the name, or make the certificate for the name you use.
+- **The certificate has expired.** Make a new one.
+
+The text after "The driver said:" is the driver's own reason. Until it is fixed you can set
+`ssl-verify: false` and reload: the connection is encrypted again, without the check.
 
 ## Moving to another backend
 

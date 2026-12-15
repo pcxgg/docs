@@ -59,6 +59,26 @@ first start, or a download was cut off.
 **Fix.** Allow outgoing HTTPS for the first start, or copy the `plugins/xInventories/libraries/`
 folder from a server where it worked. A file with the wrong checksum is downloaded again.
 
+### "The MariaDB server's TLS certificate did not verify, so the connection was refused"
+
+The same with MySQL or PostgreSQL in place of MariaDB.
+
+**Cause.** `use-ssl` and `ssl-verify` are on, and the database's certificate is not trusted
+(self-signed or from your own authority, and not named in `properties`) or not issued for the
+name in `host`.
+
+**Fix.** Name the certificate in the section's `properties`, or use the name in the certificate as
+`host`, then run `/xinv reload`. To connect as before while you fix it, set `ssl-verify: false`.
+See [Encrypted connections](./storage-and-networks.md#when-the-certificate-is-refused).
+
+### "ssl-verify was written as false, so the encrypted database connection keeps working as before"
+
+**Cause.** xInventories 1.3.1 updated a config whose section had `use-ssl: true`. The connection
+stays encrypted, as before, but the certificate is not checked. The warning is shown once.
+
+**Fix.** Nothing is needed to keep running. To check the certificate, see
+[Upgrading from 1.3.0 or older](./storage-and-networks.md#upgrading-from-130-or-older).
+
 ## Updates and reports
 
 ### "The PCX service could not be reached" or no update notices

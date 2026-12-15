@@ -35,8 +35,9 @@ a backend and moving between them.
 | `storage.mysql.database` | text | `xinventories` | Database name. |
 | `storage.mysql.username` | text | `root` | User name. |
 | `storage.mysql.password` | text | `""` | Password. |
-| `storage.mysql.use-ssl` | true/false | `false` | Encrypt the connection without checking the certificate (MySQL `sslMode=REQUIRED`, MariaDB `sslMode=trust`). Turn on when the database is on another machine. |
-| `storage.mysql.properties` | text | `""` | Extra JDBC URL parameters, `key=value&key=value`, which override the plugin's own: for example `sslMode=VERIFY_IDENTITY` (MySQL) or `sslMode=verify-full` (MariaDB) to also check the certificate. |
+| `storage.mysql.use-ssl` | true/false | `false` | Encrypt the connection. Turn on when the database is on another machine. |
+| `storage.mysql.ssl-verify` | true/false | `true` | With `use-ssl`: check the server's certificate and host name (MySQL `sslMode=VERIFY_IDENTITY`, MariaDB `sslMode=verify-full`) against the authorities Java trusts, or the certificate named in `properties` (MariaDB `serverSslCert=/path/to/ca.pem`; MySQL `trustCertificateKeyStoreUrl=file:/path/to/trust.p12`, `trustCertificateKeyStoreType`, `trustCertificateKeyStorePassword`). `false` encrypts without checking (MySQL `REQUIRED`, MariaDB `trust`). Written as `false` when a config from before 1.3.1 had `use-ssl: true`. 1.3.1 or later. See [Encrypted connections](./storage-and-networks.md#encrypted-connections). |
+| `storage.mysql.properties` | text | `""` | Extra JDBC URL parameters, `key=value&key=value`, which override the plugin's own: for example `serverSslCert=/path/to/ca.pem` (MariaDB) to trust your own certificate, or `serverTimezone=UTC`. |
 | `storage.mysql.pool.maximum-pool-size` | number | `10` | Most connections in the HikariCP pool. |
 | `storage.mysql.pool.minimum-idle` | number | `2` | Idle connections kept open. |
 | `storage.mysql.pool.connection-timeout` | number (ms) | `30000` | How long to wait for a connection. |
@@ -47,8 +48,9 @@ a backend and moving between them.
 | `storage.postgresql.database` | text | `xinventories` | Database name. |
 | `storage.postgresql.username` | text | `postgres` | User name. |
 | `storage.postgresql.password` | text | `""` | Password. |
-| `storage.postgresql.use-ssl` | true/false | `false` | `sslmode=require` when true, `sslmode=disable` when false. |
-| `storage.postgresql.properties` | text | `""` | Extra JDBC parameters, for example `sslmode=verify-full` or `currentSchema=minecraft`. |
+| `storage.postgresql.use-ssl` | true/false | `false` | Encrypt the connection; `sslmode=disable` when false. |
+| `storage.postgresql.ssl-verify` | true/false | `true` | With `use-ssl`: `sslmode=verify-full` against the authorities Java trusts, or the file named in `properties` (`sslrootcert=/path/to/ca.pem`). `false` is `sslmode=require` (encrypted, not checked). 1.3.1 or later. |
+| `storage.postgresql.properties` | text | `""` | Extra JDBC parameters, for example `sslrootcert=/path/to/ca.pem` or `currentSchema=minecraft`. |
 | `storage.postgresql.pool.*` | numbers | as `mysql.pool` | The same five pool settings as `storage.mysql.pool`. |
 
 :::caution[Restart or reload]
@@ -243,6 +245,8 @@ import is started. See [Importing from other plugins](./features/importing.md).
 | `import-sources.husksync.username` | text | `root` | User name. |
 | `import-sources.husksync.password` | text | `""` | Password. |
 | `import-sources.husksync.use-ssl` | true/false | `false` | Encrypt the connection. |
+| `import-sources.husksync.ssl-verify` | true/false | `true` | Check the server's certificate, as `storage.mysql.ssl-verify`. 1.3.1 or later. |
+| `import-sources.husksync.properties` | text | `""` | Extra JDBC URL parameters, as `storage.mysql.properties`. |
 | `import-sources.husksync.users-table` | text | `husksync_users` | HuskSync's users table. |
 | `import-sources.husksync.user-data-table` | text | `husksync_user_data` | HuskSync's snapshot table. |
 | `import-sources.mpdb.type` | text | `MYSQL` | `MYSQL` or `MARIADB`. |
@@ -252,6 +256,8 @@ import is started. See [Importing from other plugins](./features/importing.md).
 | `import-sources.mpdb.username` | text | `root` | User name. |
 | `import-sources.mpdb.password` | text | `""` | Password. |
 | `import-sources.mpdb.use-ssl` | true/false | `false` | Encrypt the connection. |
+| `import-sources.mpdb.ssl-verify` | true/false | `true` | Check the server's certificate, as `storage.mysql.ssl-verify`. 1.3.1 or later. |
+| `import-sources.mpdb.properties` | text | `""` | Extra JDBC URL parameters, as `storage.mysql.properties`. |
 | `import-sources.mpdb.inventory-table` | text | `mpdb_inventory` | Inventory table. |
 | `import-sources.mpdb.ender-chest-table` | text | `mpdb_enderchest` | Ender chest table. |
 | `import-sources.mpdb.experience-table` | text | `mpdb_experience` | Experience table. |
@@ -367,7 +373,7 @@ service:
 | `language` | text | `en` | Language of player messages: `en` (messages.yml) or the code of a `messages_<code>.yml` in the plugin folder: `de`, `es`, `fr`, one you add or one downloaded with `/xinv language download`. See [Messages and languages](./messages.md). |
 | `per-player-language` | true/false | `false` | Show each player messages in their own client's language when there is a file for it (`de_de`, then `de`); others get `language`. |
 | `debug` | true/false | `false` | Verbose logging. |
-| `config-version` | number | `1` | Used to upgrade the file automatically. Do not change it. |
+| `config-version` | number | `4` | Used to upgrade the file automatically. Do not change it. 1.3.1 writes version 4: `ssl-verify` beside every `use-ssl` (see [Upgrading from 1.3.0 or older](./storage-and-networks.md#upgrading-from-130-or-older)). |
 
 ## expiration
 
@@ -425,6 +431,7 @@ storage:
     username: "xinv"
     password: "change-me"
     use-ssl: true
+    ssl-verify: true            # for your own certificate, see Storage and networks
 
 sync:
   enabled: true
