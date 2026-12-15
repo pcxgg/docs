@@ -120,11 +120,39 @@ defaults and reported, and a file that is not valid YAML falls back to `config.l
 | `storage.mysql.username` | text | `"root"` | User name. |
 | `storage.mysql.password` | text | `""` | Password. |
 | `storage.mysql.ssl` | yes/no | `false` | Require an encrypted connection. |
-| `storage.mysql.properties` | section | `{}` | Extra JDBC driver properties. |
+| `storage.mysql.properties` | section | `{}` | Extra JDBC driver properties. With MySQL 8 or later and `ssl: false`, `allowPublicKeyRetrieval: "true"`; see [MySQL 8 and later](#mysql-8-and-later). |
 | `storage.pool.maximum-size` | whole number, 1 to 16 | `2` | Connections kept open. |
 | `storage.pool.connection-timeout-ms` | whole number, 250 to 60000 | `5000` | Milliseconds to wait for a connection. |
 
-The MySQL driver is inside the Velocity jar; nothing else to install.
+### The database driver
+
+Velocity gives plugins no database driver, so the Velocity jar brings one: MariaDB Connector/J,
+which talks to MySQL and MariaDB servers alike. There is nothing to install. It is an unmodified,
+separate jar inside the plugin jar (LGPL-2.1; see `THIRD-PARTY-NOTICES.txt` in the jar), copied to
+`plugins/hardcoreban-velocity/libraries/` and loaded on its own at start-up. The console names the
+driver in use:
+
+```text
+JDBC driver: the bundled MariaDB Connector/J (...)
+```
+
+To use another driver, such as a newer MariaDB Connector/J or MySQL Connector/J, put its jar in
+`plugins/hardcoreban-velocity/driver/` and restart the proxy. Up to 2.1.0 the Velocity jar carried
+MySQL Connector/J; since 2.1.1 it carries MariaDB Connector/J.
+
+### MySQL 8 and later
+
+MySQL 8 and later, with users on the default `caching_sha2_password` and `ssl: false`, need
+`allowPublicKeyRetrieval: "true"` under `storage.mysql.properties` in the proxy's `config.yml`, as
+with any driver; or set `ssl: true`. MariaDB does not need it.
+
+```yaml title="plugins/hardcoreban-velocity/config.yml"
+storage:
+  mysql:
+    ssl: false
+    properties:
+      allowPublicKeyRetrieval: "true"
+```
 
 ## Commands
 
