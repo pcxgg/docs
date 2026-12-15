@@ -35,11 +35,15 @@ Switches (`true`/`false`) also accept `yes`, `no`, `on` and `off`.
 
 | Key | Type | Default |
 |-----|------|---------|
-| `config-version` | number | `2` |
+| `config-version` | number | `3` |
 
 The layout of the file. Do not change it: xHomes updates the file itself when a new version moves
 settings, and keeps the old file as `config.v<N>-backup.yml`. A `config-version` higher than this
 xHomes knows (from a newer version) is reported, and settings it does not know are ignored.
+
+xHomes 1.0.1 writes version 3: it adds `storage.mysql.ssl-verify`, set to `false` when `ssl` was on
+so the connection keeps working as before. See
+[Upgrading from 1.0.0](/xhomes/storage#upgrading-from-100).
 
 A `config.yml` with the old `update-checker` section is converted on start:
 `update-checker.enabled: false` becomes `service.enabled: false`, so a server that contacted
@@ -195,7 +199,8 @@ Changes to the `storage` section take effect after a server restart, not on `/xh
 | `storage.mysql.database` | text | `"minecraft"` | |
 | `storage.mysql.username` | text | `"root"` | |
 | `storage.mysql.password` | text | `""` | |
-| `storage.mysql.ssl` | switch | `false` | Require an encrypted connection |
+| `storage.mysql.ssl` | switch | `false` | Encrypt the connection |
+| `storage.mysql.ssl-verify` | switch | `true` | With `ssl`, check the database server's certificate and that it is for `host`. `false` encrypts without checking. 1.0.1 or later |
 | `storage.mysql.properties` | section | `{}` | Extra JDBC driver properties |
 | `storage.pool.maximum-size` | number | `2` | 1 to 16 |
 | `storage.pool.connection-timeout-ms` | number | `5000` | 250 to 60000 |
@@ -208,8 +213,12 @@ Changes to the `storage` section take effect after a server restart, not on `/xh
   up changes another server made on the same tables.
 - **`retry-interval-seconds`**: the pause between attempts while the database is unreachable.
 - **`sqlite.file`**: relative names are inside `plugins/xHomes/`.
+- **`mysql.ssl-verify`**: on by default. A certificate from a public authority works as it is; for
+  a self-signed one or your own authority, give the driver a trust store under `mysql.properties`.
+  A config from before 1.0.1 that had `ssl: true` is given `false`, so it keeps connecting. See
+  [Encrypted connections](/xhomes/storage#encrypted-connections).
 - **`mysql.properties`**: passed to the MySQL driver as they are, and they win over xHomes's own
-  defaults. For example `serverTimezone: "UTC"`.
+  defaults. For example `serverTimezone: "UTC"`, or the trust store for `ssl-verify`.
 - **`pool.maximum-size`**: connections kept open to MySQL or MariaDB. SQLite always uses one.
 - **`pool.connection-timeout-ms`**: how long a query waits for a connection before it fails.
 
@@ -223,7 +232,7 @@ The whole section, and how to share a database between servers, is explained in
 The defaults, with a VIP and an MVP rank:
 
 ```yaml title="config.yml"
-config-version: 2
+config-version: 3
 language: "en"
 
 short-commands:
@@ -290,6 +299,7 @@ storage:
     username: "root"
     password: ""
     ssl: false
+    ssl-verify: true
     properties: {}
   pool:
     maximum-size: 2
@@ -359,6 +369,7 @@ storage:
     username: "xhomes"
     password: "change-me"
     ssl: true
+    ssl-verify: true
     properties:
       serverTimezone: "UTC"
   pool:

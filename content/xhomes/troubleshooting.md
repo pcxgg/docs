@@ -175,6 +175,22 @@ password or database name is wrong.
 Players keep using their homes meanwhile; changes are saved when the database is back, and
 `The database is reachable again; queued changes are being written.` confirms it.
 
+### "The database server's certificate could not be verified"
+
+**Cause:** `ssl` and `ssl-verify` are on, and the database's certificate is not trusted (self-signed
+or from your own authority, and not given to the driver) or not for the name in `host`.
+
+**Fix:** give the driver the certificate, or use the name in the certificate as `host`. See
+[Encrypted connections](/xhomes/storage#the-database-servers-certificate-could-not-be-verified).
+
+### "storage.mysql.ssl-verify was set to false because ssl is on"
+
+**Cause:** xHomes 1.0.1 updated a config that had `ssl: true`. The connection stays encrypted, as
+before, but the certificate is not checked. The warning is shown once.
+
+**Fix:** nothing is needed to keep running. To check the certificate, see
+[Upgrading from 1.0.0](/xhomes/storage#upgrading-from-100).
+
 ### Changes were kept for the next start
 
 ```text

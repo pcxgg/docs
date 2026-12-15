@@ -52,7 +52,8 @@ MariaDB too.
        database: "minecraft"
        username: "xhomes"
        password: "a-long-password"
-       ssl: false             # true to require an encrypted connection
+       ssl: false             # true to encrypt the connection
+       ssl-verify: true       # with ssl: check the database's certificate
        properties: {}
      pool:
        maximum-size: 2
@@ -65,13 +66,152 @@ MariaDB too.
 
 `mysql.properties` passes extra settings to the MySQL driver, for example
 `serverTimezone: "UTC"`. They win over xHomes's own: with `ssl: false` xHomes sets
-`sslMode` to `DISABLED`, with `ssl: true` to `REQUIRED`, and a `sslMode` under `properties` replaces
-either.
+`sslMode` to `DISABLED`, with `ssl: true` to `VERIFY_IDENTITY` (or `REQUIRED` with
+`ssl-verify: false`), and a `sslMode` under `properties` replaces any of them. For a database on
+another machine, encrypt the connection: see [Encrypted connections](#encrypted-connections).
 
 :::note[Switching between SQLite and MySQL]
 xHomes does not copy homes from one database to the other. After you change `storage.type`, it
 starts with whatever homes the new database holds, and the old ones stay in the old database.
 :::
+
+## Encrypted connections
+
+For a database on another machine, encrypt the connection. Two settings under `storage.mysql`
+decide how:
+
+| Setting | What it does |
+|---------|--------------|
+| `ssl` | `true` encrypts the connection to the database. Default `false`. |
+| `ssl-verify` | With `ssl` on, also checks the database server's certificate: that it comes from an authority Java trusts (or one you give it) and that it was issued for the name in `host`. Default `true`. |
+
+Without the check the connection is still encrypted, but a machine between the server and the
+database could pose as the database and read or change the homes, and read the password. So keep
+`ssl-verify: true`, and set `host` to the name in the certificate (`db.example.net`), not an IP
+address the certificate does not list.
+
+`ssl-verify` is in xHomes 1.0.1 or later. Up to 1.0.0, `ssl: true` encrypted without checking the
+certificate.
+
+### Your own certificate
+
+A certificate from a public authority (most hosted databases have one) works as it is. A
+self-signed certificate, or one from your own authority, has to be given to the database driver
+under `storage.mysql.properties`, with an absolute path. xHomes uses the driver the server has, and
+each driver takes its own keys:
+
+| Driver | Properties |
+|--------|------------|
+| MySQL Connector/J (Spigot, Paper and Folia ship it; it talks to MariaDB too) | `trustCertificateKeyStoreUrl`, `trustCertificateKeyStoreType` and `trustCertificateKeyStorePassword`: a trust store holding the certificate |
+| MariaDB Connector/J (only if your server has it instead) | `serverSslCert`: the certificate's PEM file |
+
+A driver ignores the other's keys, so you can give both.
+
+### Example: MariaDB with your own authority
+
+This sets up a MariaDB server at `db.example.net` with a certificate from an authority you make,
+and xHomes on Paper trusting it.
+
+1. On the database machine, make the authority and a certificate for the name the game servers
+   connect to:
+
+   ```bash
+   # The authority. Keep ca-key.pem safe: it can sign certificates.
+   openssl req -x509 -newkey rsa:4096 -nodes -days 3650 \
+     -keyout ca-key.pem -out ca.pem -subj "/CN=Game database CA"
+   # The database's certificate, for db.example.net
+   openssl req -newkey rsa:2048 -nodes -keyout server-key.pem -out server.csr -subj "/CN=db.example.net"
+   printf "subjectAltName=DNS:db.example.net\n" > san.ext
+   openssl x509 -req -in server.csr -CA ca.pem -CAkey ca-key.pem -CAcreateserial \
+     -days 825 -extfile san.ext -out server-cert.pem
+   ```
+
+2. Give MariaDB its certificate, in its server config (for example
+   `/etc/mysql/mariadb.conf.d/50-server.cnf`), and restart MariaDB. The files must be readable by
+   the user MariaDB runs as.
+
+   ```ini title="50-server.cnf"
+   [mariadb]
+   ssl_ca = /etc/mysql/ssl/ca.pem
+   ssl_cert = /etc/mysql/ssl/server-cert.pem
+   ssl_key = /etc/mysql/ssl/server-key.pem
+   ```
+
+3. Copy only `ca.pem` to the game server, and put it in a trust store with `keytool`, which comes
+   with Java:
+
+   ```bash
+   keytool -importcert -noprompt -alias db-ca -file ca.pem \
+     -keystore /opt/minecraft/db-trust.p12 -storetype PKCS12 -storepass a-store-password
+   ```
+
+4. Set the connection in `config.yml`:
+
+   ```yaml title="config.yml"
+   storage:
+     type: "mysql"
+     mysql:
+       host: "db.example.net"
+       port: 3306
+       database: "minecraft"
+       username: "xhomes"
+       password: "a-long-password"
+       ssl: true
+       ssl-verify: true
+       properties:
+         trustCertificateKeyStoreUrl: "file:/opt/minecraft/db-trust.p12"
+         trustCertificateKeyStoreType: "PKCS12"
+         trustCertificateKeyStorePassword: "a-store-password"
+   ```
+
+5. Restart the server and run `/xh info`. The storage line ends in `, TLS)`; with
+   `ssl-verify: false` it ends in `, TLS without certificate check)`.
+
+If your database already has a certificate from your own authority, start at step 3 with that
+authority's certificate. If it has a self-signed certificate and no authority, use the
+certificate itself as `ca.pem`.
+
+### Upgrading from 1.0.0
+
+Your connection keeps working as it did. On the first start of 1.0.1, xHomes updates `config.yml`
+to `config-version: 3` (the old file is kept as `config.v2-backup.yml`):
+
+- With `ssl` on (`true`, `yes` or `on`, quoted or not), it writes `ssl-verify: false`, so the
+  connection stays encrypted without the check, as before. The console warns once:
+
+  ```text
+  storage.mysql.ssl-verify was set to false because ssl is on: the database connection stays encrypted as before, but the database server's certificate is NOT checked, ...
+  ```
+
+- With `ssl` off, it writes `ssl-verify: true`, which matters only once you switch `ssl` on.
+- An `ssl-verify` you already wrote is kept.
+
+The same holds when `config.yml` cannot be read on that first start and xHomes runs on the
+`config.last-good.yml` that 1.0.0 saved.
+
+To switch the check on: make sure the certificate is trusted (a public authority, or your own
+authority given as in the example above), set `ssl-verify: true`, and restart. If the certificate is
+refused, the console says so (see below); set it back to `false` and restart to connect as before
+while you fix it.
+
+### "The database server's certificate could not be verified"
+
+```text
+Cannot connect to MySQL/MariaDB (xhomes@db.example.net:3306/minecraft): The database server's certificate could not be verified, so xHomes refused the connection (storage.mysql.ssl-verify is on: ...). ... The driver said: ...
+```
+
+xHomes did not connect, because `ssl-verify` is on and the certificate did not pass the check.
+Homes are kept in memory and saved once the database can be reached. The usual causes:
+
+- **The certificate is self-signed or from your own authority**, and the driver was not given it.
+  Add the trust store under `properties`, as in the [example](#example-mariadb-with-your-own-authority).
+- **The trust store path or password is wrong.** The path is absolute and starts with `file:`.
+- **`host` is not a name in the certificate**, for example an IP address while the certificate is for
+  `db.example.net`. Use the name, or make the certificate for the name you use.
+- **The certificate has expired.** Make a new one.
+
+The text after "The driver said:" is the driver's own reason. Until it is fixed you can set
+`ssl-verify: false` and restart: the connection is encrypted again, without the check.
 
 ## Tables
 
