@@ -59,7 +59,11 @@ shows them a title with the time left, and can send them to a lobby instead.
        database: "minecraft"
        username: "hardcoreban"
        password: "change-me"
+       ssl: false
+       ssl-verify: true       # with ssl: true, check the certificate
    ```
+
+   For an encrypted connection, see [Encrypted connections](../storage.md#encrypted-connections).
 
 5. **Restart the proxy** (the `storage` section needs a restart). The console shows
    `HardcoreBan <version> enabled: protecting hardcore using MySQL/MariaDB (...)`.
@@ -99,7 +103,7 @@ defaults and reported, and a file that is not valid YAML falls back to `config.l
 
 | Key | Type | Default | What it does |
 |-----|------|---------|--------------|
-| `config-version` | number | `2` | The layout of the file. Do not change it. |
+| `config-version` | number | `3` | The layout of the file. Do not change it. A file at `2` gains `storage.mysql.ssl-verify` on start (2.1.2 or later; `false` when `ssl` is on, with a one-time warning), the old file saved as `config.v2-backup.yml`. |
 | `hardcore-servers` | list of server names | `["hardcore"]` | Backend servers (names from `velocity.toml`, not case-sensitive) that banned players may not connect to. |
 | `redirect-server` | text | `""` | A server (a lobby) to send refused players to instead of refusing the connection. Also used while the ban list is unknown. Empty refuses. Must not be one of the `hardcore-servers`. |
 | `fail-closed` | yes/no | `true` | While the ban list is unknown: `true` refuses connections to the hardcore servers, `false` lets players through. |
@@ -119,7 +123,8 @@ defaults and reported, and a file that is not valid YAML falls back to `config.l
 | `storage.mysql.database` | text | `"minecraft"` | Database name. |
 | `storage.mysql.username` | text | `"root"` | User name. |
 | `storage.mysql.password` | text | `""` | Password. |
-| `storage.mysql.ssl` | yes/no | `false` | Require an encrypted connection. |
+| `storage.mysql.ssl` | yes/no | `false` | Encrypt the connection to the database. |
+| `storage.mysql.ssl-verify` | yes/no | `true` | With `ssl`: check the database server's certificate and that it was issued for `host`. Name your own authority with `serverSslCert: "/path/to/db-ca.pem"` under `properties` (the bundled MariaDB Connector/J). `false` encrypts without checking. 2.1.2 or later. See [Encrypted connections](../storage.md#encrypted-connections). |
 | `storage.mysql.properties` | section | `{}` | Extra JDBC driver properties. With MySQL 8 or later and `ssl: false`, `allowPublicKeyRetrieval: "true"`; see [MySQL 8 and later](#mysql-8-and-later). |
 | `storage.pool.maximum-size` | whole number, 1 to 16 | `2` | Connections kept open. |
 | `storage.pool.connection-timeout-ms` | whole number, 250 to 60000 | `5000` | Milliseconds to wait for a connection. |

@@ -44,6 +44,25 @@ Fix the database or the `storage` settings and restart the server. HardcoreBan r
 (`Connected to the ban database.`). If you prefer to let everyone in while the database is down,
 set `fail-closed: false`. See [Storage and networks](./storage.md#when-the-database-is-down).
 
+## "The database server's certificate could not be verified"
+
+**Cause:** `ssl` and `ssl-verify` are on, and the database's certificate is not trusted (self-signed
+or from your own authority, and not given to the driver) or not issued for the name in `host`.
+With `fail-closed: true` logins are refused until it is fixed.
+
+**Fix:** give the driver the certificate, or use the name in the certificate as `host`, then
+restart. To connect as before while you fix it, set `ssl-verify: false` and restart. See
+[Encrypted connections](./storage.md#the-database-servers-certificate-could-not-be-verified).
+
+## "storage.mysql.ssl-verify: false was written to config.yml"
+
+**Cause:** HardcoreBan 2.1.2 updated a config that had `ssl` on. The connection stays encrypted, as
+before, but the certificate is not checked. The warning is shown once. A warning that the file
+"predates storage.mysql.ssl-verify" comes on every start until you add `ssl-verify` yourself.
+
+**Fix:** nothing is needed to keep running. To check the certificate, see
+[Upgrading from 2.1.1 or older](./storage.md#upgrading-from-211-or-older).
+
 ## The config file cannot be used
 
 The console shows, between lines of asterisks:

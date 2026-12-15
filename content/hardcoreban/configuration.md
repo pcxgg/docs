@@ -34,7 +34,7 @@ on the defaults with `fail-closed` on and no database, so **every login is refus
 
 | Key | Type | Default | What it does |
 |-----|------|---------|--------------|
-| `config-version` | number | `3` | The layout of the file. Do not change it. A file at `2` is brought up to `3` on start by adding the `service` section, everything else kept as it is, with the old file saved as `config.v2-backup.yml`. A higher number than the plugin knows is reported and unknown settings are ignored. |
+| `config-version` | number | `4` | The layout of the file. Do not change it. A file at `2` is brought up to `3` on start by adding the `service` section (the old file saved as `config.v2-backup.yml`), and a file at `3` to `4` by adding `storage.mysql.ssl-verify` (2.1.2 or later; the old file saved as `config.v3-backup.yml`), everything else kept as it is. A file with `ssl` on gets `ssl-verify: false`, so it keeps connecting as before, and a one-time warning; see [Upgrading from 2.1.1 or older](./storage.md#upgrading-from-211-or-older). A higher number than the plugin knows is reported and unknown settings are ignored. |
 | `language` | text | `"en"` | Language of the messages: `en`, `de`, `es`, `fr`, `it` or `pl`, or a language downloaded with [`/hcb language download`](./features/updates-and-reports.md#hcb-language-download). See [Messages and languages](./messages.md). A code with no bundled or downloaded file falls back to `en`, and is reported. |
 | `ban-duration` | duration | `"24h"` | How long a death ban lasts. Used in `constant` escalation mode; `ladder` mode uses its steps instead. `permanent` bans for good. |
 | `reset-gamemode` | text | `"SURVIVAL"` | Game mode a player gets back after their ban: `SURVIVAL`, `ADVENTURE` or `CREATIVE`. Only players HardcoreBan itself put into spectator are changed; staff in spectator are never touched. |
@@ -290,15 +290,16 @@ Where bans and player data are kept. **Changes need a server restart.** See
 | `storage.mysql.database` | text | `"minecraft"` | Database name. |
 | `storage.mysql.username` | text | `"root"` | User name. |
 | `storage.mysql.password` | text | `""` | Password. |
-| `storage.mysql.ssl` | yes/no | `false` | Require an encrypted connection. |
-| `storage.mysql.properties` | section | `{}` | Extra JDBC driver properties, for example `serverTimezone: "UTC"`. |
+| `storage.mysql.ssl` | yes/no | `false` | Encrypt the connection to the database. |
+| `storage.mysql.ssl-verify` | yes/no | `true` | With `ssl`: check the database server's certificate and that it was issued for `storage.mysql.host`. The certificate must come from an authority Java trusts, or name your own in `properties` (`trustCertificateKeyStoreUrl`, `trustCertificateKeyStoreType` and `trustCertificateKeyStorePassword`, for MySQL Connector/J). `false` encrypts without checking who answers. 2.1.2 or later. See [Encrypted connections](./storage.md#encrypted-connections). |
+| `storage.mysql.properties` | section | `{}` | Extra JDBC driver properties, for example `serverTimezone: "UTC"`, or the trust store for `ssl-verify`. |
 | `storage.pool.maximum-size` | whole number, 1 to 16 | `2` | Connections kept open to MySQL or MariaDB. |
 | `storage.pool.connection-timeout-ms` | whole number, 250 to 60000 | `5000` | Milliseconds to wait for a connection before a query fails. |
 
 ## The complete default file
 
 ```yaml title="config.yml"
-config-version: 3
+config-version: 4
 language: "en"
 ban-duration: "24h"
 
@@ -475,6 +476,7 @@ storage:
     username: "root"
     password: ""
     ssl: false
+    ssl-verify: true
     properties: {}
   pool:
     maximum-size: 2
