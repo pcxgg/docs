@@ -239,7 +239,7 @@ See [Storage and networks](./storage.md). A change here needs a restart.
 | `storage.mysql.username` | text | `"root"` | | The user |
 | `storage.mysql.password` | text | `""` | | The password |
 | `storage.mysql.ssl` | true/false | `false` | | Require an encrypted connection |
-| `storage.mysql.properties` | map | `{}` | | Extra JDBC driver properties, such as `serverTimezone: "UTC"` |
+| `storage.mysql.properties` | map | `{}` | | Extra JDBC driver properties, such as `serverTimezone: "UTC"`; MySQL 8 and later with `ssl: false` need `allowPublicKeyRetrieval: "true"` (see [Storage](./storage.md)) |
 | `storage.pool.maximum-size` | number | `2` | 1 to 16 | Connections kept open to MySQL or MariaDB |
 | `storage.pool.connection-timeout-ms` | number | `5000` | 250 to 60000 | Milliseconds to wait for a connection before a query fails |
 

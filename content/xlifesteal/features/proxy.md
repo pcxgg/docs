@@ -79,6 +79,10 @@ disconnects them with the server's message.
        database: "minecraft"
        username: "root"
        password: ""
+       ssl: false
+       properties:
+         # MySQL 8 and later with ssl: false; see below.
+         allowPublicKeyRetrieval: "true"
    ```
 
 4. Restart the proxy. `/vls info` shows `Storage: MySQL ... (connected), players: <n>`.
@@ -91,6 +95,27 @@ The proxy cannot read the servers' `config.yml`. When you change `hearts.minimum
 
 `redirect-server` must not be one of the `lifesteal-servers`. A player whose first server is a
 lifesteal server and who is eliminated is refused at login, or sent to the `redirect-server`.
+
+### The database driver
+
+A proxy gives plugins no database driver, so the proxy jars bring one: MariaDB Connector/J, which
+works with MySQL and MariaDB servers alike. At start the console names it:
+`Database driver: MariaDB Connector/J 3.5.11 (bundled, LGPL-2.1; ...)`. It is a separate,
+unmodified jar inside the plugin jar, under the LGPL 2.1; its source code is in the download zip,
+as `mariadb-java-client-<version>-sources.jar`. To use another driver (a newer MariaDB
+Connector/J, or MySQL Connector/J), put its jar in a `driver` folder next to the proxy's
+`config.yml` (`plugins/xlifesteal-velocity/driver/` on Velocity, `plugins/xLifesteal/driver/` on
+BungeeCord) and restart the proxy; the console then says `Database driver: <jar> from driver/`.
+A `drivers` folder is read too, when `driver` has no jar. Up to 1.0.0 the proxy jars carried MySQL
+Connector/J instead.
+
+### MySQL 8 and later
+
+With `ssl: false`, MySQL 8 and later need `allowPublicKeyRetrieval: "true"` under
+`storage.mysql.properties` in the proxy's `config.yml`, as on the servers (see
+[Storage](../storage.md)), or `ssl: true`. Without it the proxy's driver cannot log in:
+`RSA public key is not available client side (option serverRsaPublicKeyFile not set)`. MariaDB
+does not need it.
 
 ## Commands and permission
 

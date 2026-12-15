@@ -45,6 +45,25 @@ or MariaDB database. The MySQL driver comes with Spigot and Paper.
 3. Restart each server. `/ls info` shows the database and `connected`.
 4. For the proxy, see [Velocity and BungeeCord](./features/proxy.md).
 
+:::note[MySQL 8 and later]
+MySQL 8 and later log users of the default `caching_sha2_password` plugin in without an encrypted
+connection only when the driver may fetch the server's public key. With `ssl: false`, add
+`allowPublicKeyRetrieval` under `properties`, on every server and on the proxy:
+
+```yaml title="config.yml"
+storage:
+  mysql:
+    ssl: false
+    properties:
+      allowPublicKeyRetrieval: "true"
+```
+
+Without it the login fails, with `Public Key Retrieval is not allowed` on the servers and
+`RSA public key is not available client side` on the proxy (often only after the database
+restarts, which empties its cache of recent logins). `ssl: true` works too. MariaDB does not
+need it, and ignores it.
+:::
+
 :::caution[Restart needed]
 A change to `storage` takes effect only after a restart. `/ls reload` says so when it sees one.
 :::
