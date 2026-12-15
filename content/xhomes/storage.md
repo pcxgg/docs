@@ -197,7 +197,7 @@ while you fix it.
 ### "The database server's certificate could not be verified"
 
 ```text
-Cannot connect to MySQL/MariaDB (xhomes@db.example.net:3306/minecraft): The database server's certificate could not be verified, so xHomes refused the connection (storage.mysql.ssl-verify is on: ...). ... The driver said: ...
+Cannot connect to MySQL/MariaDB (xhomes@db.example.net:3306/minecraft, TLS): The database server's certificate could not be verified, so xHomes refused the connection (storage.mysql.ssl-verify is on: ...). ... The driver said: ...
 ```
 
 xHomes did not connect, because `ssl-verify` is on and the certificate did not pass the check.
