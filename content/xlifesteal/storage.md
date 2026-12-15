@@ -36,6 +36,7 @@ or MariaDB database. The MySQL driver comes with Spigot and Paper.
        username: "lifesteal"
        password: "a strong password"
        ssl: false
+       ssl-verify: true
        properties: {}
      pool:
        maximum-size: 2
@@ -63,6 +64,153 @@ Without it the login fails, with `Public Key Retrieval is not allowed` on the se
 restarts, which empties its cache of recent logins). `ssl: true` works too. MariaDB does not
 need it, and ignores it.
 :::
+
+## Encrypted connections
+
+For a database on another machine, encrypt the connection. Two settings under `storage.mysql`, on
+the servers and on the proxy, decide how:
+
+| Setting | What it does |
+|---------|--------------|
+| `ssl` | `true` encrypts the connection to the database. Default `false`. |
+| `ssl-verify` | With `ssl` on, also checks the database server's certificate: that it comes from an authority Java trusts (or one you give it) and that it was issued for the name in `host`. Default `true`. |
+
+Without the check the connection is still encrypted, but a machine between your server and the
+database could pose as the database and read or change everything sent, the password included.
+So keep `ssl-verify: true`, and set `host` to the name in the certificate (`db.example.net`), not
+an IP address the certificate does not list.
+
+`ssl-verify` is in xLifesteal 1.0.2 or later. Up to 1.0.1, `ssl: true` encrypted without checking
+the certificate.
+
+### Your own certificate
+
+A certificate from a public authority (a hosted database's usually is) works as it is. A
+self-signed certificate, or one from your own authority, has to be given to the database driver
+under `storage.mysql.properties`, with an absolute path. Each driver takes its own keys, and
+ignores the other's, so one block can serve the servers and the proxy:
+
+| Where | Driver | Properties |
+|-------|--------|------------|
+| Spigot, Paper and Folia | MySQL Connector/J, which the server ships | `trustCertificateKeyStoreUrl`, `trustCertificateKeyStoreType` and `trustCertificateKeyStorePassword`: a trust store holding the certificate |
+| Velocity and BungeeCord | MariaDB Connector/J, in the proxy jar | `serverSslCert`: the certificate's PEM file |
+
+A MySQL Connector/J jar put in the proxy's `driver` folder (see
+[The database driver](./features/proxy.md#the-database-driver)) takes the trust store keys instead.
+
+### Example: MariaDB with your own authority
+
+This sets up a MariaDB server at `db.example.net` with a certificate from an authority you make,
+and xLifesteal on Paper and the proxy trusting it.
+
+1. On the database machine, make the authority and a certificate for the name the servers and the
+   proxy connect to:
+
+   ```bash
+   # The authority. Keep ca-key.pem safe: it can sign certificates.
+   openssl req -x509 -newkey rsa:4096 -nodes -days 3650 \
+     -keyout ca-key.pem -out ca.pem -subj "/CN=Game database CA"
+   # The database's certificate, for db.example.net
+   openssl req -newkey rsa:2048 -nodes -keyout server-key.pem -out server.csr -subj "/CN=db.example.net"
+   printf "subjectAltName=DNS:db.example.net\n" > san.ext
+   openssl x509 -req -in server.csr -CA ca.pem -CAkey ca-key.pem -CAcreateserial \
+     -days 825 -extfile san.ext -out server-cert.pem
+   ```
+
+2. Give MariaDB its certificate, in its server config (for example
+   `/etc/mysql/mariadb.conf.d/50-server.cnf`), and restart MariaDB. The files must be readable by
+   the user MariaDB runs as.
+
+   ```ini title="50-server.cnf"
+   [mariadb]
+   ssl_ca = /etc/mysql/ssl/ca.pem
+   ssl_cert = /etc/mysql/ssl/server-cert.pem
+   ssl_key = /etc/mysql/ssl/server-key.pem
+   ```
+
+3. Copy only `ca.pem` to each lifesteal server and to the proxy. On each lifesteal server, put it
+   in a trust store with `keytool`, which comes with Java:
+
+   ```bash
+   keytool -importcert -noprompt -alias db-ca -file ca.pem \
+     -keystore /opt/minecraft/db-trust.p12 -storetype PKCS12 -storepass a-store-password
+   ```
+
+4. Set the connection in each `config.yml`. This block works on the servers and the proxy alike
+   (the proxy reads `serverSslCert`, the servers the trust store):
+
+   ```yaml title="config.yml"
+   storage:
+     type: "mysql"
+     mysql:
+       host: "db.example.net"
+       port: 3306
+       database: "lifesteal"
+       username: "lifesteal"
+       password: "a strong password"
+       ssl: true
+       ssl-verify: true
+       properties:
+         serverSslCert: "/opt/minecraft/db-ca.pem"
+         trustCertificateKeyStoreUrl: "file:/opt/minecraft/db-trust.p12"
+         trustCertificateKeyStoreType: "PKCS12"
+         trustCertificateKeyStorePassword: "a-store-password"
+   ```
+
+5. Restart the servers and the proxy. `/ls info` shows the database as
+   `MySQL/MariaDB (lifesteal@db.example.net:3306/lifesteal, TLS, certificate checked)`; with
+   `ssl-verify: false` it says `TLS, certificate NOT checked`.
+
+If your database already has a certificate from your own authority, start at step 3 with that
+authority's certificate. If it has a self-signed certificate and no authority, use the
+certificate itself as `ca.pem`.
+
+### Upgrading from 1.0.1 or older
+
+Your connection keeps working as it did. On the first start of 1.0.2, xLifesteal updates
+`config.yml` to `config-version: 2`, on the servers and on the proxy, and keeps the old file as
+`config.v1-backup.yml`:
+
+- With `ssl` on (`true`, `yes` or `on`, quoted or not, in any case), it writes
+  `ssl-verify: false`, so the connection stays encrypted without the check, as before. The
+  console warns once:
+
+  ```text
+  storage.mysql.ssl-verify was written as false, so the encrypted connection keeps working as before. The database server's certificate is NOT checked: ...
+  ```
+
+- With `ssl` off, it writes `ssl-verify: true`, which matters only once you switch `ssl` on.
+- An `ssl-verify` you already wrote is kept.
+
+The same holds when `config.yml` cannot be used on that first start and xLifesteal runs on the
+`config.last-good.yml` that 1.0.1 saved.
+
+To switch the check on: make sure the certificate is trusted (a public authority, or your own
+authority given as in the example above), set `ssl-verify: true`, and restart. If the certificate is
+refused, the console says so (see below); set `ssl-verify: false` and restart to connect as before
+while you fix it.
+
+### When the certificate is refused
+
+```text
+Cannot connect to MySQL/MariaDB (lifesteal@db.example.net:3306/lifesteal, TLS, certificate checked): the database server's certificate could not be verified, so the connection was refused. storage.mysql.ssl-verify is true: ... The driver said: ...
+```
+
+xLifesteal did not connect, because `ssl-verify` is on and the certificate did not pass the check.
+It retries every `retry-interval-seconds`, and meanwhile the database counts as down (see
+[When the database is down](#when-the-database-is-down)). The usual causes:
+
+- **The certificate is self-signed or from your own authority**, and the driver was not given it.
+  Add it under `properties`, as in the [example](#example-mariadb-with-your-own-authority): the
+  trust store on the servers, the PEM file on the proxy.
+- **The trust store path or password is wrong.** Paths are absolute; the trust store's starts
+  with `file:`.
+- **`host` is not a name in the certificate**, for example an IP address while the certificate is for
+  `db.example.net`. Use the name, or make the certificate for the name you use.
+- **The certificate has expired.** Make a new one.
+
+The text after "The driver said:" is the driver's own reason. Until it is fixed you can set
+`ssl-verify: false` and restart: the connection is encrypted again, without the check.
 
 :::caution[Restart needed]
 A change to `storage` takes effect only after a restart. `/ls reload` says so when it sees one.

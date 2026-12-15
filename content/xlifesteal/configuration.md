@@ -23,7 +23,7 @@ For complete files for common kinds of server, see [Example setups](./examples.m
 
 | Key | Type | Default | What it does |
 |-----|------|---------|--------------|
-| `config-version` | number | `1` | The layout of the file. Do not change it: xLifesteal updates the file (and keeps a backup) when a new version moves settings |
+| `config-version` | number | `2` | The layout of the file. Do not change it: xLifesteal updates the file (and keeps a backup) when a new version moves settings. 1.0.2 writes version 2, adding `storage.mysql.ssl-verify` |
 | `language` | text | `"en"` | The messages file: `messages.yml` for English, `messages_<code>.yml` otherwise. See [Messages and languages](./messages.md) |
 
 ## short-commands
@@ -238,8 +238,9 @@ See [Storage and networks](./storage.md). A change here needs a restart.
 | `storage.mysql.database` | text | `"minecraft"` | | The database |
 | `storage.mysql.username` | text | `"root"` | | The user |
 | `storage.mysql.password` | text | `""` | | The password |
-| `storage.mysql.ssl` | true/false | `false` | | Require an encrypted connection |
-| `storage.mysql.properties` | map | `{}` | | Extra JDBC driver properties, such as `serverTimezone: "UTC"`; MySQL 8 and later with `ssl: false` need `allowPublicKeyRetrieval: "true"` (see [Storage](./storage.md)) |
+| `storage.mysql.ssl` | true/false | `false` | | Encrypt the connection to the database server |
+| `storage.mysql.ssl-verify` | true/false | `true` | | With `ssl`: check that the server's certificate is trusted and was issued for `host`. `false` encrypts without checking. A self-signed certificate is given under `properties` (see [Encrypted connections](./storage.md#encrypted-connections)). A config from 1.0.1 or earlier with `ssl: true` gets `false` written once, with a warning. 1.0.2 or later |
+| `storage.mysql.properties` | map | `{}` | | Extra JDBC driver properties, such as `serverTimezone: "UTC"`, or the certificate for `ssl-verify`; MySQL 8 and later with `ssl: false` need `allowPublicKeyRetrieval: "true"` (see [Storage](./storage.md)) |
 | `storage.pool.maximum-size` | number | `2` | 1 to 16 | Connections kept open to MySQL or MariaDB |
 | `storage.pool.connection-timeout-ms` | number | `5000` | 250 to 60000 | Milliseconds to wait for a connection before a query fails |
 
@@ -251,7 +252,7 @@ on Velocity and `plugins/xLifesteal/config.yml` on BungeeCord. Reload with `/vls
 
 | Key | Type | Default | What it does |
 |-----|------|---------|--------------|
-| `config-version` | number | `1` | The layout of the file; do not change it |
+| `config-version` | number | `2` | The layout of the file; do not change it. 1.0.2 writes version 2, adding `storage.mysql.ssl-verify` |
 | `lifesteal-servers` | list | `["lifesteal"]` | The lifesteal servers, by their names in the proxy's config, that an eliminated player may not join. Empty: nobody is kept out |
 | `redirect-server` | text | `""` | Send an eliminated player to this server (a lobby) instead of refusing the connection; a player a server kicks because they were eliminated while playing goes here too. Empty: refuse, and send a kicked player to the proxy's next server. Must not be one of the lifesteal servers |
 | `fail-closed` | true/false | `false` | While the data cannot be read: `true` refuses connections to the lifesteal servers, `false` lets players through (the server still refuses eliminated players itself) |
@@ -261,3 +262,4 @@ on Velocity and `plugins/xLifesteal/config.yml` on BungeeCord. Reload with `/vls
 | `messages.*` | text | | The proxy's messages, in MiniMessage format (see [Messages and languages](./messages.md#proxy-messages)) |
 | `storage.type` | text | `"none"` | `mysql`: the database of your servers. `none`: read nothing |
 | `storage.*` | | | `table-prefix`, `refresh-interval-seconds`, `retry-interval-seconds`, `mysql` and `pool`, as on the servers; `table-prefix` and the database must match theirs |
+| `storage.mysql.ssl-verify` | true/false | `true` | With `ssl`: check the database server's certificate, as on the servers. The proxy's driver takes your own certificate as `serverSslCert: "/path/to/ca.pem"` under `storage.mysql.properties`. 1.0.2 or later. See [Encrypted connections](./storage.md#encrypted-connections) |

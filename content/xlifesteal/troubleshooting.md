@@ -92,6 +92,23 @@ connections from this machine. The game goes on meanwhile; changes are retried e
 `retry-interval-seconds` and kept on disk in `pending-writes.bin` across restarts. See
 [Storage and networks](./storage.md#when-the-database-is-down).
 
+## "The database server's certificate could not be verified"
+
+**Cause:** `ssl` and `ssl-verify` are on, and the database's certificate is not trusted (self-signed
+or from your own authority, and not given to the driver) or not issued for the name in `host`.
+
+**Fix:** give the driver the certificate, or use the name in the certificate as `host`, then
+restart. To connect as before while you fix it, set `ssl-verify: false` and restart. See
+[When the certificate is refused](./storage.md#when-the-certificate-is-refused).
+
+## "storage.mysql.ssl-verify was written as false"
+
+**Cause:** xLifesteal 1.0.2 updated a config that had `ssl` on. The connection stays encrypted, as
+before, but the certificate is not checked. The warning is shown once.
+
+**Fix:** nothing is needed to keep running. To check the certificate, see
+[Upgrading from 1.0.1 or older](./storage.md#upgrading-from-101-or-older).
+
 ## The database is newer than the plugin
 
 ```text

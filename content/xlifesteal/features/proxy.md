@@ -80,6 +80,8 @@ disconnects them with the server's message.
        username: "root"
        password: ""
        ssl: false
+       # With ssl: true, check the server's certificate (see Storage).
+       ssl-verify: true
        properties:
          # MySQL 8 and later with ssl: false; see below.
          allowPublicKeyRetrieval: "true"
@@ -116,6 +118,13 @@ With `ssl: false`, MySQL 8 and later need `allowPublicKeyRetrieval: "true"` unde
 [Storage](../storage.md)), or `ssl: true`. Without it the proxy's driver cannot log in:
 `RSA public key is not available client side (option serverRsaPublicKeyFile not set)`. MariaDB
 does not need it.
+
+### Encrypted connections
+
+The proxy reads `ssl` and `ssl-verify` as the servers do: with both on (the default for
+`ssl-verify`, xLifesteal 1.0.2 or later) it checks the database's certificate. Its driver takes
+your own certificate as `serverSslCert: "/path/to/ca.pem"` under `storage.mysql.properties`. See
+[Encrypted connections](../storage.md#encrypted-connections).
 
 ## Commands and permission
 
